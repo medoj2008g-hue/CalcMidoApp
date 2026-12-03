@@ -31,22 +31,17 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           if [ -f calcmido_icon.png ]; then cp calcmido_icon.png www/calcmido_icon.png; fi
-          ls -la www
 
       - name: Install dependencies & setup Android
         run: |
           npm install
           npx cap add android
           npx cap sync android
-          ls -la android/app/src/main/assets/public
 
-      - name: Generate Keystore & Build Signed APK
+      - name: Decode Keystore & Build Signed APK
         run: |
           mkdir -p android/app
-          keytool -genkeypair -v -keystore android/app/calcmido-release.keystore -alias calcmido_key \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass MidoCalc123! -keypass MidoCalc123! \
-            -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > android/app/calcmido-release.keystore
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease \
