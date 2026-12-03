@@ -103,6 +103,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, sans-serif;
@@ -170,7 +171,7 @@
       flex-wrap: wrap;
     }
 
-    .theme-btn, .lang-btn {
+    .theme-btn, .lang-btn, .easy-btn {
       border: 1px solid var(--border);
       background: var(--pad-theme);
       color: var(--fg-main);
@@ -181,8 +182,13 @@
       font-weight: 600;
     }
 
-    .theme-btn.active, .lang-btn.active {
+    .theme-btn.active, .lang-btn.active, .easy-btn.active {
       outline: 2px solid var(--accent);
+    }
+
+    .easy-btn.active {
+      background: var(--pad-eq);
+      color: var(--txt-eq);
     }
 
     .screen {
@@ -235,6 +241,7 @@
     }
 
     button.k:active { transform: scale(0.97); }
+
     .k-num { background: var(--pad-num); color: var(--txt-num); }
     .k-op { background: var(--pad-op); color: var(--txt-op); }
     .k-sci { background: var(--pad-sci); color: var(--txt-sci); }
@@ -244,6 +251,33 @@
     .k-clr { background: var(--pad-clr); color: var(--txt-clr); }
     .k-del { background: var(--pad-del); color: var(--txt-del); }
     .k-eq { background: var(--pad-eq); color: var(--txt-eq); }
+
+    body.easy-mode .keys {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    body.easy-mode button.k {
+      min-height: 68px;
+      padding: 16px 8px;
+      font-size: 20px;
+      font-weight: 800;
+      border-radius: 14px;
+    }
+
+    body.easy-mode .expr {
+      font-size: 32px;
+    }
+
+    body.easy-mode .out {
+      font-size: 42px;
+    }
+
+    body.easy-mode .tool-btn {
+      min-height: 46px;
+      font-size: 14px;
+      padding: 10px 14px;
+    }
 
     .side {
       display: flex;
@@ -335,6 +369,7 @@
           <button class="theme-btn" data-theme="soft" onclick="setTheme('soft')">Soft Matte</button>
           <button class="theme-btn" data-theme="neon" onclick="setTheme('neon')">Neon Studio</button>
         </div>
+        <button class="easy-btn" id="easyModeBtn" onclick="toggleEasyMode()">Easy Keys</button>
         <button class="lang-btn" id="langToggleBtn" onclick="toggleLang()">EN / عربي</button>
       </div>
     </div>
@@ -359,402 +394,4 @@
         <button class="k k-sci" onclick="appendVal('**')">x^y</button>
 
         <button class="k k-num" onclick="appendVal('4')">4</button>
-        <button class="k k-num" onclick="appendVal('5')">5</button>
-        <button class="k k-num" onclick="appendVal('6')">6</button>
-        <button class="k k-op" onclick="appendVal('-')">−</button>
-        <button class="k k-sci" onclick="applyUnary('sqrt')">√x</button>
-
-        <button class="k k-num" onclick="appendVal('1')">1</button>
-        <button class="k k-num" onclick="appendVal('2')">2</button>
-        <button class="k k-num" onclick="appendVal('3')">3</button>
-        <button class="k k-op" onclick="appendVal('+')">+</button>
-        <button class="k k-sci" onclick="appendVal('%')">%</button>
-
-        <button class="k k-num" onclick="appendVal('0')">0</button>
-        <button class="k k-num" onclick="appendVal('.')">.</button>
-        <button class="k k-sci" onclick="appendVal('π')">π</button>
-        <button class="k k-sci" onclick="appendVal('e')">e</button>
-        <button class="k k-eq" onclick="calculate()">=</button>
-
-        <button class="k k-sci" onclick="applyUnary('sin')">sin</button>
-        <button class="k k-sci" onclick="applyUnary('cos')">cos</button>
-        <button class="k k-sci" onclick="applyUnary('tan')">tan</button>
-        <button class="k k-sci" onclick="applyUnary('log10')">log</button>
-        <button class="k k-sci" onclick="applyUnary('ln')">ln</button>
-
-        <button class="k k-stat" onclick="runCombinatorics('nPr')">nPr</button>
-        <button class="k k-stat" onclick="runCombinatorics('nCr')">nCr</button>
-        <button class="k k-stat" onclick="applyUnary('fact')">n!</button>
-        <button class="k k-prog" onclick="runBitwise('AND')">AND</button>
-        <button class="k k-prog" onclick="runBitwise('OR')">OR</button>
-
-        <button class="k k-prog" onclick="runBitwise('XOR')">XOR</button>
-        <button class="k k-prog" onclick="runBitwise('SHL')">&lt;&lt;</button>
-        <button class="k k-prog" onclick="runBitwise('SHR')">&gt;&gt;</button>
-        <button class="k k-mem" onclick="memAction('M+')">M+</button>
-        <button class="k k-mem" onclick="memAction('M-')">M-</button>
-
-        <button class="k k-mem" onclick="memAction('MR')">MR</button>
-        <button class="k k-mem" onclick="memAction('MC')">MC</button>
-        <button class="k k-prog" onclick="showBases()">BIN/HEX</button>
-        <button class="k k-stat" onclick="showStatsHelp()">STAT</button>
-        <button class="k k-op" onclick="showFinHelp()">FIN</button>
-      </div>
-
-      <div class="side">
-        <div class="box">
-          <h3 id="labTitle">Statistics &amp; Finance Quick Lab</h3>
-          <div class="row">
-            <input id="statInput" type="text" placeholder="Numbers e.g. 10, 20, 30, 40" />
-            <button class="tool-btn" id="statsBtn" onclick="calcStats()">Stats</button>
-          </div>
-          <div class="row">
-            <input id="finP" type="number" placeholder="Principal (P)" />
-            <input id="finR" type="number" placeholder="Rate %" />
-            <input id="finT" type="number" placeholder="Years (T)" />
-            <button class="tool-btn" onclick="calcSimpleInterest()">SI</button>
-          </div>
-          <div class="note" id="labResult">Enter comma-separated numbers for mean/sum, or P, R, T for simple interest.</div>
-        </div>
-
-        <div class="box">
-          <h3 id="histTitle">History (Offline Saved)</h3>
-          <div class="row">
-            <button class="tool-btn danger" id="clearHistBtn" onclick="clearHistory()">Clear History</button>
-          </div>
-          <div class="hist-list" id="histList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const THEME_LABELS = {
-      en: {
-        dark: "CALCMIDO STUDIO • DARK MATTE",
-        soft: "CALCMIDO STUDIO • SOFT MATTE",
-        neon: "CALCMIDO STUDIO • NEON STUDIO"
-      },
-      ar: {
-        dark: "استوديو كالك ميدو • داكن مطفي",
-        soft: "استوديو كالك ميدو • فاتح ناعم",
-        neon: "استوديو كالك ميدو • نيون ستوديو"
-      }
-    };
-
-    const UI_TEXT = {
-      en: {
-        ready: "Ready",
-        labTitle: "Statistics & Finance Quick Lab",
-        statPlaceholder: "Numbers e.g. 10, 20, 30, 40",
-        statsBtn: "Stats",
-        finP: "Principal (P)",
-        finR: "Rate %",
-        finT: "Years (T)",
-        labHint: "Enter comma-separated numbers for mean/sum, or P, R, T for simple interest.",
-        histTitle: "History (Offline Saved)",
-        clearHistBtn: "Clear History",
-        noHist: "No calculations saved yet.",
-        statsHelp: "For nPr / nCr type n,r then press nPr or nCr.",
-        finHelp: "Fill P, R, T in Finance box then click SI.",
-        langBtn: "EN / عربي"
-      },
-      ar: {
-        ready: "جاهز",
-        labTitle: "مختبر الإحصاء والمالية السريع",
-        statPlaceholder: "أرقام مثل 10, 20, 30, 40",
-        statsBtn: "إحصاء",
-        finP: "المبلغ (P)",
-        finR: "النسبة %",
-        finT: "السنوات (T)",
-        labHint: "أدخل أرقاماً مفصولة بفاصلة للمتوسط والمجموع، أو P و R و T للفائدة البسيطة.",
-        histTitle: "السجل (محفوظ أوفلاين)",
-        clearHistBtn: "مسح السجل",
-        noHist: "لا توجد عمليات محفوظة بعد.",
-        statsHelp: "لـ nPr أو nCr اكتب n,r ثم اضغط الزر.",
-        finHelp: "املأ P و R و T في خانة المالية ثم اضغط SI.",
-        langBtn: "عربي / EN"
-      }
-    };
-
-    let currentLang = localStorage.getItem("calcmido_lang") || "en";
-    let currentTheme = localStorage.getItem("calcmido_theme") || "dark";
-    let currentExpr = "";
-    let memory = 0;
-    let calcHistory = [];
-    try {
-      calcHistory = JSON.parse(localStorage.getItem("calcmido_hist") || "[]");
-    } catch (e) {
-      calcHistory = [];
-    }
-
-    const savedAvatar = localStorage.getItem("calcmido_avatar_data");
-    if (savedAvatar) {
-      document.getElementById("brandAvatar").src = savedAvatar;
-      document.getElementById("favIcon").href = savedAvatar;
-    }
-
-    function applyLang() {
-      const t = UI_TEXT[currentLang] || UI_TEXT.en;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langToggleBtn").textContent = t.langBtn;
-      document.getElementById("labTitle").textContent = t.labTitle;
-      document.getElementById("statInput").placeholder = t.statPlaceholder;
-      document.getElementById("statsBtn").textContent = t.statsBtn;
-      document.getElementById("finP").placeholder = t.finP;
-      document.getElementById("finR").placeholder = t.finR;
-      document.getElementById("finT").placeholder = t.finT;
-      document.getElementById("labResult").textContent = t.labHint;
-      document.getElementById("histTitle").textContent = t.histTitle;
-      document.getElementById("clearHistBtn").textContent = t.clearHistBtn;
-      if (!currentExpr) {
-        document.getElementById("exprDisplay").textContent = t.ready;
-      }
-      const labels = THEME_LABELS[currentLang] || THEME_LABELS.en;
-      document.getElementById("brandTitle").textContent = labels[currentTheme] || labels.dark;
-      renderHist();
-    }
-
-    function toggleLang() {
-      currentLang = currentLang === "en" ? "ar" : "en";
-      localStorage.setItem("calcmido_lang", currentLang);
-      applyLang();
-    }
-
-    function setTheme(name) {
-      currentTheme = name;
-      document.body.classList.remove("theme-soft", "theme-neon");
-      if (name === "soft") document.body.classList.add("theme-soft");
-      if (name === "neon") document.body.classList.add("theme-neon");
-      const labels = THEME_LABELS[currentLang] || THEME_LABELS.en;
-      document.getElementById("brandTitle").textContent = labels[name] || labels.dark;
-      document.querySelectorAll(".theme-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.theme === name);
-      });
-      localStorage.setItem("calcmido_theme", name);
-    }
-
-    function updateScreen(outVal) {
-      const t = UI_TEXT[currentLang] || UI_TEXT.en;
-      document.getElementById("exprDisplay").textContent = currentExpr || t.ready;
-      if (outVal !== undefined) {
-        document.getElementById("outDisplay").textContent = String(outVal);
-      }
-    }
-
-    function appendVal(v) {
-      currentExpr += v;
-      updateScreen();
-    }
-
-    function clearAll() {
-      currentExpr = "";
-      updateScreen("0");
-    }
-
-    function backspace() {
-      currentExpr = currentExpr.slice(0, -1);
-      updateScreen();
-    }
-
-    function saveHist(label, res) {
-      calcHistory.unshift({ label, res });
-      if (calcHistory.length > 40) calcHistory.pop();
-      localStorage.setItem("calcmido_hist", JSON.stringify(calcHistory));
-      renderHist();
-    }
-
-    function renderHist() {
-      const t = UI_TEXT[currentLang] || UI_TEXT.en;
-      const box = document.getElementById("histList");
-      if (!calcHistory.length) {
-        box.innerHTML = `<div class="note">${t.noHist}</div>`;
-        return;
-      }
-      box.innerHTML = calcHistory.map((item, idx) =>
-        `<div class="hist-item" onclick="loadHist(${idx})"><strong>${item.label}</strong> = ${item.res}</div>`
-      ).join("");
-    }
-
-    function loadHist(idx) {
-      const item = calcHistory[idx];
-      if (!item) return;
-      currentExpr = String(item.res);
-      updateScreen(item.res);
-    }
-
-    function clearHistory() {
-      calcHistory = [];
-      localStorage.removeItem("calcmido_hist");
-      renderHist();
-    }
-
-    function evalSimpleMath(raw) {
-      const s = raw
-        .replace(/π/g, "(" + Math.PI + ")")
-        .replace(/\be\b/g, "(" + Math.E + ")")
-        .replace(/×/g, "*")
-        .replace(/÷/g, "/")
-        .replace(/−/g, "-")
-        .replace(/\s+/g, "");
-
-      for (let i = 0; i < s.length; i++) {
-        const c = s[i];
-        const ok = (c >= "0" && c <= "9") || "+-*/().%eE".indexOf(c) !== -1;
-        if (!ok) throw new Error("Invalid character");
-      }
-
-      const val = Function('"use strict"; return (' + s + ')')();
-      if (typeof val !== "number" || !Number.isFinite(val)) {
-        throw new Error("Invalid number");
-      }
-      return val;
-    }
-
-    function calculate() {
-      if (!currentExpr.trim()) return;
-      try {
-        const res = evalSimpleMath(currentExpr);
-        saveHist(currentExpr, res);
-        updateScreen(res);
-        currentExpr = String(res);
-      } catch (e) {
-        updateScreen("Error");
-      }
-    }
-
-    function factorial(n) {
-      if (n < 0 || !Number.isInteger(n)) return NaN;
-      let f = 1;
-      for (let i = 2; i <= n; i++) f *= i;
-      return f;
-    }
-
-    function applyUnary(fn) {
-      const current = currentExpr ? evalSimpleMath(currentExpr) : Number(document.getElementById("outDisplay").textContent);
-      let res = NaN;
-      if (fn === "sqrt") res = Math.sqrt(current);
-      if (fn === "sin") res = Math.sin(current * Math.PI / 180);
-      if (fn === "cos") res = Math.cos(current * Math.PI / 180);
-      if (fn === "tan") res = Math.tan(current * Math.PI / 180);
-      if (fn === "log10") res = Math.log10(current);
-      if (fn === "ln") res = Math.log(current);
-      if (fn === "fact") res = factorial(current);
-      const label = `${fn}(${current})`;
-      saveHist(label, res);
-      currentExpr = String(res);
-      updateScreen(res);
-    }
-
-    function runCombinatorics(type) {
-      const parts = currentExpr.split(",").map(s => Number(s.trim()));
-      if (parts.length !== 2 || parts.some(isNaN)) {
-        updateScreen("Use: n,r");
-        return;
-      }
-      const [n, r] = parts;
-      const fn = factorial(n);
-      const fnr = factorial(n - r);
-      const fr = factorial(r);
-      const res = type === "nPr" ? fn / fnr : fn / (fr * fnr);
-      saveHist(`${type}(${n},${r})`, res);
-      currentExpr = String(res);
-      updateScreen(res);
-    }
-
-    function runBitwise(op) {
-      const parts = currentExpr.split(",").map(s => parseInt(s.trim(), 10));
-      if (parts.length !== 2 || parts.some(isNaN)) {
-        updateScreen("Use: a,b");
-        return;
-      }
-      const [a, b] = parts;
-      let res = 0;
-      if (op === "AND") res = a & b;
-      if (op === "OR") res = a | b;
-      if (op === "XOR") res = a ^ b;
-      if (op === "SHL") res = a << b;
-      if (op === "SHR") res = a >> b;
-      saveHist(`${a} ${op} ${b}`, res);
-      currentExpr = String(res);
-      updateScreen(res);
-    }
-
-    function showBases() {
-      const num = parseInt(document.getElementById("outDisplay").textContent, 10);
-      if (isNaN(num)) return;
-      document.getElementById("labResult").textContent =
-        `DEC: ${num} | BIN: ${num.toString(2)} | HEX: ${num.toString(16).toUpperCase()}`;
-    }
-
-    function memAction(m) {
-      const cur = Number(document.getElementById("outDisplay").textContent) || 0;
-      if (m === "M+") memory += cur;
-      if (m === "M-") memory -= cur;
-      if (m === "MR") {
-        currentExpr = String(memory);
-        updateScreen(memory);
-      }
-      if (m === "MC") memory = 0;
-      document.getElementById("labResult").textContent = `Memory (M): ${memory}`;
-    }
-
-    function calcStats() {
-      const nums = document.getElementById("statInput").value
-        .split(",")
-        .map(x => Number(x.trim()))
-        .filter(x => !isNaN(x));
-      if (!nums.length) return;
-      const sum = nums.reduce((a, b) => a + b, 0);
-      const avg = sum / nums.length;
-      document.getElementById("labResult").textContent = `Count: ${nums.length} | Sum: ${sum} | Mean: ${avg}`;
-    }
-
-    function calcSimpleInterest() {
-      const p = Number(document.getElementById("finP").value);
-      const r = Number(document.getElementById("finR").value);
-      const t = Number(document.getElementById("finT").value);
-      if ([p, r, t].some(isNaN)) return;
-      const si = (p * r * t) / 100;
-      document.getElementById("labResult").textContent = `Simple Interest: ${si} | Total: ${p + si}`;
-    }
-
-    function showStatsHelp() {
-      document.getElementById("labResult").textContent = (UI_TEXT[currentLang] || UI_TEXT.en).statsHelp;
-    }
-
-    function showFinHelp() {
-      document.getElementById("labResult").textContent = (UI_TEXT[currentLang] || UI_TEXT.en).finHelp;
-    }
-
-    window.addEventListener("keydown", function (e) {
-      const tag = document.activeElement && document.activeElement.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
-
-      if (e.key >= "0" && e.key <= "9") {
-        e.preventDefault();
-        appendVal(e.key);
-      } else if (["+", "-", "*", "/", "(", ")", ".", ",", "%"].includes(e.key)) {
-        e.preventDefault();
-        appendVal(e.key);
-      } else if (e.key === "^") {
-        e.preventDefault();
-        appendVal("**");
-      } else if (e.key === "Enter" || e.key === "=") {
-        e.preventDefault();
-        calculate();
-      } else if (e.key === "Backspace") {
-        e.preventDefault();
-        backspace();
-      } else if (e.key === "Escape" || e.key === "Delete") {
-        e.preventDefault();
-        clearAll();
-      }
-    });
-
-    setTheme(currentTheme);
-    applyLang();
-  </script>
-</body>
-</html>
+        
