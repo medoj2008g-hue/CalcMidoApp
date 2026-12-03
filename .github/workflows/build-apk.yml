@@ -38,10 +38,9 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Decode Keystore & Build Signed APK
+      - name: Build Signed APK with Fixed Keystore
         run: |
-          mkdir -p android/app
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > android/app/calcmido-release.keystore
+          test -f android/app/calcmido-release.keystore
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease \
