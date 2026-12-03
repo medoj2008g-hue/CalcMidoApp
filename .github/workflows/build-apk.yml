@@ -37,14 +37,34 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Generate Keystore Once (Temporary)
+        run: |
+          keytool -genkeypair -v -keystore calcmido.keystore -alias calcmido_key \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass MidoCalc123! -keypass MidoCalc123! \
+            -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
+          echo "=== COPY BASE64 BELOW ==="
+          base64 -w 0 calcmido.keystore
+          echo ""
+          echo "=== END BASE64 ==="
+
+      - name: Decode Signing Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/calcmido-release.keystore
+
+      - name: Build Signed APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=calcmido-release.keystore \
+            -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD }}" \
+            --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: CalcMido-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
