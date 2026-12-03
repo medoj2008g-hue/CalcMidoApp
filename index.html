@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcMido Studio</title>
+  <link id="favIcon" rel="icon" type="image/png" href="calcmido_icon.png" />
+  <style>
+    :root {
+      --bg-main: #0d0f12;
+      --bg-panel: #14171c;
+      --bg-screen: #090b0e;
+      --bg-hist: #101318;
+      --border: #252a34;
+      --fg-main: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --pad-num: #1e242d;
+      --pad-op: #1f354d;
+      --pad-sci: #2d2442;
+      --pad-stat: #1b3a2e;
+      --pad-prog: #3b2818;
+      --pad-mem: #1a332b;
+      --pad-clr: #3d1c22;
+      --pad-del: #3a2b16;
+      --pad-eq: #1a4231;
+      --pad-theme: #222b3a;
+      --txt-num: #f8fafc;
+      --txt-op: #93c5fd;
+      --txt-sci: #d8b4fe;
+      --txt-stat: #6ee7b7;
+      --txt-prog: #fdba74;
+      --txt-mem: #5eead4;
+      --txt-clr: #fca5a5;
+      --txt-del: #fcd34d;
+      --txt-eq: #86efac;
+      --expr-color: #38bdf8;
+      --res-color: #4ade80;
+      --accent: #38bdf8;
+    }
+
+    body.theme-soft {
+      --bg-main: #f4f6f9;
+      --bg-panel: #ffffff;
+      --bg-screen: #eef2f6;
+      --bg-hist: #f8fafc;
+      --border: #cbd5e1;
+      --fg-main: #0f172a;
+      --fg-muted: #475569;
+      --pad-num: #e2e8f0;
+      --pad-op: #dbeafe;
+      --pad-sci: #ede9fe;
+      --pad-stat: #dcfce7;
+      --pad-prog: #ffedd5;
+      --pad-mem: #ccfbf1;
+      --pad-clr: #fee2e2;
+      --pad-del: #fef3c7;
+      --pad-eq: #bbf7d0;
+      --pad-theme: #e0e7ff;
+      --txt-num: #0f172a;
+      --txt-op: #1d4ed8;
+      --txt-sci: #6d28d9;
+      --txt-stat: #15803d;
+      --txt-prog: #c2410c;
+      --txt-mem: #0f766e;
+      --txt-clr: #b91c1c;
+      --txt-del: #b45309;
+      --txt-eq: #166534;
+      --expr-color: #2563eb;
+      --res-color: #16a34a;
+      --accent: #2563eb;
+    }
+
+    body.theme-neon {
+      --bg-main: #05050a;
+      --bg-panel: #0c0d18;
+      --bg-screen: #040409;
+      --bg-hist: #090a14;
+      --border: #2c2f5c;
+      --fg-main: #f8fafc;
+      --fg-muted: #a5b4fc;
+      --pad-num: #131629;
+      --pad-op: #112942;
+      --pad-sci: #261340;
+      --pad-stat: #0c332a;
+      --pad-prog: #361d0e;
+      --pad-mem: #0e2e36;
+      --pad-clr: #3b0f22;
+      --pad-del: #36250b;
+      --pad-eq: #0d3b26;
+      --pad-theme: #1d153b;
+      --txt-num: #ffffff;
+      --txt-op: #38bdf8;
+      --txt-sci: #e879f9;
+      --txt-stat: #34d399;
+      --txt-prog: #fb923c;
+      --txt-mem: #2dd4bf;
+      --txt-clr: #fb7185;
+      --txt-del: #facc15;
+      --txt-eq: #4ade80;
+      --expr-color: #22d3ee;
+      --res-color: #4ade80;
+      --accent: #22d3ee;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-main);
+      color: var(--fg-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1060px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .controls-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .theme-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn, .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--pad-theme);
+      color: var(--fg-main);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .theme-btn.active, .lang-btn.active {
+      outline: 2px solid var(--accent);
+    }
+
+    .screen {
+      background: var(--bg-screen);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .expr {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--expr-color);
+      min-height: 36px;
+      word-break: break-all;
+      margin-bottom: 6px;
+    }
+
+    .out {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--res-color);
+      word-break: break-all;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    button.k {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.k:active { transform: scale(0.97); }
+    .k-num { background: var(--pad-num); color: var(--txt-num); }
+    .k-op { background: var(--pad-op); color: var(--txt-op); }
+    .k-sci { background: var(--pad-sci); color: var(--txt-sci); }
+    .k-stat { background: var(--pad-stat); color: var(--txt-stat); }
+    .k-prog { background: var(--pad-prog); color: var(--txt-prog); }
+    .k-mem { background: var(--pad-mem); color: var(--txt-mem); }
+    .k-clr { background: var(--pad-clr); color: var(--txt-clr); }
+    .k-del { background: var(--pad-del); color: var(--txt-del); }
+    .k-eq { background: var(--pad-eq); color: var(--txt-eq); }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .box {
+      background: var(--bg-hist);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .box h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      background: var(--bg-screen);
+      color: var(--fg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+      flex: 1;
+      min-width: 90px;
+    }
+
+    .tool-btn {
+      background: var(--pad-op);
+      color: var(--txt-op);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn.danger {
+      background: var(--pad-clr);
+      color: var(--txt-clr);
+    }
+
+    .hist-list {
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hist-item {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand-wrap">
+        <img id="brandAvatar" src="calcmido_icon.png" alt="CalcMido Icon" class="brand-avatar" />
+        <div class="brand" id="brandTitle">CALCMIDO STUDIO • DARK MATTE</div>
+      </div>
+      <div class="controls-right">
+        <div class="theme-bar">
+          <button class="theme-btn active" data-theme="dark" onclick="setTheme('dark')">Dark Matte</button>
+          <button class="theme-btn" data-theme="soft" onclick="setTheme('soft')">Soft Matte</button>
+          <button class="theme-btn" data-theme="neon" onclick="setTheme('neon')">Neon Studio</button>
+        </div>
+        <button class="lang-btn" id="langToggleBtn" onclick="toggleLang()">EN / عربي</button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="expr" id="exprDisplay">Ready</div>
+      <div class="out" id="outDisplay">0</div>
+    </div>
+
+    <div class="main-grid">
+      <div class="keys">
+        <button class="k k-clr" onclick="clearAll()">AC</button>
+        <button class="k k-del" onclick="backspace()">DEL</button>
+        <button class="k k-op" onclick="appendVal('(')">(</button>
+        <button class="k k-op" onclick="appendVal(')')">)</button>
+        <button class="k k-op" onclick="appendVal('/')">÷</button>
+
+        <button class="k k-num" onclick="appendVal('7')">7</button>
+        <button class="k k-num" onclick="appendVal('8')">8</button>
+        <button class="k k-num" onclick="appendVal('9')">9</button>
+        <button class="k k-op" onclick="appendVal('*')">×</button>
+        <button class="k k-sci" onclick="appendVal('**')">x^y</button>
+
+        <button class="k k-num" onclick="appendVal('4')">4</button>
+        <button class="k k-num" onclick="appendVal('5')">5</button>
+        <button class="k k-num" onclick="appendVal('6')">6</button>
+        <button class="k k-op" onclick="appendVal('-')">−</button>
+        <button class="k k-sci" onclick="applyUnary('sqrt')">√x</button>
+
+        <button class="k k-num" onclick="appendVal('1')">1</button>
+        <button class="k k-num" onclick="appendVal('2')">2</button>
+        <button class="k k-num" onclick="appendVal('3')">3</button>
+        <button class="k k-op" onclick="appendVal('+')">+</button>
+        <button class="k k-sci" onclick="appendVal('%')">%</button>
+
+        <button class="k k-num" onclick="appendVal('0')">0</button>
+        <button class="k k-num" onclick="appendVal('.')">.</button>
+        <button class="k k-sci" onclick="appendVal('π')">π</button>
+        <button class="k k-sci" onclick="appendVal('e')">e</button>
+        <button class="k k-eq" onclick="calculate()">=</button>
+
+        <button class="k k-sci" onclick="applyUnary('sin')">sin</button>
+        <button class="k k-sci" onclick="applyUnary('cos')">cos</button>
+        <button class="k k-sci" onclick="applyUnary('tan')">tan</button>
+        <button class="k k-sci" onclick="applyUnary('log10')">log</button>
+        <button class="k k-sci" onclick="applyUnary('ln')">ln</button>
+
+        <button class="k k-stat" onclick="runCombinatorics('nPr')">nPr</button>
+        <button class="k k-stat" onclick="runCombinatorics('nCr')">nCr</button>
+        <button class="k k-stat" onclick="applyUnary('fact')">n!</button>
+        <button class="k k-prog" onclick="runBitwise('AND')">AND</button>
+        <button class="k k-prog" onclick="runBitwise('OR')">OR</button>
+
+        <button class="k k-prog" onclick="runBitwise('XOR')">XOR</button>
+        <button class="k k-prog" onclick="runBitwise('SHL')">&lt;&lt;</button>
+        <button class="k k-prog" onclick="runBitwise('SHR')">&gt;&gt;</button>
+        <button class="k k-mem" onclick="memAction('M+')">M+</button>
+        <button class="k k-mem" onclick="memAction('M-')">M-</button>
+
+        <button class="k k-mem" onclick="memAction('MR')">MR</button>
+        <button class="k k-mem" onclick="memAction('MC')">MC</button>
+        <button class="k k-prog" onclick="showBases()">BIN/HEX</button>
+        <button class="k k-stat" onclick="showStatsHelp()">STAT</button>
+        <button class="k k-op" onclick="showFinHelp()">FIN</button>
+      </div>
+
+      <div class="side">
+        <div class="box">
+          <h3 id="labTitle">Statistics &amp; Finance Quick Lab</h3>
+          <div class="row">
+            <input id="statInput" type="text" placeholder="Numbers e.g. 10, 20, 30, 40" />
+            <button class="tool-btn" id="statsBtn" onclick="calcStats()">Stats</button>
+          </div>
+          <div class="row">
+            <input id="finP" type="number" placeholder="Principal (P)" />
+            <input id="finR" type="number" placeholder="Rate %" />
+            <input id="finT" type="number" placeholder="Years (T)" />
+            <button class="tool-btn" onclick="calcSimpleInterest()">SI</button>
+          </div>
+          <div class="note" id="labResult">Enter comma-separated numbers for mean/sum, or P, R, T for simple interest.</div>
+        </div>
+
+        <div class="box">
+          <h3 id="histTitle">History (Offline Saved)</h3>
+          <div class="row">
+            <button class="tool-btn danger" id="clearHistBtn" onclick="clearHistory()">Clear History</button>
+          </div>
+          <div class="hist-list" id="histList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_LABELS = {
+      en: {
+        dark: "CALCMIDO STUDIO • DARK MATTE",
+        soft: "CALCMIDO STUDIO • SOFT MATTE",
+        neon: "CALCMIDO STUDIO • NEON STUDIO"
+      },
+      ar: {
+        dark: "استوديو كالك ميدو • داكن مطفي",
+        soft: "استوديو كالك ميدو • فاتح ناعم",
+        neon: "استوديو كالك ميدو • نيون ستوديو"
+      }
+    };
+
+    const UI_TEXT = {
+      en: {
+        ready: "Ready",
+        labTitle: "Statistics & Finance Quick Lab",
+        statPlaceholder: "Numbers e.g. 10, 20, 30, 40",
+        statsBtn: "Stats",
+        finP: "Principal (P)",
+        finR: "Rate %",
+        finT: "Years (T)",
+        labHint: "Enter comma-separated numbers for mean/sum, or P, R, T for simple interest.",
+        histTitle: "History (Offline Saved)",
+        clearHistBtn: "Clear History",
+        noHist: "No calculations saved yet.",
+        statsHelp: "For nPr / nCr type n,r then press nPr or nCr.",
+        finHelp: "Fill P, R, T in Finance box then click SI.",
+        langBtn: "EN / عربي"
+      },
+      ar: {
+        ready: "جاهز",
+        labTitle: "مختبر الإحصاء والمالية السريع",
+        statPlaceholder: "أرقام مثل 10, 20, 30, 40",
+        statsBtn: "إحصاء",
+        finP: "المبلغ (P)",
+        finR: "النسبة %",
+        finT: "السنوات (T)",
+        labHint: "أدخل أرقاماً مفصولة بفاصلة للمتوسط والمجموع، أو P و R و T للفائدة البسيطة.",
+        histTitle: "السجل (محفوظ أوفلاين)",
+        clearHistBtn: "مسح السجل",
+        noHist: "لا توجد عمليات محفوظة بعد.",
+        statsHelp: "لـ nPr أو nCr اكتب n,r ثم اضغط الزر.",
+        finHelp: "املأ P و R و T في خانة المالية ثم اضغط SI.",
+        langBtn: "عربي / EN"
+      }
+    };
+
+    let currentLang = localStorage.getItem("calcmido_lang") || "en";
+    let currentTheme = localStorage.getItem("calcmido_theme") || "dark";
+    let currentExpr = "";
+    let memory = 0;
+    let calcHistory = [];
+    try {
+      calcHistory = JSON.parse(localStorage.getItem("calcmido_hist") || "[]");
+    } catch (e) {
+      calcHistory = [];
+    }
+
+    const savedAvatar = localStorage.getItem("calcmido_avatar_data");
+    if (savedAvatar) {
+      document.getElementById("brandAvatar").src = savedAvatar;
+      document.getElementById("favIcon").href = savedAvatar;
+    }
+
+    function applyLang() {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggleBtn").textContent = t.langBtn;
+      document.getElementById("labTitle").textContent = t.labTitle;
+      document.getElementById("statInput").placeholder = t.statPlaceholder;
+      document.getElementById("statsBtn").textContent = t.statsBtn;
+      document.getElementById("finP").placeholder = t.finP;
+      document.getElementById("finR").placeholder = t.finR;
+      document.getElementById("finT").placeholder = t.finT;
+      document.getElementById("labResult").textContent = t.labHint;
+      document.getElementById("histTitle").textContent = t.histTitle;
+      document.getElementById("clearHistBtn").textContent = t.clearHistBtn;
+      if (!currentExpr) {
+        document.getElementById("exprDisplay").textContent = t.ready;
+      }
+      const labels = THEME_LABELS[currentLang] || THEME_LABELS.en;
+      document.getElementById("brandTitle").textContent = labels[currentTheme] || labels.dark;
+      renderHist();
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      localStorage.setItem("calcmido_lang", currentLang);
+      applyLang();
+    }
+
+    function setTheme(name) {
+      currentTheme = name;
+      document.body.classList.remove("theme-soft", "theme-neon");
+      if (name === "soft") document.body.classList.add("theme-soft");
+      if (name === "neon") document.body.classList.add("theme-neon");
+      const labels = THEME_LABELS[currentLang] || THEME_LABELS.en;
+      document.getElementById("brandTitle").textContent = labels[name] || labels.dark;
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === name);
+      });
+      localStorage.setItem("calcmido_theme", name);
+    }
+
+    function updateScreen(outVal) {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      document.getElementById("exprDisplay").textContent = currentExpr || t.ready;
+      if (outVal !== undefined) {
+        document.getElementById("outDisplay").textContent = String(outVal);
+      }
+    }
+
+    function appendVal(v) {
+      currentExpr += v;
+      updateScreen();
+    }
+
+    function clearAll() {
+      currentExpr = "";
+      updateScreen("0");
+    }
+
+    function backspace() {
+      currentExpr = currentExpr.slice(0, -1);
+      updateScreen();
+    }
+
+    function saveHist(label, res) {
+      calcHistory.unshift({ label, res });
+      if (calcHistory.length > 40) calcHistory.pop();
+      localStorage.setItem("calcmido_hist", JSON.stringify(calcHistory));
+      renderHist();
+    }
+
+    function renderHist() {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      const box = document.getElementById("histList");
+      if (!calcHistory.length) {
+        box.innerHTML = `<div class="note">${t.noHist}</div>`;
+        return;
+      }
+      box.innerHTML = calcHistory.map((item, idx) =>
+        `<div class="hist-item" onclick="loadHist(${idx})"><strong>${item.label}</strong> = ${item.res}</div>`
+      ).join("");
+    }
+
+    function loadHist(idx) {
+      const item = calcHistory[idx];
+      if (!item) return;
+      currentExpr = String(item.res);
+      updateScreen(item.res);
+    }
+
+    function clearHistory() {
+      calcHistory = [];
+      localStorage.removeItem("calcmido_hist");
+      renderHist();
+    }
+
+    function evalSimpleMath(raw) {
+      const s = raw
+        .replace(/π/g, "(" + Math.PI + ")")
+        .replace(/\be\b/g, "(" + Math.E + ")")
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/−/g, "-")
+        .replace(/\s+/g, "");
+
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        const ok = (c >= "0" && c <= "9") || "+-*/().%eE".indexOf(c) !== -1;
+        if (!ok) throw new Error("Invalid character");
+      }
+
+      const val = Function('"use strict"; return (' + s + ')')();
+      if (typeof val !== "number" || !Number.isFinite(val)) {
+        throw new Error("Invalid number");
+      }
+      return val;
+    }
+
+    function calculate() {
+      if (!currentExpr.trim()) return;
+      try {
+        const res = evalSimpleMath(currentExpr);
+        saveHist(currentExpr, res);
+        updateScreen(res);
+        currentExpr = String(res);
+      } catch (e) {
+        updateScreen("Error");
+      }
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n)) return NaN;
+      let f = 1;
+      for (let i = 2; i <= n; i++) f *= i;
+      return f;
+    }
+
+    function applyUnary(fn) {
+      const current = currentExpr ? evalSimpleMath(currentExpr) : Number(document.getElementById("outDisplay").textContent);
+      let res = NaN;
+      if (fn === "sqrt") res = Math.sqrt(current);
+      if (fn === "sin") res = Math.sin(current * Math.PI / 180);
+      if (fn === "cos") res = Math.cos(current * Math.PI / 180);
+      if (fn === "tan") res = Math.tan(current * Math.PI / 180);
+      if (fn === "log10") res = Math.log10(current);
+      if (fn === "ln") res = Math.log(current);
+      if (fn === "fact") res = factorial(current);
+      const label = `${fn}(${current})`;
+      saveHist(label, res);
+      currentExpr = String(res);
+      updateScreen(res);
+    }
+
+    function runCombinatorics(type) {
+      const parts = currentExpr.split(",").map(s => Number(s.trim()));
+      if (parts.length !== 2 || parts.some(isNaN)) {
+        updateScreen("Use: n,r");
+        return;
+      }
+      const [n, r] = parts;
+      const fn = factorial(n);
+      const fnr = factorial(n - r);
+      const fr = factorial(r);
+      const res = type === "nPr" ? fn / fnr : fn / (fr * fnr);
+      saveHist(`${type}(${n},${r})`, res);
+      currentExpr = String(res);
+      updateScreen(res);
+    }
+
+    function runBitwise(op) {
+      const parts = currentExpr.split(",").map(s => parseInt(s.trim(), 10));
+      if (parts.length !== 2 || parts.some(isNaN)) {
+        updateScreen("Use: a,b");
+        return;
+      }
+      const [a, b] = parts;
+      let res = 0;
+      if (op === "AND") res = a & b;
+      if (op === "OR") res = a | b;
+      if (op === "XOR") res = a ^ b;
+      if (op === "SHL") res = a << b;
+      if (op === "SHR") res = a >> b;
+      saveHist(`${a} ${op} ${b}`, res);
+      currentExpr = String(res);
+      updateScreen(res);
+    }
+
+    function showBases() {
+      const num = parseInt(document.getElementById("outDisplay").textContent, 10);
+      if (isNaN(num)) return;
+      document.getElementById("labResult").textContent =
+        `DEC: ${num} | BIN: ${num.toString(2)} | HEX: ${num.toString(16).toUpperCase()}`;
+    }
+
+    function memAction(m) {
+      const cur = Number(document.getElementById("outDisplay").textContent) || 0;
+      if (m === "M+") memory += cur;
+      if (m === "M-") memory -= cur;
+      if (m === "MR") {
+        currentExpr = String(memory);
+        updateScreen(memory);
+      }
+      if (m === "MC") memory = 0;
+      document.getElementById("labResult").textContent = `Memory (M): ${memory}`;
+    }
+
+    function calcStats() {
+      const nums = document.getElementById("statInput").value
+        .split(",")
+        .map(x => Number(x.trim()))
+        .filter(x => !isNaN(x));
+      if (!nums.length) return;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const avg = sum / nums.length;
+      document.getElementById("labResult").textContent = `Count: ${nums.length} | Sum: ${sum} | Mean: ${avg}`;
+    }
+
+    function calcSimpleInterest() {
+      const p = Number(document.getElementById("finP").value);
+      const r = Number(document.getElementById("finR").value);
+      const t = Number(document.getElementById("finT").value);
+      if ([p, r, t].some(isNaN)) return;
+      const si = (p * r * t) / 100;
+      document.getElementById("labResult").textContent = `Simple Interest: ${si} | Total: ${p + si}`;
+    }
+
+    function showStatsHelp() {
+      document.getElementById("labResult").textContent = (UI_TEXT[currentLang] || UI_TEXT.en).statsHelp;
+    }
+
+    function showFinHelp() {
+      document.getElementById("labResult").textContent = (UI_TEXT[currentLang] || UI_TEXT.en).finHelp;
+    }
+
+    window.addEventListener("keydown", function (e) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        appendVal(e.key);
+      } else if (["+", "-", "*", "/", "(", ")", ".", ",", "%"].includes(e.key)) {
+        e.preventDefault();
+        appendVal(e.key);
+      } else if (e.key === "^") {
+        e.preventDefault();
+        appendVal("**");
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        backspace();
+      } else if (e.key === "Escape" || e.key === "Delete") {
+        e.preventDefault();
+        clearAll();
+      }
+    });
+
+    setTheme(currentTheme);
+    applyLang();
+  </script>
+</body>
+</html>
