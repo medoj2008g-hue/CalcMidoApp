@@ -27,15 +27,18 @@ jobs:
 
       - name: Prepare www folder
         run: |
+          rm -rf www
           mkdir -p www
-          if [ -f index.html ]; then cp index.html www/index.html; fi
+          cp index.html www/index.html
           if [ -f calcmido_icon.png ]; then cp calcmido_icon.png www/calcmido_icon.png; fi
+          ls -la www
 
       - name: Install dependencies & setup Android
         run: |
           npm install
           npx cap add android
           npx cap sync android
+          ls -la android/app/src/main/assets/public
 
       - name: Generate Keystore & Build Signed APK
         run: |
