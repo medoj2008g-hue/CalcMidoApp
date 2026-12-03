@@ -89,7 +89,7 @@
 
     .app {
       width: 100%;
-      max-width: 920px;
+      max-width: 980px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -134,7 +134,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 7px 11px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: transform 0.06s ease, opacity 0.15s ease;
     }
@@ -157,10 +157,10 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.6fr 1fr;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 800px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -170,7 +170,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .screen {
@@ -178,7 +178,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      min-height: 92px;
+      min-height: 94px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -187,7 +187,7 @@
 
     .expr {
       color: var(--expr-color);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       min-height: 22px;
       word-break: break-all;
     }
@@ -199,6 +199,24 @@
       word-break: break-all;
     }
 
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sci-pad {
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .sci-pad.open {
+      display: grid;
+    }
+
     .keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -206,8 +224,8 @@
     }
 
     .key {
-      padding: 13px 8px;
-      font-size: 1rem;
+      padding: 11px 6px;
+      font-size: 0.95rem;
       font-weight: 600;
       border-radius: 10px;
     }
@@ -228,7 +246,7 @@
       gap: 14px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 800px) {
       .side-panel {
         border-left: none;
         border-top: 1px solid var(--border);
@@ -271,7 +289,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 7px 9px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .conv-out {
@@ -283,7 +301,7 @@
 
     .hist-list {
       list-style: none;
-      max-height: 150px;
+      max-height: 160px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -337,11 +355,19 @@
       font-size: 1.05rem;
     }
 
+    .about-list {
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: var(--pad-op);
       color: var(--txt-op);
@@ -372,30 +398,61 @@
           <div id="resView" class="res">0</div>
         </div>
 
+        <div class="mode-bar">
+          <button id="sciToggleBtn" class="btn-sec" type="button">Scientific Mode: OFF</button>
+          <button id="angleBtn" class="btn-sec" type="button">DEG</button>
+        </div>
+
+        <div id="sciPad" class="sci-pad">
+          <button class="key k-sci" data-val="sin(" type="button">sin</button>
+          <button class="key k-sci" data-val="cos(" type="button">cos</button>
+          <button class="key k-sci" data-val="tan(" type="button">tan</button>
+          <button class="key k-sci" data-val="log(" type="button">log</button>
+          <button class="key k-sci" data-val="ln(" type="button">ln</button>
+
+          <button class="key k-sci" data-val="asin(" type="button">sin⁻¹</button>
+          <button class="key k-sci" data-val="acos(" type="button">cos⁻¹</button>
+          <button class="key k-sci" data-val="atan(" type="button">tan⁻¹</button>
+          <button class="key k-sci" data-val="^2" type="button">x²</button>
+          <button class="key k-sci" data-val="^3" type="button">x³</button>
+
+          <button class="key k-sci" data-val="^" type="button">xʸ</button>
+          <button class="key k-sci" data-val="10^(" type="button">10ˣ</button>
+          <button class="key k-sci" data-val="e^(" type="button">eˣ</button>
+          <button class="key k-sci" data-val="sqrt(" type="button">√</button>
+          <button class="key k-sci" data-val="abs(" type="button">|x|</button>
+
+          <button class="key k-sci" data-val="fact(" type="button">n!</button>
+          <button class="key k-sci" data-val="inv(" type="button">1/x</button>
+          <button class="key k-sci" data-val="%" type="button">%</button>
+          <button class="key k-sci" data-val="π" type="button">π</button>
+          <button class="key k-sci" data-val="e" type="button">e</button>
+        </div>
+
         <div class="keypad">
           <button class="key k-clr" data-act="clear" type="button">C</button>
           <button class="key k-del" data-act="del" type="button">DEL</button>
-          <button class="key k-sci" data-val="Math.sqrt(" type="button">√</button>
-          <button class="key k-op" data-val="/" type="button">÷</button>
+          <button class="key k-sci" data-val="(" type="button">(</button>
+          <button class="key k-sci" data-val=")" type="button">)</button>
 
           <button class="key k-num" data-val="7" type="button">7</button>
           <button class="key k-num" data-val="8" type="button">8</button>
           <button class="key k-num" data-val="9" type="button">9</button>
-          <button class="key k-op" data-val="*" type="button">×</button>
+          <button class="key k-op" data-val="/" type="button">÷</button>
 
           <button class="key k-num" data-val="4" type="button">4</button>
           <button class="key k-num" data-val="5" type="button">5</button>
           <button class="key k-num" data-val="6" type="button">6</button>
-          <button class="key k-op" data-val="-" type="button">−</button>
+          <button class="key k-op" data-val="*" type="button">×</button>
 
           <button class="key k-num" data-val="1" type="button">1</button>
           <button class="key k-num" data-val="2" type="button">2</button>
           <button class="key k-num" data-val="3" type="button">3</button>
-          <button class="key k-op" data-val="+" type="button">+</button>
+          <button class="key k-op" data-val="-" type="button">−</button>
 
-          <button class="key k-sci" data-val="(" type="button">(</button>
           <button class="key k-num" data-val="0" type="button">0</button>
           <button class="key k-num" data-val="." type="button">.</button>
+          <button class="key k-op" data-val="+" type="button">+</button>
           <button class="key k-eq" data-act="eq" type="button">=</button>
         </div>
       </div>
@@ -448,13 +505,15 @@
         <span id="aboutModalTitle">About CalcMido Studio</span>
         <button id="closeAboutBtn" class="btn-sec" type="button">✕</button>
       </div>
-      <div><strong id="lblDev">Developer:</strong> Mohamed Atef</div>
-      <div><strong id="lblVer">Version:</strong> v2.5.0</div>
-      <div>
-        <strong id="lblSync">Sync Status:</strong>
-        <span id="modalSyncBadge" class="badge">Offline Cache</span>
-      </div>
-      <div id="modalLastSync" class="muted"></div>
+      <ol class="about-list">
+        <li><strong id="lblDev">Developer:</strong> Mohamed Atef</li>
+        <li><strong id="lblVer">Version:</strong> v2.5.0</li>
+        <li>
+          <strong id="lblSync">Sync Status:</strong>
+          <span id="modalSyncBadge" class="badge">Offline / Cached</span>
+          <span id="modalLastSync" class="muted"></span>
+        </li>
+      </ol>
     </div>
   </div>
 
@@ -466,7 +525,9 @@
         lastSync: "calcmido_fx_last_sync_v250",
         theme: "calcmido_theme_v250",
         lang: "calcmido_lang_v250",
-        hist: "calcmido_hist_v250"
+        hist: "calcmido_hist_v250",
+        sci: "calcmido_sci_v250",
+        deg: "calcmido_deg_v250"
       };
 
       const DEFAULT_RATES = {
@@ -483,6 +544,8 @@
       let customRates = {};
       let isLiveSynced = false;
       let lastSyncTime = "";
+      let isSciOpen = false;
+      let isDeg = true;
 
       const i18n = {
         en: {
@@ -499,7 +562,9 @@
           ver: "Version:",
           syncStatus: "Sync Status:",
           live: "Live Synced",
-          offline: "Offline / Cached"
+          offline: "Offline / Cached",
+          sciOn: "Scientific Mode: ON",
+          sciOff: "Scientific Mode: OFF"
         },
         ar: {
           dir: "rtl",
@@ -515,7 +580,9 @@
           ver: "الإصدار:",
           syncStatus: "حالة المزامنة:",
           live: "مزامنة مباشرة",
-          offline: "وضع أوفلاين / محفوظ"
+          offline: "وضع أوفلاين / محفوظ",
+          sciOn: "الوضع العلمي: مفعل",
+          sciOff: "الوضع العلمي: مغلق"
         }
       };
 
@@ -531,6 +598,9 @@
       const aboutModal = document.getElementById("aboutModal");
       const themeBtn = document.getElementById("themeBtn");
       const langSelect = document.getElementById("langSelect");
+      const sciPad = document.getElementById("sciPad");
+      const sciToggleBtn = document.getElementById("sciToggleBtn");
+      const angleBtn = document.getElementById("angleBtn");
 
       function loadState() {
         try {
@@ -546,12 +616,18 @@
           const savedHist = JSON.parse(localStorage.getItem(STORAGE_KEYS.hist) || "[]");
           if (Array.isArray(savedHist)) history = savedHist;
 
+          isSciOpen = localStorage.getItem(STORAGE_KEYS.sci) === "1";
+          const savedDeg = localStorage.getItem(STORAGE_KEYS.deg);
+          if (savedDeg !== null) isDeg = savedDeg === "1";
+
           const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
           applyTheme(savedTheme);
 
           const savedLang = localStorage.getItem(STORAGE_KEYS.lang) || "en";
           langSelect.value = savedLang;
           applyLang(savedLang);
+          applySciState();
+          applyAngleState();
         } catch (_) {}
       }
 
@@ -580,8 +656,22 @@
         document.getElementById("lblDev").textContent = t.dev;
         document.getElementById("lblVer").textContent = t.ver;
         document.getElementById("lblSync").textContent = t.syncStatus;
+        sciToggleBtn.textContent = isSciOpen ? t.sciOn : t.sciOff;
         try { localStorage.setItem(STORAGE_KEYS.lang, lang); } catch (_) {}
         updateSyncLabels();
+      }
+
+      function applySciState() {
+        const t = i18n[langSelect.value] || i18n.en;
+        if (isSciOpen) sciPad.classList.add("open");
+        else sciPad.classList.remove("open");
+        sciToggleBtn.textContent = isSciOpen ? t.sciOn : t.sciOff;
+        try { localStorage.setItem(STORAGE_KEYS.sci, isSciOpen ? "1" : "0"); } catch (_) {}
+      }
+
+      function applyAngleState() {
+        angleBtn.textContent = isDeg ? "DEG" : "RAD";
+        try { localStorage.setItem(STORAGE_KEYS.deg, isDeg ? "1" : "0"); } catch (_) {}
       }
 
       function updateSyncLabels() {
@@ -591,11 +681,49 @@
         fxStatus.textContent = lastSyncTime ? `${statusText} (${lastSyncTime})` : statusText;
         const badge = document.getElementById("modalSyncBadge");
         badge.textContent = statusText;
-        document.getElementById("modalLastSync").textContent = lastSyncTime ? `Last sync: ${lastSyncTime}` : "";
+        document.getElementById("modalLastSync").textContent = lastSyncTime ? `— ${lastSyncTime}` : "";
       }
 
       function updateCalcDisplay() {
         exprView.textContent = expr;
+      }
+
+      function toRad(x) { return isDeg ? (x * Math.PI) / 180 : x; }
+      function fromRad(x) { return isDeg ? (x * 180) / Math.PI : x; }
+      function sin(x) { return Math.sin(toRad(x)); }
+      function cos(x) { return Math.cos(toRad(x)); }
+      function tan(x) { return Math.tan(toRad(x)); }
+      function asin(x) { return fromRad(Math.asin(x)); }
+      function acos(x) { return fromRad(Math.acos(x)); }
+      function atan(x) { return fromRad(Math.atan(x)); }
+      function log(x) { return Math.log10(x); }
+      function ln(x) { return Math.log(x); }
+      function sqrt(x) { return Math.sqrt(x); }
+      function abs(x) { return Math.abs(x); }
+      function inv(x) { return 1 / x; }
+      function fact(n) {
+        if (n < 0 || !Number.isInteger(n) || n > 170) return NaN;
+        let r = 1;
+        for (let i = 2; i <= n; i++) r *= i;
+        return r;
+      }
+
+      function compileMathExpr(raw) {
+        let s = raw
+          .replace(/π/g, `(${Math.PI})`)
+          .replace(/\be\b/g, `(${Math.E})`)
+          .replace(/10\^\(/g, "(10**(")
+          .replace(/e\^\(/g, "(Math.E**(")
+          .replace(/\^/g, "**")
+          .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+
+        const allowed = /^[0-9+\-*/().%\s,a-zA-Z_*]+$/;
+        if (!allowed.test(s)) throw new Error("Invalid chars");
+        return Function(
+          "sin", "cos", "tan", "asin", "acos", "atan",
+          "log", "ln", "sqrt", "abs", "inv", "fact",
+          `"use strict"; return (${s});`
+        )(sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, inv, fact);
       }
 
       function evalExpression() {
@@ -604,10 +732,9 @@
           return;
         }
         try {
-          const sanitized = expr.replace(/[^0-9+\-*/().Mathsqrt\s]/g, "");
-          const val = Function('"use strict"; return (' + sanitized + ')')();
+          const val = compileMathExpr(expr);
           if (typeof val === "number" && Number.isFinite(val)) {
-            const formatted = String(Math.round(val * 1e8) / 1e8);
+            const formatted = String(Math.round(val * 1e10) / 1e10);
             resView.textContent = formatted;
             history.unshift({ e: expr, r: formatted });
             history = history.slice(0, 25);
@@ -679,7 +806,7 @@
         convertCurrency();
       }
 
-      document.querySelectorAll(".keypad button").forEach((btn) => {
+      document.querySelectorAll("button[data-act], button[data-val]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const act = btn.getAttribute("data-act");
           const val = btn.getAttribute("data-val");
@@ -697,6 +824,16 @@
             updateCalcDisplay();
           }
         });
+      });
+
+      sciToggleBtn.addEventListener("click", () => {
+        isSciOpen = !isSciOpen;
+        applySciState();
+      });
+
+      angleBtn.addEventListener("click", () => {
+        isDeg = !isDeg;
+        applyAngleState();
       });
 
       themeBtn.addEventListener("click", () => {
