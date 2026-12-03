@@ -2,40 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CalcMido Studio</title>
   <link id="favIcon" rel="icon" type="image/png" href="calcmido_icon.png" />
   <style>
     :root {
       --bg-main: #0b0d10;
-      --bg-panel: #10141a;
-      --bg-screen: #07090c;
+      --bg-panel: #12161c;
+      --bg-screen: #090b0e;
       --bg-hist: #0e1217;
-      --border: #202631;
-      --fg-main: #f8fafc;
-      --fg-muted: #94a3b8;
+      --border: #1e2631;
+      --fg-main: #f3f4f6;
+      --fg-muted: #9ca3af;
       --pad-num: #181e27;
-      --pad-op: #172b42;
-      --pad-sci: #261d3b;
+      --pad-op: #172542;
+      --pad-sci: #161d2b;
       --pad-stat: #153127;
-      --pad-prog: #312012;
-      --pad-mem: #142b24;
-      --pad-clr: #35161d;
-      --pad-del: #312310;
-      --pad-eq: #143829;
-      --pad-theme: #1a2230;
-      --txt-num: #f8fafc;
-      --txt-op: #38bdf8;
-      --txt-sci: #d8b4fe;
+      --pad-prog: #2f1b12;
+      --pad-mem: #14263b;
+      --pad-clr: #3b171b;
+      --pad-del: #2b2317;
+      --pad-eq: #1d4ed8;
+      --pad-theme: #1f2937;
+      --txt-num: #f9fafb;
+      --txt-op: #93c5fd;
+      --txt-sci: #a5b4fc;
       --txt-stat: #6ee7b7;
       --txt-prog: #fdba74;
-      --txt-mem: #5eead4;
-      --txt-clr: #f87171;
-      --txt-del: #fbbf24;
-      --txt-eq: #4ade80;
-      --expr-color: #f8fafc;
-      --res-color: #94a3b8;
-      --accent: #38bdf8;
+      --txt-mem: #7dd3fc;
+      --txt-clr: #fca5a5;
+      --txt-del: #fcd34d;
+      --txt-eq: #ffffff;
+      --expr-color: #9ca3af;
+      --res-color: #60a5fa;
+      --accent: #3b82f6;
     }
 
     body.theme-soft {
@@ -68,3 +68,694 @@
       --expr-color: #0f172a;
       --res-color: #2563eb;
       --accent: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--fg-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-hist);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    select, .btn-sec {
+      background: var(--pad-theme);
+      color: var(--fg-main);
+    }
+
+    .btn-pri {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+    }
+
+    @media (max-width: 760px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-side {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .screen {
+      background: var(--bg-screen);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+    }
+
+    .expr {
+      color: var(--expr-color);
+      font-size: 0.95rem;
+      min-height: 22px;
+      word-break: break-all;
+    }
+
+    .res {
+      color: var(--res-color);
+      font-size: 1.85rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .key {
+      padding: 13px 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .k-num { background: var(--pad-num); color: var(--txt-num); }
+    .k-op  { background: var(--pad-op); color: var(--txt-op); }
+    .k-sci { background: var(--pad-sci); color: var(--txt-sci); }
+    .k-clr { background: var(--pad-clr); color: var(--txt-clr); }
+    .k-del { background: var(--pad-del); color: var(--txt-del); }
+    .k-eq  { background: var(--pad-eq); color: var(--txt-eq); }
+
+    .side-panel {
+      border-left: 1px solid var(--border);
+      background: var(--bg-hist);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .side-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .muted {
+      color: var(--fg-muted);
+      font-size: 0.82rem;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row-flex input, .row-flex select {
+      flex: 1;
+      background: var(--bg-screen);
+      color: var(--fg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.9rem;
+    }
+
+    .conv-out {
+      font-weight: 700;
+      color: var(--res-color);
+      font-size: 1.05rem;
+      padding-top: 4px;
+    }
+
+    .hist-list {
+      list-style: none;
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .hist-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-hist);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      color: var(--fg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--pad-op);
+      color: var(--txt-op);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <img src="calcmido_icon.png" alt="CalcMido" onerror="this.style.display='none'" />
+        <span id="appTitleText">CalcMido Studio</span>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="themeBtn" class="btn-sec" type="button">Theme: Dark</button>
+        <button id="aboutBtn" class="btn-pri" type="button">About</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="calc-side">
+        <div class="screen">
+          <div id="exprView" class="expr"></div>
+          <div id="resView" class="res">0</div>
+        </div>
+
+        <div class="keypad">
+          <button class="key k-clr" data-act="clear" type="button">C</button>
+          <button class="key k-del" data-act="del" type="button">DEL</button>
+          <button class="key k-sci" data-val="Math.sqrt(" type="button">√</button>
+          <button class="key k-op" data-val="/" type="button">÷</button>
+
+          <button class="key k-num" data-val="7" type="button">7</button>
+          <button class="key k-num" data-val="8" type="button">8</button>
+          <button class="key k-num" data-val="9" type="button">9</button>
+          <button class="key k-op" data-val="*" type="button">×</button>
+
+          <button class="key k-num" data-val="4" type="button">4</button>
+          <button class="key k-num" data-val="5" type="button">5</button>
+          <button class="key k-num" data-val="6" type="button">6</button>
+          <button class="key k-op" data-val="-" type="button">−</button>
+
+          <button class="key k-num" data-val="1" type="button">1</button>
+          <button class="key k-num" data-val="2" type="button">2</button>
+          <button class="key k-num" data-val="3" type="button">3</button>
+          <button class="key k-op" data-val="+" type="button">+</button>
+
+          <button class="key k-sci" data-val="(" type="button">(</button>
+          <button class="key k-num" data-val="0" type="button">0</button>
+          <button class="key k-num" data-val="." type="button">.</button>
+          <button class="key k-eq" data-act="eq" type="button">=</button>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="card">
+          <div class="card-title">
+            <span id="fxTitle">Currency Converter</span>
+            <button id="syncBtn" class="btn-sec" type="button">Sync</button>
+          </div>
+          <div class="row-flex">
+            <input id="fxAmount" type="number" step="any" value="100" />
+            <select id="fxFrom">
+              <option value="USD">USD</option>
+              <option value="EGP">EGP</option>
+              <option value="EUR">EUR</option>
+              <option value="SAR">SAR</option>
+              <option value="GBP">GBP</option>
+            </select>
+            <select id="fxTo">
+              <option value="EGP">EGP</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="SAR">SAR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div class="row-flex">
+            <input id="fxCustomRate" type="number" step="any" placeholder="Custom rate (optional)" />
+            <button id="saveRateBtn" class="btn-sec" type="button">Set</button>
+          </div>
+          <div id="fxResult" class="conv-out">--</div>
+          <div id="fxStatus" class="muted">Offline / Cached ready</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="histTitle">History</span>
+            <button id="clearHistBtn" class="btn-sec" type="button">Clear</button>
+          </div>
+          <ul id="histList" class="hist-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="aboutModalTitle">About CalcMido Studio</span>
+        <button id="closeAboutBtn" class="btn-sec" type="button">✕</button>
+      </div>
+      <div><strong id="lblDev">Developer:</strong> Mohamed Atef</div>
+      <div><strong id="lblVer">Version:</strong> v2.5.0</div>
+      <div>
+        <strong id="lblSync">Sync Status:</strong>
+        <span id="modalSyncBadge" class="badge">Offline Cache</span>
+      </div>
+      <div id="modalLastSync" class="muted"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        rates: "calcmido_fx_rates_v250",
+        custom: "calcmido_fx_custom_v250",
+        lastSync: "calcmido_fx_last_sync_v250",
+        theme: "calcmido_theme_v250",
+        lang: "calcmido_lang_v250",
+        hist: "calcmido_hist_v250"
+      };
+
+      const DEFAULT_RATES = {
+        USD: 1,
+        EGP: 50.0,
+        EUR: 0.92,
+        SAR: 3.75,
+        GBP: 0.79
+      };
+
+      let expr = "";
+      let history = [];
+      let rates = Object.assign({}, DEFAULT_RATES);
+      let customRates = {};
+      let isLiveSynced = false;
+      let lastSyncTime = "";
+
+      const i18n = {
+        en: {
+          dir: "ltr",
+          fxTitle: "Currency Converter",
+          sync: "Sync",
+          set: "Set",
+          customPh: "Custom rate (optional)",
+          histTitle: "History",
+          clear: "Clear",
+          about: "About",
+          aboutTitle: "About CalcMido Studio",
+          dev: "Developer:",
+          ver: "Version:",
+          syncStatus: "Sync Status:",
+          live: "Live Synced",
+          offline: "Offline / Cached"
+        },
+        ar: {
+          dir: "rtl",
+          fxTitle: "محول العملات",
+          sync: "مزامنة",
+          set: "حفظ",
+          customPh: "سعر مخصص (اختياري)",
+          histTitle: "السجل",
+          clear: "مسح",
+          about: "حول",
+          aboutTitle: "حول CalcMido Studio",
+          dev: "المطور:",
+          ver: "الإصدار:",
+          syncStatus: "حالة المزامنة:",
+          live: "مزامنة مباشرة",
+          offline: "وضع أوفلاين / محفوظ"
+        }
+      };
+
+      const exprView = document.getElementById("exprView");
+      const resView = document.getElementById("resView");
+      const histList = document.getElementById("histList");
+      const fxAmount = document.getElementById("fxAmount");
+      const fxFrom = document.getElementById("fxFrom");
+      const fxTo = document.getElementById("fxTo");
+      const fxCustomRate = document.getElementById("fxCustomRate");
+      const fxResult = document.getElementById("fxResult");
+      const fxStatus = document.getElementById("fxStatus");
+      const aboutModal = document.getElementById("aboutModal");
+      const themeBtn = document.getElementById("themeBtn");
+      const langSelect = document.getElementById("langSelect");
+
+      function loadState() {
+        try {
+          const savedRates = JSON.parse(localStorage.getItem(STORAGE_KEYS.rates) || "null");
+          if (savedRates && typeof savedRates === "object") {
+            rates = Object.assign({}, DEFAULT_RATES, savedRates);
+          }
+          const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.custom) || "{}");
+          if (savedCustom && typeof savedCustom === "object") {
+            customRates = savedCustom;
+          }
+          lastSyncTime = localStorage.getItem(STORAGE_KEYS.lastSync) || "";
+          const savedHist = JSON.parse(localStorage.getItem(STORAGE_KEYS.hist) || "[]");
+          if (Array.isArray(savedHist)) history = savedHist;
+
+          const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
+          applyTheme(savedTheme);
+
+          const savedLang = localStorage.getItem(STORAGE_KEYS.lang) || "en";
+          langSelect.value = savedLang;
+          applyLang(savedLang);
+        } catch (_) {}
+      }
+
+      function applyTheme(mode) {
+        if (mode === "soft") {
+          document.body.classList.add("theme-soft");
+          themeBtn.textContent = "Theme: Soft";
+        } else {
+          document.body.classList.remove("theme-soft");
+          themeBtn.textContent = "Theme: Dark";
+        }
+        try { localStorage.setItem(STORAGE_KEYS.theme, mode); } catch (_) {}
+      }
+
+      function applyLang(lang) {
+        const t = i18n[lang] || i18n.en;
+        document.documentElement.dir = t.dir;
+        document.getElementById("fxTitle").textContent = t.fxTitle;
+        document.getElementById("syncBtn").textContent = t.sync;
+        document.getElementById("saveRateBtn").textContent = t.set;
+        fxCustomRate.placeholder = t.customPh;
+        document.getElementById("histTitle").textContent = t.histTitle;
+        document.getElementById("clearHistBtn").textContent = t.clear;
+        document.getElementById("aboutBtn").textContent = t.about;
+        document.getElementById("aboutModalTitle").textContent = t.aboutTitle;
+        document.getElementById("lblDev").textContent = t.dev;
+        document.getElementById("lblVer").textContent = t.ver;
+        document.getElementById("lblSync").textContent = t.syncStatus;
+        try { localStorage.setItem(STORAGE_KEYS.lang, lang); } catch (_) {}
+        updateSyncLabels();
+      }
+
+      function updateSyncLabels() {
+        const lang = langSelect.value || "en";
+        const t = i18n[lang] || i18n.en;
+        const statusText = isLiveSynced ? t.live : t.offline;
+        fxStatus.textContent = lastSyncTime ? `${statusText} (${lastSyncTime})` : statusText;
+        const badge = document.getElementById("modalSyncBadge");
+        badge.textContent = statusText;
+        document.getElementById("modalLastSync").textContent = lastSyncTime ? `Last sync: ${lastSyncTime}` : "";
+      }
+
+      function updateCalcDisplay() {
+        exprView.textContent = expr;
+      }
+
+      function evalExpression() {
+        if (!expr.trim()) {
+          resView.textContent = "0";
+          return;
+        }
+        try {
+          const sanitized = expr.replace(/[^0-9+\-*/().Mathsqrt\s]/g, "");
+          const val = Function('"use strict"; return (' + sanitized + ')')();
+          if (typeof val === "number" && Number.isFinite(val)) {
+            const formatted = String(Math.round(val * 1e8) / 1e8);
+            resView.textContent = formatted;
+            history.unshift({ e: expr, r: formatted });
+            history = history.slice(0, 25);
+            try { localStorage.setItem(STORAGE_KEYS.hist, JSON.stringify(history)); } catch (_) {}
+            renderHistory();
+          } else {
+            resView.textContent = "Error";
+          }
+        } catch (_) {
+          resView.textContent = "Error";
+        }
+      }
+
+      function renderHistory() {
+        histList.innerHTML = "";
+        history.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "hist-item";
+          li.innerHTML = `<span>${item.e}</span><strong>${item.r}</strong>`;
+          histList.appendChild(li);
+        });
+      }
+
+      function getEffectiveRate(from, to) {
+        const pairKey = `${from}_${to}`;
+        if (customRates[pairKey] && Number(customRates[pairKey]) > 0) {
+          return Number(customRates[pairKey]);
+        }
+        const rFrom = rates[from] || 1;
+        const rTo = rates[to] || 1;
+        return rTo / rFrom;
+      }
+
+      function convertCurrency() {
+        const amt = parseFloat(fxAmount.value);
+        const from = fxFrom.value;
+        const to = fxTo.value;
+        if (Number.isNaN(amt)) {
+          fxResult.textContent = "--";
+          return;
+        }
+        const rate = getEffectiveRate(from, to);
+        const out = amt * rate;
+        fxResult.textContent = `${amt} ${from} = ${out.toFixed(2)} ${to}`;
+      }
+
+      async function syncLiveRates() {
+        try {
+          const resp = await fetch("https://open.er-api.com/v6/latest/USD");
+          if (!resp.ok) throw new Error("Network response not ok");
+          const data = await resp.json();
+          if (data && data.rates) {
+            Object.keys(DEFAULT_RATES).forEach((code) => {
+              if (typeof data.rates[code] === "number") {
+                rates[code] = data.rates[code];
+              }
+            });
+            isLiveSynced = true;
+            lastSyncTime = new Date().toLocaleTimeString();
+            try {
+              localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(rates));
+              localStorage.setItem(STORAGE_KEYS.lastSync, lastSyncTime);
+            } catch (_) {}
+          }
+        } catch (_) {
+          isLiveSynced = false;
+        }
+        updateSyncLabels();
+        convertCurrency();
+      }
+
+      document.querySelectorAll(".keypad button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const act = btn.getAttribute("data-act");
+          const val = btn.getAttribute("data-val");
+          if (act === "clear") {
+            expr = "";
+            resView.textContent = "0";
+            updateCalcDisplay();
+          } else if (act === "del") {
+            expr = expr.slice(0, -1);
+            updateCalcDisplay();
+          } else if (act === "eq") {
+            evalExpression();
+          } else if (val) {
+            expr += val;
+            updateCalcDisplay();
+          }
+        });
+      });
+
+      themeBtn.addEventListener("click", () => {
+        const next = document.body.classList.contains("theme-soft") ? "dark" : "soft";
+        applyTheme(next);
+      });
+
+      langSelect.addEventListener("change", () => applyLang(langSelect.value));
+
+      document.getElementById("aboutBtn").addEventListener("click", () => {
+        updateSyncLabels();
+        aboutModal.classList.add("open");
+      });
+
+      document.getElementById("closeAboutBtn").addEventListener("click", () => {
+        aboutModal.classList.remove("open");
+      });
+
+      aboutModal.addEventListener("click", (e) => {
+        if (e.target === aboutModal) aboutModal.classList.remove("open");
+      });
+
+      document.getElementById("syncBtn").addEventListener("click", syncLiveRates);
+
+      document.getElementById("saveRateBtn").addEventListener("click", () => {
+        const val = parseFloat(fxCustomRate.value);
+        const key = `${fxFrom.value}_${fxTo.value}`;
+        if (!Number.isNaN(val) && val > 0) {
+          customRates[key] = val;
+        } else {
+          delete customRates[key];
+        }
+        try { localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(customRates)); } catch (_) {}
+        convertCurrency();
+      });
+
+      fxAmount.addEventListener("input", convertCurrency);
+      fxFrom.addEventListener("change", () => {
+        const k = `${fxFrom.value}_${fxTo.value}`;
+        fxCustomRate.value = customRates[k] || "";
+        convertCurrency();
+      });
+      fxTo.addEventListener("change", () => {
+        const k = `${fxFrom.value}_${fxTo.value}`;
+        fxCustomRate.value = customRates[k] || "";
+        convertCurrency();
+      });
+
+      document.getElementById("clearHistBtn").addEventListener("click", () => {
+        history = [];
+        try { localStorage.removeItem(STORAGE_KEYS.hist); } catch (_) {}
+        renderHistory();
+      });
+
+      loadState();
+      renderHistory();
+      convertCurrency();
+      syncLiveRates();
+    })();
+  </script>
+</body>
+</html>
