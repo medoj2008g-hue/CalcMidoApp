@@ -37,24 +37,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Generate Keystore Once (Temporary)
-        run: |
-          mkdir -p android/app
-          keytool -genkeypair -v -keystore android/app/calcmido-release.keystore -alias calcmido_key \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass MidoCalc123! -keypass MidoCalc123! \
-            -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
-          echo "=== COPY BASE64 BELOW ==="
-          base64 -w 0 android/app/calcmido-release.keystore
-          echo ""
-          echo "=== END BASE64 ==="
-
       - name: Decode Signing Keystore
         run: |
           mkdir -p android/app
-          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 --decode > android/app/calcmido-release.keystore
-          fi
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 --decode > android/app/calcmido-release.keystore
 
       - name: Build Signed APK
         run: |
