@@ -39,25 +39,29 @@ jobs:
 
       - name: Generate Keystore Once (Temporary)
         run: |
-          keytool -genkeypair -v -keystore calcmido.keystore -alias calcmido_key \
+          mkdir -p android/app
+          keytool -genkeypair -v -keystore android/app/calcmido-release.keystore -alias calcmido_key \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass MidoCalc123! -keypass MidoCalc123! \
             -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
           echo "=== COPY BASE64 BELOW ==="
-          base64 -w 0 calcmido.keystore
+          base64 -w 0 android/app/calcmido-release.keystore
           echo ""
           echo "=== END BASE64 ==="
 
       - name: Decode Signing Keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/calcmido-release.keystore
+          mkdir -p android/app
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 --decode > android/app/calcmido-release.keystore
+          fi
 
       - name: Build Signed APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file=calcmido-release.keystore \
+            -Pandroid.injected.signing.store.file=app/calcmido-release.keystore \
             -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
             -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS }}" \
             -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD }}" \
