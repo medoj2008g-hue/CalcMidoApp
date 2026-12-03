@@ -1,19 +1,58 @@
-name: Generate Fixed Keystore
+name: Build CalcMido APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ "main" ]
 
 jobs:
-  gen-key:
+  build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
-      - name: Generate Keystore & Print Base64
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Accept Android SDK Licenses
         run: |
-          keytool -genkeypair -v -keystore /tmp/calcmido-release.keystore -alias calcmido_key \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass MidoCalc123! -keypass MidoCalc123! \
-            -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
-          echo "=== COPY BELOW THIS LINE ==="
-          base64 -w 0 /tmp/calcmido-release.keystore
-          echo ""
-          echo "=== END ==="
+          yes | sdkmanager --licenses || true
+
+      - name: Prepare www folder
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -f calcmido_icon.png ]; then cp calcmido_icon.png www/calcmido_icon.png; fi
+
+      - name: Install dependencies & setup Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Decode Keystore & Build Signed APK
+        run: |
+          mkdir -p android/app
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > android/app/calcmido-release.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$(pwd)/app/calcmido-release.keystore" \
+            -Pandroid.injected.signing.store.password="MidoCalc123!" \
+            -Pandroid.injected.signing.key.alias="calcmido_key" \
+            -Pandroid.injected.signing.key.password="MidoCalc123!" \
+            --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CalcMido-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
