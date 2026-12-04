@@ -1007,16 +1007,16 @@
     </div>
   </div>
 
-  <!-- نافذة تجربة الإعلان البيني -->
+  <!-- نافذة احتياطية عند الفتح خارج تطبيق الأندرويد -->
   <div class="ad-sim-backdrop" id="adSimModal">
     <div class="ad-sim-card">
       <div class="ad-sim-top">
-        <span class="ad-sim-badge">إعلان تجريبي • Test Ad</span>
+        <span class="ad-sim-badge">AdMob Interstitial</span>
         <span id="adCountdownText">إغلاق خلال 3 ثوانٍ</span>
       </div>
       <div class="ad-sim-body">
         <strong style="font-size:1.15rem; color:var(--green);" id="adPlacementHeading">مساحة إعلان بيني (Interstitial)</strong>
-        <span style="font-size:0.9rem; color:var(--muted);" id="adPlacementDesc">يظهر تلقائيًا حسب نقطة التشغيل المحددة في CalcMido Studio.</span>
+        <span style="font-size:0.9rem; color:var(--muted);" id="adPlacementDesc">وحدة الإعلان الحقيقية متصلة بمعرّف CalcMido_Interstitial.</span>
       </div>
       <button type="button" class="action-btn green" id="closeAdSimBtn" disabled>انتظر (3)</button>
     </div>
@@ -1041,15 +1041,74 @@
 
     const OWNER_PIN = "2008";
 
-    // إعداد الإعلان البيني التجريبي في المواضع المحددة
+    // إعداد Google AdMob الحقيقي + المواضع الخمسة
+    const ADMOB_INTERSTITIAL_ID = "ca-app-pub-3390999733437809/4625102607";
     const SHOW_AD_EVERY_N_CALCS = 5;
     const AD_WAIT_SECONDS = 3;
     let calcCounterForAd = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
     let adTimerId = null;
     let fxAmountAdTimer = null;
     let lastFxAmountAdAt = 0;
+    let admobReady = false;
+    let isPreparingAd = false;
 
-    function openTestInterstitialAd(placementLabel = "مساحة إعلان بيني (Interstitial)") {
+    function getCapacitorAdMob() {
+      const cap = window.Capacitor;
+      if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) {
+        return null;
+      }
+      return cap.Plugins && cap.Plugins.AdMob ? cap.Plugins.AdMob : null;
+    }
+
+    async function initRealAdMob() {
+      const AdMob = getCapacitorAdMob();
+      if (!AdMob || admobReady) return;
+      try {
+        await AdMob.initialize({
+          initializeForTesting: false
+        });
+        admobReady = true;
+        await preloadRealInterstitial();
+      } catch (err) {
+        console.warn("AdMob init error:", err);
+      }
+    }
+
+    async function preloadRealInterstitial() {
+      const AdMob = getCapacitorAdMob();
+      if (!AdMob || isPreparingAd) return;
+      try {
+        isPreparingAd = true;
+        await AdMob.prepareInterstitial({
+          adId: ADMOB_INTERSTITIAL_ID,
+          isTesting: false
+        });
+      } catch (err) {
+        console.warn("AdMob preload error:", err);
+      } finally {
+        isPreparingAd = false;
+      }
+    }
+
+    async function openTestInterstitialAd(placementLabel = "مساحة إعلان بيني (Interstitial)") {
+      const AdMob = getCapacitorAdMob();
+      if (AdMob) {
+        try {
+          if (!admobReady) {
+            await initRealAdMob();
+          }
+          await AdMob.prepareInterstitial({
+            adId: ADMOB_INTERSTITIAL_ID,
+            isTesting: false
+          });
+          await AdMob.showInterstitial();
+          preloadRealInterstitial();
+          return;
+        } catch (err) {
+          console.warn("AdMob show error:", err);
+        }
+      }
+
       const modal = document.getElementById("adSimModal");
       const closeBtn = document.getElementById("closeAdSimBtn");
       const countText = document.getElementById("adCountdownText");
@@ -1773,6 +1832,7 @@
     renderCurrencyCards();
     renderHistoryList();
     syncWorldRates();
+    initRealAdMob();
     checkFirstLaunchForVersion();
   </script>
 </body>
