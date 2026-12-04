@@ -658,6 +658,46 @@
       font-size: 1rem;
       font-weight: 900;
     }
+
+    .interstitial-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1.5px solid var(--blue);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .interstitial-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .interstitial-badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .interstitial-banner-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body data-theme="dark-matte" class="hard-mode">
@@ -852,7 +892,26 @@
     </div>
   </div>
 
-  <!-- نافذة مزايا الإصدار الجديد (تظهر أول مرة من فتح الإصدار) -->
+  <!-- نافذة الإعلان البيني المتقطع (تظهر كل 6 عمليات حسابية ناجحة) -->
+  <div class="modal-bg" id="interstitialAdModal">
+    <div class="interstitial-card">
+      <div class="interstitial-tag-row">
+        <span class="interstitial-badge" id="adSponsorBadge">إعلان • CalcMido Studio</span>
+        <span id="adCountdownText">إغلاق بعد 5 ث</span>
+      </div>
+      <div class="interstitial-banner-box">
+        <strong style="font-size:1.15rem;" id="adHeadlineText">استوديو كالك ميدو • حسابات وعملات فورية</strong>
+        <p style="font-size:0.92rem; color:var(--muted); line-height:1.5;" id="adBodyText">
+          بدّل بين الوضع السهل والصعب أو حوّل العملات مباشرة من نفس الشاشة.
+        </p>
+      </div>
+      <button type="button" class="action-btn green" id="closeInterstitialAdBtn" disabled>
+        انتظر...
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة مزايا الإصدار الجديد -->
   <div class="modal-bg" id="whatsNewModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -971,39 +1030,62 @@
 
     const OWNER_PIN = "2008";
 
-    // أثناء الاختبار نستخدم معرّف الاختبار الرسمي وisTesting: true
-    // قبل الإصدار النهائي استبدل المعرّف بمعرّف الوحدة الإعلانية الحقيقي من AdMob واجعل isTesting: false
-    const ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712";
-    const AD_EVERY_N_CALCULATIONS = 6;
-    let calcAdStepCounter = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
+    // إعلان بيني يظهر مرة كل 6 عمليات حسابية ناجحة بدون أي إضافة أصلية تسبب كراش
+    const SHOW_AD_EVERY_N_CALCS = 6;
+    const AD_COUNTDOWN_SECONDS = 5;
+    let calcCounterForAd = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
+    let adTimerInterval = null;
 
-    async function triggerPeriodicInterstitialAd() {
-      calcAdStepCounter += 1;
-      localStorage.setItem("mido_calc_ad_counter", String(calcAdStepCounter));
+    function openPeriodicInterstitialAd() {
+      calcCounterForAd += 1;
+      localStorage.setItem("mido_calc_ad_counter", String(calcCounterForAd));
 
-      if (calcAdStepCounter < AD_EVERY_N_CALCULATIONS) return;
+      if (calcCounterForAd < SHOW_AD_EVERY_N_CALCS) return;
 
-      calcAdStepCounter = 0;
+      calcCounterForAd = 0;
       localStorage.setItem("mido_calc_ad_counter", "0");
 
-      try {
-        const AdMobPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
-        if (!AdMobPlugin) return;
+      const modalEl = document.getElementById("interstitialAdModal");
+      const closeBtn = document.getElementById("closeInterstitialAdBtn");
+      const countdownEl = document.getElementById("adCountdownText");
 
-        await AdMobPlugin.initialize({
-          initializeForTesting: true
-        });
-
-        await AdMobPlugin.prepareInterstitial({
-          adId: ADMOB_TEST_INTERSTITIAL_ID,
-          isTesting: true
-        });
-
-        await AdMobPlugin.showInterstitial();
-      } catch (err) {
-        console.warn("AdMob interstitial skipped:", err);
+      if (adTimerInterval) {
+        clearInterval(adTimerInterval);
+        adTimerInterval = null;
       }
+
+      let remaining = AD_COUNTDOWN_SECONDS;
+      closeBtn.disabled = true;
+      closeBtn.textContent = currentLang === "ar" ? "انتظر..." : "Wait...";
+      countdownEl.textContent = currentLang === "ar"
+        ? `إغلاق بعد ${remaining} ث`
+        : `Close in ${remaining}s`;
+
+      modalEl.classList.add("open");
+
+      adTimerInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          countdownEl.textContent = currentLang === "ar"
+            ? `إغلاق بعد ${remaining} ث`
+            : `Close in ${remaining}s`;
+        } else {
+          clearInterval(adTimerInterval);
+          adTimerInterval = null;
+          countdownEl.textContent = currentLang === "ar" ? "جاهز للإغلاق" : "Ready";
+          closeBtn.disabled = false;
+          closeBtn.textContent = currentLang === "ar" ? "إغلاق الإعلان" : "Close Ad";
+        }
+      }, 1000);
     }
+
+    document.getElementById("closeInterstitialAdBtn").addEventListener("click", () => {
+      if (adTimerInterval) {
+        clearInterval(adTimerInterval);
+        adTimerInterval = null;
+      }
+      document.getElementById("interstitialAdModal").classList.remove("open");
+    });
 
     const WORLD_CURRENCIES = [
       { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
@@ -1228,7 +1310,7 @@
           setDisplay(exprStr, `= ${formatted}`);
           if (saveToHistory) {
             saveHistoryEntry(exprStr, formatted);
-            triggerPeriodicInterstitialAd();
+            openPeriodicInterstitialAd();
           }
         } else {
           setDisplay(exprStr, saveToHistory ? "= Error" : "...");
