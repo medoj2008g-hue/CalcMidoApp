@@ -658,6 +658,61 @@
       font-size: 1rem;
       font-weight: 900;
     }
+
+    .ad-sim-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .ad-sim-backdrop.open {
+      display: flex;
+    }
+
+    .ad-sim-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1.5px solid var(--green);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .ad-sim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ad-sim-badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ad-sim-body {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body data-theme="dark-matte" class="hard-mode">
@@ -952,6 +1007,21 @@
     </div>
   </div>
 
+  <!-- نافذة تجربة الإعلان البيني كل 6 عمليات -->
+  <div class="ad-sim-backdrop" id="adSimModal">
+    <div class="ad-sim-card">
+      <div class="ad-sim-top">
+        <span class="ad-sim-badge">إعلان تجريبي • Test Ad</span>
+        <span id="adCountdownText">إغلاق خلال 3 ثوانٍ</span>
+      </div>
+      <div class="ad-sim-body">
+        <strong style="font-size:1.15rem; color:var(--green);">مساحة إعلان بيني (Interstitial)</strong>
+        <span style="font-size:0.9rem; color:var(--muted);">يظهر تلقائيًا بعد كل 6 عمليات حسابية ناجحة في CalcMido Studio.</span>
+      </div>
+      <button type="button" class="action-btn green" id="closeAdSimBtn" disabled>انتظر (3)</button>
+    </div>
+  </div>
+
   <script>
     const APP_VERSION = "v2.4.0";
     const RELEASE_FEATURES = {
@@ -971,84 +1041,44 @@
 
     const OWNER_PIN = "2008";
 
-    // إعدادات Google AdMob البيني (مرة كل 6 عمليات حسابية ناجحة)
+    // إعداد التجربة الفورية للإعلان البيني كل 6 عمليات حسابية ناجحة
     const SHOW_AD_EVERY_N_CALCS = 6;
+    const AD_WAIT_SECONDS = 3;
     let calcCounterForAd = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
+    let adTimerId = null;
 
-    // معرّف إعلان بيني تجريبي رسمي من Google AdMob للاختبار الأول
-    const ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712";
+    function openTestInterstitialAd() {
+      const modal = document.getElementById("adSimModal");
+      const closeBtn = document.getElementById("closeAdSimBtn");
+      const countText = document.getElementById("adCountdownText");
+      let remaining = AD_WAIT_SECONDS;
 
-    // ضع هنا معرّف الوحدة الإعلانية البينية الحقيقي من حسابك في AdMob عند الإطلاق
-    const ADMOB_LIVE_INTERSTITIAL_ID = "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY";
-
-    // اجعلها true أثناء الاختبار، ثم اجعلها false عند تشغيل الأرباح الحقيقية
-    const USE_ADMOB_TESTING = true;
-
-    let admobInstance = null;
-    let admobInitialized = false;
-    let interstitialReady = false;
-    let interstitialLoading = false;
-
-    function getAdMobPlugin() {
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-        return window.Capacitor.Plugins.AdMob;
+      if (adTimerId) {
+        clearInterval(adTimerId);
+        adTimerId = null;
       }
-      return null;
-    }
 
-    async function prepareNextInterstitial() {
-      if (!admobInstance || !admobInitialized || interstitialLoading) return;
-      interstitialLoading = true;
-      try {
-        const activeAdId = USE_ADMOB_TESTING
-          ? ADMOB_TEST_INTERSTITIAL_ID
-          : ADMOB_LIVE_INTERSTITIAL_ID.trim();
+      closeBtn.disabled = true;
+      closeBtn.textContent = `انتظر (${remaining})`;
+      countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
+      modal.classList.add("open");
 
-        if (!activeAdId || activeAdId.includes("XXXX")) {
-          interstitialReady = false;
-          return;
+      adTimerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          closeBtn.textContent = `انتظر (${remaining})`;
+          countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
+        } else {
+          clearInterval(adTimerId);
+          adTimerId = null;
+          closeBtn.disabled = false;
+          closeBtn.textContent = "إغلاق الإعلان";
+          countText.textContent = "جاهز للإغلاق";
         }
-
-        await admobInstance.prepareInterstitial({
-          adId: activeAdId,
-          isTesting: USE_ADMOB_TESTING
-        });
-        interstitialReady = true;
-      } catch (e) {
-        interstitialReady = false;
-      } finally {
-        interstitialLoading = false;
-      }
+      }, 1000);
     }
 
-    async function initRealAdMob() {
-      const plugin = getAdMobPlugin();
-      if (!plugin || admobInitialized) return;
-
-      admobInstance = plugin;
-      try {
-        await admobInstance.initialize({
-          initializeForTesting: USE_ADMOB_TESTING
-        });
-        admobInitialized = true;
-
-        if (typeof admobInstance.addListener === "function") {
-          admobInstance.addListener("interstitialAdDismissed", () => {
-            interstitialReady = false;
-            prepareNextInterstitial();
-          });
-          admobInstance.addListener("interstitialAdFailedToLoad", () => {
-            interstitialReady = false;
-          });
-        }
-
-        await prepareNextInterstitial();
-      } catch (e) {
-        admobInitialized = false;
-      }
-    }
-
-    async function triggerAdMobEverySixCalcs() {
+    function triggerTrialAdEverySixCalcs() {
       calcCounterForAd += 1;
       localStorage.setItem("mido_calc_ad_counter", String(calcCounterForAd));
 
@@ -1056,34 +1086,12 @@
 
       calcCounterForAd = 0;
       localStorage.setItem("mido_calc_ad_counter", "0");
-
-      if (!admobInstance || !admobInitialized) {
-        await initRealAdMob();
-      }
-
-      if (!interstitialReady) {
-        await prepareNextInterstitial();
-        return;
-      }
-
-      try {
-        interstitialReady = false;
-        await admobInstance.showInterstitial();
-        await prepareNextInterstitial();
-      } catch (e) {
-        interstitialReady = false;
-        await prepareNextInterstitial();
-      }
+      openTestInterstitialAd();
     }
 
-    document.addEventListener("deviceready", () => {
-      initRealAdMob();
-    }, false);
-
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        initRealAdMob();
-      }, 800);
+    document.getElementById("closeAdSimBtn").addEventListener("click", () => {
+      if (document.getElementById("closeAdSimBtn").disabled) return;
+      document.getElementById("adSimModal").classList.remove("open");
     });
 
     const WORLD_CURRENCIES = [
@@ -1309,7 +1317,7 @@
           setDisplay(exprStr, `= ${formatted}`);
           if (saveToHistory) {
             saveHistoryEntry(exprStr, formatted);
-            triggerAdMobEverySixCalcs();
+            triggerTrialAdEverySixCalcs();
           }
         } else {
           setDisplay(exprStr, saveToHistory ? "= Error" : "...");
