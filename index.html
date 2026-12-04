@@ -18,6 +18,10 @@
       --blue: #2563eb;
       --orange: #d97706;
       --teal: #0d9488;
+      --op-plus: #10b981;
+      --op-minus: #f97316;
+      --op-mul: #8b5cf6;
+      --op-div: #06b6d4;
       --radius: 14px;
     }
 
@@ -34,6 +38,10 @@
       --blue: #1e40af;
       --orange: #92400e;
       --teal: #115e59;
+      --op-plus: #059669;
+      --op-minus: #ea580c;
+      --op-mul: #7c3aed;
+      --op-div: #0891b2;
     }
 
     body[data-theme="soft-matte"] {
@@ -49,6 +57,10 @@
       --blue: #1d4ed8;
       --orange: #b45309;
       --teal: #0f766e;
+      --op-plus: #059669;
+      --op-minus: #ea580c;
+      --op-mul: #7c3aed;
+      --op-div: #0284c7;
     }
 
     * {
@@ -270,6 +282,7 @@
       font-size: 0.9rem;
     }
 
+    /* شاشة العرض: العملية فوق بحجم كبير وواضح + الناتج الأخضر تحتها بحجم كبير */
     .screen-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -277,23 +290,32 @@
       padding: 14px 16px;
       direction: ltr;
       text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .screen-status {
-      color: var(--muted);
-      font-size: 0.95rem;
-      min-height: 22px;
-      word-break: break-all;
-    }
-
-    .screen-val {
-      color: var(--green);
+    .screen-expr-big {
+      color: var(--text);
       font-size: 2.35rem;
       font-weight: 900;
+      min-height: 44px;
+      line-height: 1.2;
       word-break: break-all;
     }
 
-    /* لوحة الأزرار: في الوضع السهل 4 أعمدة وفي الوضع الصعب 5 أعمدة */
+    .screen-val-big {
+      color: var(--green);
+      font-size: 2.15rem;
+      font-weight: 900;
+      min-height: 38px;
+      line-height: 1.2;
+      word-break: break-all;
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+
+    /* لوحة الأزرار */
     .keys-matrix {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -314,8 +336,8 @@
       border-radius: 10px;
       padding: 13px 6px;
       color: #fff;
-      font-size: 1.1rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 900;
       cursor: pointer;
       user-select: none;
     }
@@ -330,6 +352,12 @@
     .k-green { background: var(--green); color: #05160b; }
     .k-orange { background: var(--orange); }
     .k-teal { background: var(--teal); }
+
+    /* ألوان العمليات الأربعة المختلفة */
+    .k-op-plus { background: var(--op-plus); color: #ffffff; font-size: 1.35rem; }
+    .k-op-minus { background: var(--op-minus); color: #ffffff; font-size: 1.35rem; }
+    .k-op-mul { background: var(--op-mul); color: #ffffff; font-size: 1.35rem; }
+    .k-op-div { background: var(--op-div); color: #04131a; font-size: 1.35rem; }
 
     /* قسم تحويل العملات */
     .fx-grid {
@@ -552,53 +580,51 @@
 
       <main class="main-col">
         <div class="card">
-          <!-- شريط تبديل الوضع السهل والوضع الصعب -->
           <div class="mode-switch-bar">
             <button type="button" class="mode-btn" id="easyModeBtn">الوضع السهل</button>
             <button type="button" class="mode-btn active" id="hardModeBtn">الوضع الصعب</button>
           </div>
 
           <div class="screen-box">
-            <div class="screen-status" id="screenExpr">جاهز</div>
-            <div class="screen-val" id="screenVal">0</div>
+            <div class="screen-expr-big" id="screenExpr">0</div>
+            <div class="screen-val-big" id="screenVal">= 0</div>
           </div>
 
-          <!-- لوحة المفاتيح بترتيب أرقام 1-9 ثم 0 واضح ومضبوط -->
           <div class="keys-matrix" id="keysMatrix">
             <!-- الصف 1 -->
             <button type="button" class="k-btn k-red" data-act="ac">AC</button>
             <button type="button" class="k-btn k-red" data-act="del">DEL</button>
             <button type="button" class="k-btn k-blue" data-val="(">(</button>
             <button type="button" class="k-btn k-blue" data-val=")">)</button>
-            <button type="button" class="k-btn k-blue adv-only" data-val="+">+</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="**">x^y</button>
 
-            <!-- الصف 2: 1 2 3 -->
+            <!-- الصف 2: 1 2 3 + -->
             <button type="button" class="k-btn k-blue" data-val="1">1</button>
             <button type="button" class="k-btn k-blue" data-val="2">2</button>
             <button type="button" class="k-btn k-blue" data-val="3">3</button>
-            <button type="button" class="k-btn k-blue" data-val="+">+</button>
-            <button type="button" class="k-btn k-purple adv-only" data-val="**">x^y</button>
+            <button type="button" class="k-btn k-op-plus" data-val="+">+</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="sqrt(">√x</button>
 
-            <!-- الصف 3: 4 5 6 -->
+            <!-- الصف 3: 4 5 6 − -->
             <button type="button" class="k-btn k-blue" data-val="4">4</button>
             <button type="button" class="k-btn k-blue" data-val="5">5</button>
             <button type="button" class="k-btn k-blue" data-val="6">6</button>
-            <button type="button" class="k-btn k-blue" data-val="-">−</button>
-            <button type="button" class="k-btn k-purple adv-only" data-fn="sqrt(">√x</button>
+            <button type="button" class="k-btn k-op-minus" data-val="-">−</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="%">%</button>
 
-            <!-- الصف 4: 7 8 9 -->
+            <!-- الصف 4: 7 8 9 × -->
             <button type="button" class="k-btn k-blue" data-val="7">7</button>
             <button type="button" class="k-btn k-blue" data-val="8">8</button>
             <button type="button" class="k-btn k-blue" data-val="9">9</button>
-            <button type="button" class="k-btn k-blue" data-val="*">×</button>
-            <button type="button" class="k-btn k-purple adv-only" data-val="%">%</button>
+            <button type="button" class="k-btn k-op-mul" data-val="×">×</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="Math.PI">π</button>
 
             <!-- الصف 5: 0 . = ÷ -->
             <button type="button" class="k-btn k-blue" data-val="0">0</button>
             <button type="button" class="k-btn k-blue" data-val=".">.</button>
             <button type="button" class="k-btn k-green" data-act="eq">=</button>
-            <button type="button" class="k-btn k-blue" data-val="/">÷</button>
-            <button type="button" class="k-btn k-purple adv-only" data-val="Math.PI">π</button>
+            <button type="button" class="k-btn k-op-div" data-val="÷">÷</button>
+            <button type="button" class="k-btn k-green adv-only" data-act="eq">OK</button>
 
             <!-- الصف 6 (وضع صعب) -->
             <button type="button" class="k-btn k-purple adv-only" data-fn="sin(">sin</button>
@@ -626,7 +652,7 @@
             <button type="button" class="k-btn k-orange adv-only" data-act="binhex">BIN/HEX</button>
             <button type="button" class="k-btn k-orange adv-only" data-act="statfill">STAT</button>
             <button type="button" class="k-btn k-orange adv-only" data-act="finfill">FIN</button>
-            <button type="button" class="k-btn k-green adv-only" data-act="eq">OK</button>
+            <button type="button" class="k-btn k-red adv-only" data-act="ac">CLR</button>
           </div>
         </div>
 
@@ -888,8 +914,8 @@
     function log(x) { return Math.log10(x); }
     function ln(x) { return Math.log(x); }
 
-    function setDisplay(topText, valText) {
-      document.getElementById("screenExpr").textContent = topText;
+    function setDisplay(exprText, valText) {
+      document.getElementById("screenExpr").textContent = exprText;
       document.getElementById("screenVal").textContent = valText;
     }
 
@@ -910,8 +936,11 @@
       `).join("");
     }
 
-    function runCalculation() {
-      if (!exprStr.trim()) return;
+    function runCalculation(saveToHistory = false) {
+      if (!exprStr.trim()) {
+        setDisplay("0", "= 0");
+        return;
+      }
       try {
         const cleanExpr = exprStr.replace(/÷/g, "/").replace(/×/g, "*");
         const ans = Function("sin", "cos", "tan", "sqrt", "log", "ln", "nPr", "nCr", `"use strict"; return (${cleanExpr});`)(
@@ -919,14 +948,15 @@
         );
         if (Number.isFinite(ans)) {
           const formatted = Number(ans.toFixed(10)).toString();
-          setDisplay(`${exprStr} =`, formatted);
-          saveHistoryEntry(exprStr, formatted);
-          exprStr = formatted;
+          setDisplay(exprStr, `= ${formatted}`);
+          if (saveToHistory) {
+            saveHistoryEntry(exprStr, formatted);
+          }
         } else {
-          setDisplay(exprStr, "Error");
+          setDisplay(exprStr, saveToHistory ? "= Error" : "...");
         }
       } catch {
-        setDisplay(exprStr, "Error");
+        setDisplay(exprStr, saveToHistory ? "= Error" : "...");
       }
     }
 
@@ -1023,7 +1053,6 @@
       `).join("");
     }
 
-    // تبديل الوضع السهل والوضع الصعب
     document.getElementById("easyModeBtn").addEventListener("click", () => {
       document.body.classList.remove("hard-mode");
       document.getElementById("easyModeBtn").classList.add("active");
@@ -1045,25 +1074,27 @@
 
       if (act === "ac") {
         exprStr = "";
-        setDisplay(currentLang === "ar" ? "جاهز" : "Ready", "0");
+        setDisplay("0", "= 0");
       } else if (act === "del") {
         exprStr = exprStr.slice(0, -1);
-        setDisplay(exprStr || (currentLang === "ar" ? "جاهز" : "Ready"), document.getElementById("screenVal").textContent);
+        runCalculation(false);
       } else if (act === "eq") {
-        runCalculation();
+        runCalculation(true);
       } else if (act === "mr") {
         exprStr += String(memVal);
-        setDisplay(exprStr, document.getElementById("screenVal").textContent);
+        runCalculation(false);
       } else if (act === "mc") {
         memVal = 0;
       } else if (act === "mplus") {
-        memVal += Number(document.getElementById("screenVal").textContent) || 0;
+        const curNum = parseFloat(document.getElementById("screenVal").textContent.replace("=", "").trim());
+        memVal += isNaN(curNum) ? 0 : curNum;
       } else if (act === "mminus") {
-        memVal -= Number(document.getElementById("screenVal").textContent) || 0;
+        const curNum = parseFloat(document.getElementById("screenVal").textContent.replace("=", "").trim());
+        memVal -= isNaN(curNum) ? 0 : curNum;
       } else if (act === "binhex") {
-        const n = parseInt(document.getElementById("screenVal").textContent, 10);
-        if (!isNaN(n)) {
-          setDisplay(`BIN: ${n.toString(2)}`, `HEX: ${n.toString(16).toUpperCase()}`);
+        const curNum = parseInt(document.getElementById("screenVal").textContent.replace("=", "").trim(), 10);
+        if (!isNaN(curNum)) {
+          setDisplay(`BIN: ${curNum.toString(2)}`, `HEX: ${curNum.toString(16).toUpperCase()}`);
         }
       } else if (act === "statfill") {
         document.getElementById("statNumsInput").focus();
@@ -1074,7 +1105,7 @@
         setDisplay(exprStr, document.getElementById("screenVal").textContent);
       } else if (val) {
         exprStr += val;
-        setDisplay(exprStr, document.getElementById("screenVal").textContent);
+        runCalculation(false);
       }
     });
 
@@ -1102,7 +1133,7 @@
       const row = e.target.closest(".history-entry");
       if (!row) return;
       exprStr = row.dataset.expr;
-      setDisplay(exprStr, document.getElementById("screenVal").textContent);
+      runCalculation(false);
     });
 
     document.getElementById("clearHistBtn").addEventListener("click", () => {
