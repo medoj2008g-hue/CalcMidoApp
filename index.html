@@ -953,7 +953,6 @@
   </div>
 
   <script>
-    // غيّر APP_VERSION و RELEASE_FEATURES في كل إصدار جديد لتظهر النافذة تلقائيًا عند أول فتح
     const APP_VERSION = "v2.4.0";
     const RELEASE_FEATURES = {
       ar: [
@@ -971,8 +970,40 @@
     };
 
     const OWNER_PIN = "2008";
-    const INSTAPAY_NUMBER = "01274994467";
-    const ETISALAT_CASH_NUMBER = "01112974569";
+
+    // أثناء الاختبار نستخدم معرّف الاختبار الرسمي وisTesting: true
+    // قبل الإصدار النهائي استبدل المعرّف بمعرّف الوحدة الإعلانية الحقيقي من AdMob واجعل isTesting: false
+    const ADMOB_TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712";
+    const AD_EVERY_N_CALCULATIONS = 6;
+    let calcAdStepCounter = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
+
+    async function triggerPeriodicInterstitialAd() {
+      calcAdStepCounter += 1;
+      localStorage.setItem("mido_calc_ad_counter", String(calcAdStepCounter));
+
+      if (calcAdStepCounter < AD_EVERY_N_CALCULATIONS) return;
+
+      calcAdStepCounter = 0;
+      localStorage.setItem("mido_calc_ad_counter", "0");
+
+      try {
+        const AdMobPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+        if (!AdMobPlugin) return;
+
+        await AdMobPlugin.initialize({
+          initializeForTesting: true
+        });
+
+        await AdMobPlugin.prepareInterstitial({
+          adId: ADMOB_TEST_INTERSTITIAL_ID,
+          isTesting: true
+        });
+
+        await AdMobPlugin.showInterstitial();
+      } catch (err) {
+        console.warn("AdMob interstitial skipped:", err);
+      }
+    }
 
     const WORLD_CURRENCIES = [
       { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
@@ -1197,6 +1228,7 @@
           setDisplay(exprStr, `= ${formatted}`);
           if (saveToHistory) {
             saveHistoryEntry(exprStr, formatted);
+            triggerPeriodicInterstitialAd();
           }
         } else {
           setDisplay(exprStr, saveToHistory ? "= Error" : "...");
