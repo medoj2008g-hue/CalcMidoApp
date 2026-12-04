@@ -38,6 +38,26 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Configure AdMob App ID in AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          ADMOB_APP_ID="ca-app-pub-3940256099942544~3347511713"
+          if [ -f "$MANIFEST" ] && ! grep -q "com.google.android.gms.ads.APPLICATION_ID" "$MANIFEST"; then
+            python3 -c '
+          import sys
+          path, app_id = sys.argv[1], sys.argv[2]
+          with open(path, "r", encoding="utf-8") as f:
+              content = f.read()
+          meta = f"""        <meta-data\n            android:name="com.google.android.gms.ads.APPLICATION_ID"\n            android:value="{app_id}" />\n"""
+          if "<application" in content:
+              idx = content.find(">", content.find("<application"))
+              if idx != -1:
+                  content = content[:idx+1] + "\n" + meta + content[idx+1:]
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(content)
+          ' "$MANIFEST" "$ADMOB_APP_ID"
+          fi
+
       - name: Build Signed APK
         run: |
           mkdir -p android/app
