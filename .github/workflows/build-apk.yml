@@ -80,33 +80,7 @@ jobs:
         run: npx cap sync android
 
       - name: Fix missing compileSdk in Capacitor subprojects
-        run: |
-          python3 - << 'EOF'
-          from pathlib import Path
-
-          build_gradle = Path("android/build.gradle")
-          content = build_gradle.read_text(encoding="utf-8")
-
-          hook = """
-subprojects { subproject ->
-    afterEvaluate {
-        if (subproject.hasProperty("android")) {
-            def hasCompileSdk = false
-            try {
-                hasCompileSdk = subproject.android.compileSdk != null
-            } catch (ignored) {}
-            if (!hasCompileSdk) {
-                subproject.android {
-                    compileSdk 35
-                }
-            }
-        }
-    }
-}
-"""
-          if "subproject.android.compileSdk" not in content:
-              build_gradle.write_text(content + "\n" + hook, encoding="utf-8")
-          EOF
+        run: python3 -c 'from pathlib import Path; p = Path("android/build.gradle"); s = p.read_text(encoding="utf-8"); h = "\nsubprojects { subproject ->\n    afterEvaluate {\n        if (subproject.hasProperty(\"android\")) {\n            def hasSdk = false\n            try { hasSdk = subproject.android.compileSdk != null } catch (ignored) {}\n            if (!hasSdk) { subproject.android { compileSdk 35 } }\n        }\n    }\n}\n"; p.write_text(s + h if "subproject.android.compileSdk" not in s else s, encoding="utf-8")'
 
       - name: Build Signed Release APK
         working-directory: android
