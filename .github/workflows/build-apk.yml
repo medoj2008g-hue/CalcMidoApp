@@ -3,15 +3,13 @@ name: Build CalcMido APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-      ADMOB_APP_ID: ca-app-pub-3390999733437809~7425479581
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -19,69 +17,110 @@ jobs:
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: "21"
 
-      - name: Accept Android SDK Licenses
-        run: |
-          yes | sdkmanager --licenses || true
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
 
-      - name: Prepare www folder
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare web assets
         run: |
-          rm -rf www
           mkdir -p www
-          cp index.html www/index.html
-          if [ -f calcmido_icon.png ]; then cp calcmido_icon.png www/calcmido_icon.png; fi
+          cp -r index.html calcmido_icon.png www/ 2>/dev/null || cp index.html www/
 
-      - name: Install dependencies & AdMob plugin
+      - name: Initialize Capacitor Android
         run: |
-          npm install
-          npm install --no-save @capacitor-community/admob@^8.0.0 || npm install --no-save @capacitor-community/admob
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap init "CalcMido Studio" "com.calcmido.app" --web-dir www
+            npx cap add android
+          fi
 
-      - name: Configure AdMob App ID in AndroidManifest
+      - name: Inject AdMob App ID into AndroidManifest.xml
+        env:
+          ADMOB_APP_ID: "ca-app-pub-3390999733437809~7425479581"
         run: |
           python3 - << 'EOF'
           import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
 
-          manifest_path = "android/app/src/main/AndroidManifest.xml"
-          app_id = os.environ.get("ADMOB_APP_ID", "")
+          app_id = os.environ["ADMOB_APP_ID"]
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
 
-          if os.path.exists(manifest_path) and app_id:
-              with open(manifest_path, "r", encoding="utf-8") as f:
-                  content = f.read()
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+          app_el = root.find("application")
+          if app_el is None:
+              raise RuntimeError("Missing <application> element in AndroidManifest.xml")
 
-              meta = f'        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{app_id}" />\n'
-              if "com.google.android.gms.ads.APPLICATION_ID" not in content and "<application" in content:
-                  idx = content.find(">", content.find("<application"))
-                  if idx != -1:
-                      content = content[:idx + 1] + "\n" + meta + content[idx + 1:]
-                      with open(manifest_path, "w", encoding="utf-8") as f:
-                          f.write(content)
+          target_name = "com.google.android.gms.ads.APPLICATION_ID"
+          existing = None
+          for meta in app_el.findall("meta-data"):
+              if meta.attrib.get(f"{{{android_ns}}}name") == target_name:
+                  existing = meta
+                  break
+
+          if existing is None:
+              existing = ET.SubElement(app_el, "meta-data")
+              existing.attrib[f"{{{android_ns}}}name"] = target_name
+
+          existing.attrib[f"{{{android_ns}}}value"] = app_id
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
           EOF
 
-      - name: Sync Capacitor Android project
-        run: |
-          npx cap sync android
+      - name: Sync Capacitor Android
+        run: npx cap sync android
 
-      - name: Build Signed APK
+      - name: Fix missing compileSdk in Capacitor subprojects
         run: |
-          mkdir -p android/app
-          keytool -genkeypair -v -keystore android/app/calcmido-release.keystore -alias calcmido_key \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass MidoCalc123! -keypass MidoCalc123! \
-            -dname "CN=CalcMido, OU=Studio, O=CalcMido, L=Cairo, S=Cairo, C=EG"
-          cd android
+          python3 - << 'EOF'
+          from pathlib import Path
+
+          build_gradle = Path("android/build.gradle")
+          content = build_gradle.read_text(encoding="utf-8")
+
+          hook = """
+subprojects { subproject ->
+    afterEvaluate {
+        if (subproject.hasProperty("android")) {
+            def hasCompileSdk = false
+            try {
+                hasCompileSdk = subproject.android.compileSdk != null
+            } catch (ignored) {}
+            if (!hasCompileSdk) {
+                subproject.android {
+                    compileSdk 35
+                }
+            }
+        }
+    }
+}
+"""
+          if "subproject.android.compileSdk" not in content:
+              build_gradle.write_text(content + "\n" + hook, encoding="utf-8")
+          EOF
+
+      - name: Build Signed Release APK
+        working-directory: android
+        run: |
           chmod +x gradlew
-          ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file="$(pwd)/app/calcmido-release.keystore" \
-            -Pandroid.injected.signing.store.password="MidoCalc123!" \
-            -Pandroid.injected.signing.key.alias="calcmido_key" \
-            -Pandroid.injected.signing.key.password="MidoCalc123!" \
-            --no-daemon
+          ./gradlew assembleRelease
+
+      - name: Copy APK to artifact path
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/release/*release*.apk release-apk/app-release.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: CalcMido-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: release-apk/app-release.apk
