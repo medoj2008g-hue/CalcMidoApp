@@ -3,51 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CalcMido Studio — الحاسبة ومحول العملات</title>
+  <title>CalcMido Studio</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181c26;
-      --card-2: #212736;
-      --border: #2e364a;
-      --text: #f4f7fb;
-      --muted: #9aa5b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #1a202c;
+      --border: #283142;
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-text: #ffffff;
+      --accent: #22c55e;
       --danger: #ef4444;
-      --btn-num: #1e2433;
-      --btn-op: #28324a;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
     }
 
-    body.theme-soft {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --card-2: #e2e8f0;
-      --border: #cbd5e1;
+    body[data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d5dde8;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #16a34a;
+      --primary: #2563eb;
+      --primary-text: #ffffff;
+      --accent: #16a34a;
       --danger: #dc2626;
-      --btn-num: #f8fafc;
-      --btn-op: #e2e8f0;
-      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
 
-    body.theme-neon {
-      --bg: #070510;
-      --card: #110c24;
-      --card-2: #1b1338;
-      --border: #3b2478;
+    body[data-theme="neon"] {
+      --bg: #070511;
+      --surface: #110c24;
+      --surface-2: #191233;
+      --border: #362270;
       --text: #f8f7ff;
-      --muted: #b4a7e5;
-      --accent: #a855f7;
-      --accent-2: #06b6d4;
+      --muted: #b3a4e5;
+      --primary: #a855f7;
+      --primary-text: #ffffff;
+      --accent: #06b6d4;
       --danger: #f43f5e;
-      --btn-num: #16102e;
-      --btn-op: #26194d;
-      --shadow: 0 12px 35px rgba(168, 85, 247, 0.2);
     }
 
     * {
@@ -62,1074 +57,941 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding: 12px;
       display: flex;
       justify-content: center;
-      padding: 12px;
     }
 
-    .app {
+    .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* الشريط العلوي */
     .topbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius);
     }
 
-    .brand {
+    .topbar-left {
       display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .chip-btn {
-      background: var(--card-2);
+    .btn {
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 11px;
-      font-size: 0.85rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .chip-btn.active {
-      background: var(--accent);
-      color: #06101a;
-      border-color: var(--accent);
+    .btn.primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
     }
 
-    /* التبويبات الرئيسية */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--card);
-      padding: 6px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #06101a;
-    }
-
-    .panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel.active {
-      display: flex;
-    }
-
-    /* شاشة الحاسبة */
-    .calc-display {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      text-align: left;
-      direction: ltr;
-      box-shadow: var(--shadow);
-      min-height: 115px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .calc-expr {
-      font-size: 1rem;
-      color: var(--muted);
-      min-height: 24px;
-      word-break: break-all;
-    }
-
-    .calc-result {
-      font-size: 2.35rem;
-      font-weight: 800;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .mode-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-    }
-
-    .keypad.easy-mode .adv-only {
-      display: none;
-    }
-
-    .key {
-      background: var(--btn-num);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 8px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .key:active {
-      transform: scale(0.97);
-    }
-
-    .key.op {
-      background: var(--btn-op);
-      color: var(--accent);
-    }
-
-    .key.eq {
-      background: var(--accent-2);
-      color: #04130a;
-      border-color: var(--accent-2);
-    }
-
-    .key.danger {
+    .btn.danger {
       color: var(--danger);
     }
 
-    /* قسم تحويل العملات */
-    .fx-card {
-      background: var(--card);
+    select.lang-select {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
     }
 
-    .fx-sync-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card-2);
-      padding: 10px 12px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-    }
-
-    .sync-status {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .sync-status.ok {
-      color: var(--accent-2);
-    }
-
-    .currency-box {
-      background: var(--card-2);
-      border: 2px solid var(--border);
-      border-radius: 18px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .currency-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    /* زر اختيار العملة بحجم كبير وواضح */
-    .currency-picker-btn {
-      width: 100%;
-      background: var(--card);
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+    .display-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      direction: ltr;
       text-align: right;
     }
 
-    .currency-picker-btn:active {
-      transform: scale(0.99);
-    }
-
-    .curr-name-large {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .curr-sub-info {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
-    .curr-badge-code {
-      background: var(--accent);
-      color: #06101a;
-      font-size: 1.15rem;
-      font-weight: 900;
-      padding: 8px 12px;
-      border-radius: 12px;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-
-    .amount-input {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 1.8rem;
-      font-weight: 800;
-      text-align: left;
-      direction: ltr;
-      outline: none;
-    }
-
-    .amount-input:focus {
-      border-color: var(--accent);
-    }
-
-    .swap-row {
-      display: flex;
-      justify-content: center;
-      margin: -4px 0;
-    }
-
-    .swap-btn {
-      background: var(--accent);
-      color: #06101a;
-      border: none;
-      border-radius: 14px;
-      padding: 10px 22px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .fx-result-box {
-      background: var(--bg);
-      border: 2px solid var(--accent-2);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .fx-result-value {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--accent-2);
-      direction: ltr;
+    .expr-line {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 1rem;
       word-break: break-all;
     }
 
-    .fx-result-label {
-      font-size: 1.15rem;
+    .result-line {
+      font-size: 2.3rem;
       font-weight: 800;
       color: var(--text);
-      margin-top: 6px;
+      word-break: break-all;
     }
 
-    .fx-rate-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 6px;
-      direction: ltr;
-    }
-
-    /* نافذة اختيار العملة من جميع عملات العالم */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 1000;
-      padding: 10px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 500px;
-      height: 86vh;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px 24px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
+    .sub-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .modal-title {
-      font-size: 1.25rem;
-      font-weight: 900;
+    .sci-grid {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
 
-    .close-btn {
-      background: var(--danger);
-      color: #fff;
-      border: none;
+    .sci-grid.open {
+      display: grid;
+    }
+
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 1rem;
+      padding: 15px 6px;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .search-wrap {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      background: var(--card-2);
+    .key-btn:active {
+      transform: scale(0.97);
     }
 
-    .search-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid var(--accent);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1.15rem;
-      font-weight: 700;
-      outline: none;
+    .key-btn.eq {
+      background: var(--accent);
+      color: #05130a;
+      border-color: var(--accent);
     }
 
-    .currency-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .key-btn.del-c {
+      color: var(--danger);
     }
 
-    .currency-item {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+    /* قسم تحويل العملات */
+    .fx-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    /* زر عرض العملة باسم كبير وواضح */
+    .fx-currency-trigger {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       text-align: right;
     }
 
-    .currency-item:hover,
-    .currency-item.selected {
-      border-color: var(--accent);
+    .fx-large-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .fx-sub-country {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .fx-code-pill {
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .fx-amount-input {
+      width: 125px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .custom-rate-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-rate-input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      direction: ltr;
+    }
+
+    .fx-output-line {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    .fx-sync-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* السجل */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      direction: ltr;
+      cursor: pointer;
+    }
+
+    /* القائمة المنبثقة الكبيرة لكل عملات العالم */
+    .picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 12px;
+    }
+
+    .picker-backdrop.open {
+      display: flex;
+    }
+
+    .picker-modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .picker-top {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .picker-search {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .picker-options {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .picker-option {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .picker-option.active {
+      border-color: var(--primary);
       background: var(--bg);
     }
 
-    .item-main-name {
+    .opt-ar-name {
       font-size: 1.3rem;
       font-weight: 900;
       color: var(--text);
     }
 
-    .item-country {
-      font-size: 0.95rem;
+    .opt-country {
+      font-size: 0.92rem;
       color: var(--muted);
-      margin-top: 3px;
-      font-weight: 600;
+      margin-top: 2px;
     }
 
-    .item-code {
+    .opt-code {
       font-size: 1.1rem;
       font-weight: 900;
-      color: var(--accent);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 12px;
+      color: var(--primary);
       flex-shrink: 0;
     }
 
-    /* نافذة حول التطبيق */
-    .about-box {
-      padding: 20px;
+    .about-modal-body {
+      padding: 18px;
       line-height: 1.8;
       font-size: 1.05rem;
     }
   </style>
 </head>
-<body>
-  <div class="app">
+<body data-theme="dark">
+  <div class="container">
     <!-- الشريط العلوي -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-title">CalcMido Studio</div>
-        <div class="brand-sub">الحاسبة ومحول عملات العالم</div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn primary" id="aboutOpenBtn">حول</button>
+        <button class="btn" id="themeCycleBtn">Theme: Dark</button>
       </div>
-      <div class="top-actions">
-        <button class="chip-btn" id="themeBtn">الثيم</button>
-        <button class="chip-btn" id="aboutBtn">حول</button>
+      <select class="lang-select" id="langSelect">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <!-- شاشة الحاسبة -->
+    <div class="card">
+      <div class="display-box">
+        <div class="expr-line" id="exprLine"></div>
+        <div class="result-line" id="resultLine">0</div>
       </div>
-    </header>
 
-    <!-- التبويبات -->
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="fxPanel">تبديل العملة (كل العالم)</button>
-      <button class="tab-btn" data-tab="calcPanel">الآلة الحاسبة</button>
-    </nav>
+      <div class="sub-controls">
+        <button class="btn" id="angleModeBtn">RAD</button>
+        <button class="btn" id="sciToggleBtn">الوضع العلمي: مغلق</button>
+      </div>
 
-    <!-- تبويب تحويل العملات -->
-    <section class="panel active" id="fxPanel">
-      <div class="fx-card">
-        <div class="fx-sync-bar">
-          <span class="sync-status" id="syncStatus">جاري مزامنة أسعار العملات...</span>
-          <button class="chip-btn active" id="syncNowBtn">تحديث الآن</button>
-        </div>
+      <div class="sci-grid" id="sciGrid">
+        <button class="key-btn" data-sci="sin(">sin</button>
+        <button class="key-btn" data-sci="cos(">cos</button>
+        <button class="key-btn" data-sci="tan(">tan</button>
+        <button class="key-btn" data-sci="sqrt(">√</button>
+        <button class="key-btn" data-sci="log(">log</button>
+        <button class="key-btn" data-sci="ln(">ln</button>
+        <button class="key-btn" data-sci="**2">x²</button>
+        <button class="key-btn" data-sci="Math.PI">π</button>
+      </div>
 
-        <!-- من عملة -->
-        <div class="currency-box">
-          <div class="currency-box-header">
-            <span>من العملة (اضغط لتغيير العملة)</span>
-            <span id="fromCountryHint">مصر</span>
+      <div class="pad-grid" id="mainPad">
+        <button class="key-btn" data-val="(">(</button>
+        <button class="key-btn" data-val=")">)</button>
+        <button class="key-btn del-c" data-act="del">DEL</button>
+        <button class="key-btn del-c" data-act="clear">C</button>
+
+        <button class="key-btn" data-val="7">7</button>
+        <button class="key-btn" data-val="8">8</button>
+        <button class="key-btn" data-val="9">9</button>
+        <button class="key-btn" data-val="/">÷</button>
+
+        <button class="key-btn" data-val="4">4</button>
+        <button class="key-btn" data-val="5">5</button>
+        <button class="key-btn" data-val="6">6</button>
+        <button class="key-btn" data-val="*">×</button>
+
+        <button class="key-btn" data-val="1">1</button>
+        <button class="key-btn" data-val="2">2</button>
+        <button class="key-btn" data-val="3">3</button>
+        <button class="key-btn" data-val="-">−</button>
+
+        <button class="key-btn" data-val="0">0</button>
+        <button class="key-btn" data-val=".">.</button>
+        <button class="key-btn eq" data-act="eq">=</button>
+        <button class="key-btn" data-val="+">+</button>
+      </div>
+    </div>
+
+    <!-- قسم تحويل العملات مع كل عملات العالم -->
+    <div class="card">
+      <div class="fx-row">
+        <button type="button" class="fx-currency-trigger" id="fromTrigger">
+          <div>
+            <div class="fx-large-name" id="fromNameDisplay">دولار أمريكي</div>
+            <div class="fx-sub-country" id="fromCountryDisplay">الولايات المتحدة</div>
           </div>
-          <button class="currency-picker-btn" id="pickFromBtn" type="button">
-            <div>
-              <div class="curr-name-large" id="fromCurrName">جنيه مصري</div>
-              <div class="curr-sub-info" id="fromCurrCountry">جمهورية مصر العربية</div>
-            </div>
-            <div class="curr-badge-code" id="fromCurrCode">EGP</div>
-          </button>
-          <input type="number" inputmode="decimal" class="amount-input" id="fxAmount" value="100" placeholder="اكتب المبلغ هنا" />
-        </div>
+          <span class="fx-code-pill" id="fromCodeDisplay">USD</span>
+        </button>
+        <input type="number" step="any" class="fx-amount-input" id="fxAmountInput" value="100" />
+      </div>
 
-        <!-- زر التبديل السريع -->
-        <div class="swap-row">
-          <button class="swap-btn" id="swapCurrBtn" type="button">⇅ تبديل بين العملتين</button>
-        </div>
-
-        <!-- إلى عملة -->
-        <div class="currency-box">
-          <div class="currency-box-header">
-            <span>إلى العملة (اضغط لتغيير العملة)</span>
-            <span id="toCountryHint">الولايات المتحدة</span>
+      <div class="fx-row">
+        <button type="button" class="fx-currency-trigger" id="toTrigger">
+          <div>
+            <div class="fx-large-name" id="toNameDisplay">جنيه مصري</div>
+            <div class="fx-sub-country" id="toCountryDisplay">مصر</div>
           </div>
-          <button class="currency-picker-btn" id="pickToBtn" type="button">
-            <div>
-              <div class="curr-name-large" id="toCurrName">دولار أمريكي</div>
-              <div class="curr-sub-info" id="toCurrCountry">الولايات المتحدة الأمريكية</div>
-            </div>
-            <div class="curr-badge-code" id="toCurrCode">USD</div>
-          </button>
-        </div>
-
-        <!-- النتيجة النهائية -->
-        <div class="fx-result-box">
-          <div class="fx-result-value" id="fxResultValue">0.00</div>
-          <div class="fx-result-label" id="fxResultLabel">دولار أمريكي</div>
-          <div class="fx-rate-note" id="fxRateNote">1 EGP = -- USD</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- تبويب الآلة الحاسبة -->
-    <section class="panel" id="calcPanel">
-      <div class="calc-display">
-        <div class="calc-expr" id="calcExpr"></div>
-        <div class="calc-result" id="calcResult">0</div>
+          <span class="fx-code-pill" id="toCodeDisplay">EGP</span>
+        </button>
+        <button type="button" class="btn" id="swapFxBtn">⇅ تبديل</button>
       </div>
 
-      <div class="mode-bar">
-        <span style="font-weight:800;">وضع الأزرار:</span>
-        <button class="chip-btn active" id="toggleModeBtn">الوضع الصعب (كامل)</button>
+      <div class="custom-rate-box">
+        <button type="button" class="btn primary" id="saveCustomRateBtn">حفظ</button>
+        <input type="number" step="any" class="custom-rate-input" id="customRateInput" placeholder="سعر مخصص (اختياري)" />
       </div>
 
-      <div class="keypad" id="keypad">
-        <button class="key danger" data-action="clear">C</button>
-        <button class="key op" data-action="back">⌫</button>
-        <button class="key op adv-only" data-val="%">%</button>
-        <button class="key op" data-val="/">÷</button>
+      <div class="fx-output-line" id="fxOutputLine">USD = 0 EGP</div>
+      <div class="fx-sync-line" id="fxSyncLine">مزامنة مباشرة...</div>
+    </div>
 
-        <button class="key" data-val="7">7</button>
-        <button class="key" data-val="8">8</button>
-        <button class="key" data-val="9">9</button>
-        <button class="key op" data-val="*">×</button>
-
-        <button class="key" data-val="4">4</button>
-        <button class="key" data-val="5">5</button>
-        <button class="key" data-val="6">6</button>
-        <button class="key op" data-val="-">−</button>
-
-        <button class="key" data-val="1">1</button>
-        <button class="key" data-val="2">2</button>
-        <button class="key" data-val="3">3</button>
-        <button class="key op" data-val="+">+</button>
-
-        <button class="key adv-only" data-val="(">(</button>
-        <button class="key" data-val="0">0</button>
-        <button class="key" data-val=".">.</button>
-        <button class="key eq" data-action="equals">=</button>
-        <button class="key adv-only" data-val=")">)</button>
+    <!-- السجل -->
+    <div class="card">
+      <div class="history-header">
+        <span style="font-weight:800;" id="historyTitle">السجل</span>
+        <button type="button" class="btn danger" id="clearHistoryBtn">مسح</button>
       </div>
-    </section>
+      <div class="history-list" id="historyList"></div>
+    </div>
   </div>
 
   <!-- نافذة اختيار العملة من جميع عملات العالم -->
-  <div class="modal-backdrop" id="currencyModal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title">اختر العملة (جميع عملات العالم)</div>
-        <button class="close-btn" id="closeModalBtn" type="button">إغلاق</button>
+  <div class="picker-backdrop" id="currencyPickerBackdrop">
+    <div class="picker-modal">
+      <div class="picker-top">
+        <input type="text" class="picker-search" id="pickerSearchInput" placeholder="ابحث باسم العملة بالعربي أو الدولة أو الرمز..." />
+        <button type="button" class="btn danger" id="closePickerBtn">إغلاق</button>
       </div>
-      <div class="search-wrap">
-        <input
-          type="text"
-          class="search-input"
-          id="currencySearch"
-          placeholder="ابحث باسم العملة بالعربي أو الدولة أو الرمز (مثل: دينار، ريال، دولار)..."
-        />
-      </div>
-      <div class="currency-list" id="currencyList"></div>
+      <div class="picker-options" id="pickerOptionsList"></div>
     </div>
   </div>
 
-  <!-- نافذة معلومات المطور -->
-  <div class="modal-backdrop" id="aboutModal">
-    <div class="modal-sheet" style="height:auto; max-height:70vh;">
-      <div class="modal-header">
-        <div class="modal-title">حول التطبيق</div>
-        <button class="close-btn" id="closeAboutBtn" type="button">إغلاق</button>
+  <!-- نافذة حول -->
+  <div class="picker-backdrop" id="aboutBackdrop">
+    <div class="picker-modal" style="max-height:65vh;">
+      <div class="picker-top">
+        <strong style="flex:1; font-size:1.15rem;">CalcMido Studio</strong>
+        <button type="button" class="btn danger" id="closeAboutBtn">إغلاق</button>
       </div>
-      <div class="about-box">
-        <p><strong>اسم التطبيق:</strong> CalcMido Studio</p>
-        <p><strong>تطوير وبرمجة:</strong> محمد عاطف</p>
-        <p><strong>المميزات:</strong> حاسبة بالوضع السهل والصعب + محول عملات يدعم جميع عملات العالم الحالية بأسماء عربية واضحة ومزامنة تلقائية وحفظ الأسعار للعمل بدون إنترنت.</p>
+      <div class="about-modal-body">
+        <p><strong>المطور:</strong> محمد عاطف</p>
+        <p>آلة حاسبة علمية وقياسية مع سجل محفوظ ومحول عملات يشمل جميع عملات العالم الحالية بأسماء عربية واضحة ومزامنة مباشرة.</p>
       </div>
     </div>
   </div>
-
   <script>
-    // قائمة جميع عملات العالم الحالية (ISO 4217) بأسماء عربية واضحة ومفصلة
-    const WORLD_CURRENCIES = [
-      // عملات عربية وأساسية في المقدمة لسهولة الوصول
-      { code: "EGP", name: "جنيه مصري", country: "جمهورية مصر العربية" },
-      { code: "USD", name: "دولار أمريكي", country: "الولايات المتحدة الأمريكية" },
-      { code: "SAR", name: "ريال سعودي", country: "المملكة العربية السعودية" },
-      { code: "AED", name: "درهم إماراتي", country: "الإمارات العربية المتحدة" },
-      { code: "KWD", name: "دينار كويتي", country: "دولة الكويت" },
-      { code: "EUR", name: "يورو أوروبي", country: "الاتحاد الأوروبي" },
-      { code: "GBP", name: "جنيه إسترليني", country: "المملكة المتحدة (بريطانيا)" },
-      { code: "QAR", name: "ريال قطري", country: "دولة قطر" },
-      { code: "BHD", name: "دينار بحريني", country: "مملكة البحرين" },
-      { code: "OMR", name: "ريال عماني", country: "سلطنة عمان" },
-      { code: "JOD", name: "دينار أردني", country: "المملكة الأردنية الهاشمية" },
-      { code: "IQD", name: "دينار عراقي", country: "جمهورية العراق" },
-      { code: "LYD", name: "دينار ليبي", country: "دولة ليبيا" },
-      { code: "TND", name: "دينار تونسي", country: "الجمهورية التونسية" },
-      { code: "DZD", name: "دينار جزائري", country: "الجزائر" },
-      { code: "MAD", name: "درهم مغربي", country: "المملكة المغربية" },
-      { code: "SDG", name: "جنيه سوداني", country: "جمهورية السودان" },
-      { code: "LBP", name: "ليرة لبنانية", country: "الجمهورية اللبنانية" },
-      { code: "SYP", name: "ليرة سورية", country: "الجمهورية العربية السورية" },
-      { code: "YER", name: "ريال يمني", country: "الجمهورية اليمنية" },
-      { code: "MRU", name: "أوقية موريتانية", country: "موريتانيا" },
-      { code: "SOS", name: "شلن صومالي", country: "الصومال" },
-      { code: "DJF", name: "فرنك جيبوتي", country: "جيبوتي" },
-      { code: "KMF", name: "فرنك قمري", country: "جزر القمر" },
-
-      // باقي عملات العالم مرتبة
-      { code: "AFN", name: "أفغاني أفغانستاني", country: "أفغانستان" },
-      { code: "ALL", name: "ليك ألباني", country: "ألبانيا" },
-      { code: "AMD", name: "درام أرميني", country: "أرمينيا" },
-      { code: "ANG", name: "غيلدر الأنتيل الهولندية", country: "كوراساو وسانت مارتن" },
-      { code: "AOA", name: "كوانزا أنغولي", country: "أنغولا" },
-      { code: "ARS", name: "بيزو أرجنتيني", country: "الأرجنتين" },
-      { code: "AUD", name: "دولار أسترالي", country: "أستراليا" },
-      { code: "AWG", name: "فلورن أروبي", country: "أروبا" },
-      { code: "AZN", name: "مانات أذربيجاني", country: "أذربيجان" },
-      { code: "BAM", name: "مارك بوسني قابل للتحويل", country: "البوسنة والهرسك" },
-      { code: "BBD", name: "دولار بربادوسي", country: "بربادوس" },
-      { code: "BDT", name: "تاكا بنغلاديشي", country: "بنغلاديش" },
-      { code: "BGN", name: "ليف بلغاري", country: "بلغاريا" },
-      { code: "BIF", name: "فرنك بوروندي", country: "بوروندي" },
-      { code: "BMD", name: "دولار برمودي", country: "برمودا" },
-      { code: "BND", name: "دولار بروناي", country: "بروناي" },
-      { code: "BOB", name: "بوليفيانو بوليفي", country: "بوليفيا" },
-      { code: "BRL", name: "ريال برازيلي", country: "البرازيل" },
-      { code: "BSD", name: "دولار بهامي", country: "جزر البهاما" },
-      { code: "BTN", name: "نغولتروم بوتاني", country: "بوتان" },
-      { code: "BWP", name: "بولا بوتسواني", country: "بوتسوانا" },
-      { code: "BYN", name: "روبل بيلاروسي", country: "بيلاروسيا" },
-      { code: "BZD", name: "دولار بليزي", country: "بليز" },
-      { code: "CAD", name: "دولار كندي", country: "كندا" },
-      { code: "CDF", name: "فرنك كونغولي", country: "الكونغو الديمقراطية" },
-      { code: "CHF", name: "فرنك سويسري", country: "سويسرا وليختنشتاين" },
-      { code: "CLP", name: "بيزو تشيلي", country: "تشيلي" },
-      { code: "CNY", name: "يوان صيني (رنمينبي)", country: "الصين" },
-      { code: "COP", name: "بيزو كولومبي", country: "كولومبيا" },
-      { code: "CRC", name: "كولون كوستاريكي", country: "كوستاريكا" },
-      { code: "CUP", name: "بيزو كوبي", country: "كوبا" },
-      { code: "CVE", name: "إسكودو الرأس الأخضر", country: "الرأس الأخضر" },
-      { code: "CZK", name: "كرونة تشيكية", country: "جمهورية التشيك" },
-      { code: "DKK", name: "كرونة دنماركية", country: "الدنمارك" },
-      { code: "DOP", name: "بيزو دومينيكاني", country: "جمهورية الدومينيكان" },
-      { code: "ERN", name: "ناكفا إريتري", country: "إريتريا" },
-      { code: "ETB", name: "بير إثيوبي", country: "إثيوبيا" },
-      { code: "FJD", name: "دولار فيجي", country: "فيجي" },
-      { code: "FKP", name: "جنيه جزر فوكلاند", country: "جزر فوكلاند" },
-      { code: "GEL", name: "لاري جورجي", country: "جورجيا" },
-      { code: "GHS", name: "سيدي غاني", country: "غانا" },
-      { code: "GIP", name: "جنيه جبل طارق", country: "جبل طارق" },
-      { code: "GMD", name: "دالاسي غامبي", country: "غامبيا" },
-      { code: "GNF", name: "فرنك غيني", country: "غينيا" },
-      { code: "GTQ", name: "كتزال غواتيمالي", country: "غواتيمالا" },
-      { code: "GYD", name: "دولار غياني", country: "غيانا" },
-      { code: "HKD", name: "دولار هونغ كونغ", country: "هونغ كونغ" },
-      { code: "HNL", name: "لمبيرا هندوراسي", country: "هندوراس" },
-      { code: "HTG", name: "غورد هايتي", country: "هايتي" },
-      { code: "HUF", name: "فورنت مجري", country: "المجر" },
-      { code: "IDR", name: "روبية إندونيسية", country: "إندونيسيا" },
-      { code: "ILS", name: "شيكل جديد", country: "الأراضي الفلسطينية / إسرائيل" },
-      { code: "INR", name: "روبية هندية", country: "الهند" },
-      { code: "IRR", name: "ريال إيراني", country: "إيران" },
-      { code: "ISK", name: "كرونة آيسلندية", country: "آيسلندا" },
-      { code: "JMD", name: "دولار جامايكي", country: "جامايكا" },
-      { code: "JPY", name: "ين ياباني", country: "اليابان" },
-      { code: "KES", name: "شلن كيني", country: "كينيا" },
-      { code: "KGS", name: "سوم قيرغيزستاني", country: "قيرغيزستان" },
-      { code: "KHR", name: "ريال كمبودي", country: "كمبوديا" },
-      { code: "KRW", name: "وون كوري جنوبي", country: "كوريا الجنوبية" },
-      { code: "KYD", name: "دولار جزر كايمان", country: "جزر كايمان" },
-      { code: "KZT", name: "تينغ كازاخستاني", country: "كازاخستان" },
-      { code: "LAK", name: "كيب لاوسي", country: "لاوس" },
-      { code: "LKR", name: "روبية سريلانكية", country: "سريلانكا" },
-      { code: "LRD", name: "دولار ليبيري", country: "ليبيريا" },
-      { code: "LSL", name: "لوتي ليسوتو", country: "ليسوتو" },
-      { code: "MDL", name: "ليو مولدوفي", country: "مولدوفا" },
-      { code: "MGA", name: "أرياري مدغشقري", country: "مدغشقر" },
-      { code: "MKD", name: "دينار مقدوني", country: "مقدونيا الشمالية" },
-      { code: "MMK", name: "كيات ميانماري", country: "ميانمار" },
-      { code: "MNT", name: "توغروغ منغولي", country: "منغوليا" },
-      { code: "MOP", name: "باتاكا ماكاوي", country: "ماكاو" },
-      { code: "MUR", name: "روبية موريشيوسية", country: "موريشيوس" },
-      { code: "MVR", name: "روفيه مالديفية", country: "جزر المالديف" },
-      { code: "MWK", name: "كواشا ملاوية", country: "ملاوي" },
-      { code: "MXN", name: "بيزو مكسيكي", country: "المكسيك" },
-      { code: "MYR", name: "رينغيت ماليزي", country: "ماليزيا" },
-      { code: "MZN", name: "متكال موزمبيقي", country: "موزمبيق" },
-      { code: "NAD", name: "دولار ناميبي", country: "ناميبيا" },
-      { code: "NGN", name: "نايرا نيجيري", country: "نيجيريا" },
-      { code: "NIO", name: "كوردوبا نيكاراغوي", country: "نيكاراغوا" },
-      { code: "NOK", name: "كرونة نرويجية", country: "النرويج" },
-      { code: "NPR", name: "روبية نيبالية", country: "نيبال" },
-      { code: "NZD", name: "دولار نيوزيلندي", country: "نيوزيلندا" },
-      { code: "PAB", name: "بالبوا بنمي", country: "بنما" },
-      { code: "PEN", name: "سول بيروفي", country: "بيرو" },
-      { code: "PGK", name: "كينا بابوا غينيا الجديدة", country: "بابوا غينيا الجديدة" },
-      { code: "PHP", name: "بيزو فلبيني", country: "الفلبين" },
-      { code: "PKR", name: "روبية باكستانية", country: "باكستان" },
-      { code: "PLN", name: "زلوتي بولندي", country: "بولندا" },
-      { code: "PYG", name: "غواراني باراغواياني", country: "باراغواي" },
-      { code: "RON", name: "ليو روماني", country: "رومانيا" },
-      { code: "RSD", name: "دينار صربي", country: "صربيا" },
-      { code: "RUB", name: "روبل روسي", country: "روسيا" },
-      { code: "RWF", name: "فرنك رواندي", country: "رواندا" },
-      { code: "SBD", name: "دولار جزر سليمان", country: "جزر سليمان" },
-      { code: "SCR", name: "روبية سيشيلية", country: "سيشل" },
-      { code: "SEK", name: "كرونة سويدية", country: "السويد" },
-      { code: "SGD", name: "دولار سنغافوري", country: "سنغافورة" },
-      { code: "SHP", name: "جنيه سانت هيلينا", country: "سانت هيلينا" },
-      { code: "SLE", name: "ليون سيراليوني", country: "سيراليون" },
-      { code: "SRD", name: "دولار سورينامي", country: "سورينام" },
-      { code: "SSP", name: "جنيه جنوب سوداني", country: "جنوب السودان" },
-      { code: "STN", name: "دوبرا ساو تومي وبرينسيب", country: "ساو تومي وبرينسيب" },
-      { code: "SZL", name: "ليلانغيني سوازيلندي", country: "إسواتيني" },
-      { code: "THB", name: "بات تايلندي", country: "تايلاند" },
-      { code: "TJS", name: "سوموني طاجيكستاني", country: "طاجيكستان" },
-      { code: "TMT", name: "مانات تركمانستاني", country: "تركمانستان" },
-      { code: "TOP", name: "بانغا تونغي", country: "تونغا" },
-      { code: "TRY", name: "ليرة تركية", country: "تركيا" },
-      { code: "TTD", name: "دولار ترينيداد وتوباغو", country: "ترينيداد وتوباغو" },
-      { code: "TWD", name: "دولار تايواني جديد", country: "تايوان" },
-      { code: "TZS", name: "شلن تنزاني", country: "تنزانيا" },
-      { code: "UAH", name: "هريفنيا أوكرانية", country: "أوكرانيا" },
-      { code: "UGX", name: "شلن أوغندي", country: "أوغندا" },
-      { code: "UYU", name: "بيزو أوروغواياني", country: "أوروغواي" },
-      { code: "UZS", name: "سوم أوزبكستاني", country: "أوزبكستان" },
-      { code: "VES", name: "بوليفار فنزويلي", country: "فنزويلا" },
-      { code: "VND", name: "دونغ فيتنامي", country: "فيتنام" },
-      { code: "VUV", name: "فاتو فانواتي", country: "فانواتو" },
-      { code: "WST", name: "تالا ساموي", country: "ساموا" },
-      { code: "XAF", name: "فرنك وسط أفريقي", country: "دول وسط أفريقيا" },
-      { code: "XCD", name: "دولار شرق الكاريبي", country: "دول شرق الكاريبي" },
-      { code: "XOF", name: "فرنك غرب أفريقي", country: "دول غرب أفريقيا" },
-      { code: "XPF", name: "فرنك سي إف بي", country: "بولينيزيا الفرنسية" },
-      { code: "ZAR", name: "راند جنوب أفريقي", country: "جنوب أفريقيا" },
-      { code: "ZMW", name: "كواشا زامبية", country: "زامبيا" },
-      { code: "ZWL", name: "دولار زيمبابوي", country: "زيمبابوي" }
+    // قائمة كاملة بعملات العالم الحالية (ISO 4217) مع الاسم العربي الكبير والواضح واسم الدولة
+    const CURRENCIES = [
+      { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
+      { code: "EGP", ar: "جنيه مصري", en: "Egyptian Pound", countryAr: "مصر", countryEn: "Egypt" },
+      { code: "EUR", ar: "يورو أوروبي", en: "Euro", countryAr: "منطقة اليورو", countryEn: "Eurozone" },
+      { code: "SAR", ar: "ريال سعودي", en: "Saudi Riyal", countryAr: "السعودية", countryEn: "Saudi Arabia" },
+      { code: "GBP", ar: "جنيه إسترليني", en: "British Pound", countryAr: "المملكة المتحدة", countryEn: "United Kingdom" },
+      { code: "AED", ar: "درهم إماراتي", en: "UAE Dirham", countryAr: "الإمارات", countryEn: "UAE" },
+      { code: "KWD", ar: "دينار كويتي", en: "Kuwaiti Dinar", countryAr: "الكويت", countryEn: "Kuwait" },
+      { code: "QAR", ar: "ريال قطري", en: "Qatari Riyal", countryAr: "قطر", countryEn: "Qatar" },
+      { code: "BHD", ar: "دينار بحريني", en: "Bahraini Dinar", countryAr: "البحرين", countryEn: "Bahrain" },
+      { code: "OMR", ar: "ريال عماني", en: "Omani Rial", countryAr: "عمان", countryEn: "Oman" },
+      { code: "JOD", ar: "دينار أردني", en: "Jordanian Dinar", countryAr: "الأردن", countryEn: "Jordan" },
+      { code: "IQD", ar: "دينار عراقي", en: "Iraqi Dinar", countryAr: "العراق", countryEn: "Iraq" },
+      { code: "LYD", ar: "دينار ليبي", en: "Libyan Dinar", countryAr: "ليبيا", countryEn: "Libya" },
+      { code: "TND", ar: "دينار تونسي", en: "Tunisian Dinar", countryAr: "تونس", countryEn: "Tunisia" },
+      { code: "DZD", ar: "دينار جزائري", en: "Algerian Dinar", countryAr: "الجزائر", countryEn: "Algeria" },
+      { code: "MAD", ar: "درهم مغربي", en: "Moroccan Dirham", countryAr: "المغرب", countryEn: "Morocco" },
+      { code: "SDG", ar: "جنيه سوداني", en: "Sudanese Pound", countryAr: "السودان", countryEn: "Sudan" },
+      { code: "LBP", ar: "ليرة لبنانية", en: "Lebanese Pound", countryAr: "لبنان", countryEn: "Lebanon" },
+      { code: "SYP", ar: "ليرة سورية", en: "Syrian Pound", countryAr: "سوريا", countryEn: "Syria" },
+      { code: "YER", ar: "ريال يمني", en: "Yemeni Rial", countryAr: "اليمن", countryEn: "Yemen" },
+      { code: "MRU", ar: "أوقية موريتانية", en: "Mauritanian Ouguiya", countryAr: "موريتانيا", countryEn: "Mauritania" },
+      { code: "SOS", ar: "شلن صومالي", en: "Somali Shilling", countryAr: "الصومال", countryEn: "Somalia" },
+      { code: "DJF", ar: "فرنك جيبوتي", en: "Djiboutian Franc", countryAr: "جيبوتي", countryEn: "Djibouti" },
+      { code: "KMF", ar: "فرنك قمري", en: "Comorian Franc", countryAr: "جزر القمر", countryEn: "Comoros" },
+      { code: "AFN", ar: "أفغاني أفغانستاني", en: "Afghan Afghani", countryAr: "أفغانستان", countryEn: "Afghanistan" },
+      { code: "ALL", ar: "ليك ألباني", en: "Albanian Lek", countryAr: "ألبانيا", countryEn: "Albania" },
+      { code: "AMD", ar: "درام أرميني", en: "Armenian Dram", countryAr: "أرمينيا", countryEn: "Armenia" },
+      { code: "ANG", ar: "غيلدر الأنتيل", en: "Netherlands Antillean Guilder", countryAr: "كوراساو وسانت مارتن", countryEn: "Curacao / Sint Maarten" },
+      { code: "AOA", ar: "كوانزا أنغولي", en: "Angolan Kwanza", countryAr: "أنغولا", countryEn: "Angola" },
+      { code: "ARS", ar: "بيزو أرجنتيني", en: "Argentine Peso", countryAr: "الأرجنتين", countryEn: "Argentina" },
+      { code: "AUD", ar: "دولار أسترالي", en: "Australian Dollar", countryAr: "أستراليا", countryEn: "Australia" },
+      { code: "AWG", ar: "فلورن أروبي", en: "Aruban Florin", countryAr: "أروبا", countryEn: "Aruba" },
+      { code: "AZN", ar: "مانات أذربيجاني", en: "Azerbaijani Manat", countryAr: "أذربيجان", countryEn: "Azerbaijan" },
+      { code: "BAM", ar: "مارك بوسني", en: "Bosnia Convertible Mark", countryAr: "البوسنة والهرسك", countryEn: "Bosnia & Herzegovina" },
+      { code: "BBD", ar: "دولار بربادوسي", en: "Barbadian Dollar", countryAr: "بربادوس", countryEn: "Barbados" },
+      { code: "BDT", ar: "تاكا بنغلاديشي", en: "Bangladeshi Taka", countryAr: "بنغلاديش", countryEn: "Bangladesh" },
+      { code: "BGN", ar: "ليف بلغاري", en: "Bulgarian Lev", countryAr: "بلغاريا", countryEn: "Bulgaria" },
+      { code: "BIF", ar: "فرنك بوروندي", en: "Burundian Franc", countryAr: "بوروندي", countryEn: "Burundi" },
+      { code: "BMD", ar: "دولار برمودي", en: "Bermudian Dollar", countryAr: "برمودا", countryEn: "Bermuda" },
+      { code: "BND", ar: "دولار بروناي", en: "Brunei Dollar", countryAr: "بروناي", countryEn: "Brunei" },
+      { code: "BOB", ar: "بوليفيانو بوليفي", en: "Bolivian Boliviano", countryAr: "بوليفيا", countryEn: "Bolivia" },
+      { code: "BRL", ar: "ريال برازيلي", en: "Brazilian Real", countryAr: "البرازيل", countryEn: "Brazil" },
+      { code: "BSD", ar: "دولار بهامي", en: "Bahamian Dollar", countryAr: "جزر البهاما", countryEn: "Bahamas" },
+      { code: "BTN", ar: "نغولتروم بوتاني", en: "Bhutanese Ngultrum", countryAr: "بوتان", countryEn: "Bhutan" },
+      { code: "BWP", ar: "بولا بوتسواني", en: "Botswana Pula", countryAr: "بوتسوانا", countryEn: "Botswana" },
+      { code: "BYN", ar: "روبل بيلاروسي", en: "Belarusian Ruble", countryAr: "بيلاروسيا", countryEn: "Belarus" },
+      { code: "BZD", ar: "دولار بليزي", en: "Belize Dollar", countryAr: "بليز", countryEn: "Belize" },
+      { code: "CAD", ar: "دولار كندي", en: "Canadian Dollar", countryAr: "كندا", countryEn: "Canada" },
+      { code: "CDF", ar: "فرنك كونغولي", en: "Congolese Franc", countryAr: "الكونغو الديمقراطية", countryEn: "DR Congo" },
+      { code: "CHF", ar: "فرنك سويسري", en: "Swiss Franc", countryAr: "سويسرا", countryEn: "Switzerland" },
+      { code: "CLP", ar: "بيزو تشيلي", en: "Chilean Peso", countryAr: "تشيلي", countryEn: "Chile" },
+      { code: "CNY", ar: "يوان صيني", en: "Chinese Yuan", countryAr: "الصين", countryEn: "China" },
+      { code: "COP", ar: "بيزو كولومبي", en: "Colombian Peso", countryAr: "كولومبيا", countryEn: "Colombia" },
+      { code: "CRC", ar: "كولون كوستاريكي", en: "Costa Rican Colon", countryAr: "كوستاريكا", countryEn: "Costa Rica" },
+      { code: "CUP", ar: "بيزو كوبي", en: "Cuban Peso", countryAr: "كوبا", countryEn: "Cuba" },
+      { code: "CVE", ar: "إسكودو الرأس الأخضر", en: "Cape Verdean Escudo", countryAr: "الرأس الأخضر", countryEn: "Cabo Verde" },
+      { code: "CZK", ar: "كرونة تشيكية", en: "Czech Koruna", countryAr: "التشيك", countryEn: "Czechia" },
+      { code: "DKK", ar: "كرونة دنماركية", en: "Danish Krone", countryAr: "الدنمارك", countryEn: "Denmark" },
+      { code: "DOP", ar: "بيزو دومينيكاني", en: "Dominican Peso", countryAr: "الدومينيكان", countryEn: "Dominican Republic" },
+      { code: "ERN", ar: "ناكفا إريتري", en: "Eritrean Nakfa", countryAr: "إريتريا", countryEn: "Eritrea" },
+      { code: "ETB", ar: "بير إثيوبي", en: "Ethiopian Birr", countryAr: "إثيوبيا", countryEn: "Ethiopia" },
+      { code: "FJD", ar: "دولار فيجي", en: "Fijian Dollar", countryAr: "فيجي", countryEn: "Fiji" },
+      { code: "FKP", ar: "جنيه جزر فوكلاند", en: "Falkland Pound", countryAr: "جزر فوكلاند", countryEn: "Falkland Islands" },
+      { code: "GEL", ar: "لاري جورجي", en: "Georgian Lari", countryAr: "جورجيا", countryEn: "Georgia" },
+      { code: "GHS", ar: "سيدي غاني", en: "Ghanaian Cedi", countryAr: "غانا", countryEn: "Ghana" },
+      { code: "GIP", ar: "جنيه جبل طارق", en: "Gibraltar Pound", countryAr: "جبل طارق", countryEn: "Gibraltar" },
+      { code: "GMD", ar: "دالاسي غامبي", en: "Gambian Dalasi", countryAr: "غامبيا", countryEn: "Gambia" },
+      { code: "GNF", ar: "فرنك غيني", en: "Guinean Franc", countryAr: "غينيا", countryEn: "Guinea" },
+      { code: "GTQ", ar: "كتزال غواتيمالي", en: "Guatemalan Quetzal", countryAr: "غواتيمالا", countryEn: "Guatemala" },
+      { code: "GYD", ar: "دولار غياني", en: "Guyanese Dollar", countryAr: "غيانا", countryEn: "Guyana" },
+      { code: "HKD", ar: "دولار هونغ كونغ", en: "Hong Kong Dollar", countryAr: "هونغ كونغ", countryEn: "Hong Kong" },
+      { code: "HNL", ar: "لمبيرا هندوراسي", en: "Honduran Lempira", countryAr: "هندوراس", countryEn: "Honduras" },
+      { code: "HTG", ar: "غورد هايتي", en: "Haitian Gourde", countryAr: "هايتي", countryEn: "Haiti" },
+      { code: "HUF", ar: "فورنت مجري", en: "Hungarian Forint", countryAr: "المجر", countryEn: "Hungary" },
+      { code: "IDR", ar: "روبية إندونيسية", en: "Indonesian Rupiah", countryAr: "إندونيسيا", countryEn: "Indonesia" },
+      { code: "ILS", ar: "شيكل جديد", en: "Israeli New Shekel", countryAr: "فلسطين / إسرائيل", countryEn: "Israel / Palestine" },
+      { code: "INR", ar: "روبية هندية", en: "Indian Rupee", countryAr: "الهند", countryEn: "India" },
+      { code: "IRR", ar: "ريال إيراني", en: "Iranian Rial", countryAr: "إيران", countryEn: "Iran" },
+      { code: "ISK", ar: "كرونة آيسلندية", en: "Icelandic Krona", countryAr: "آيسلندا", countryEn: "Iceland" },
+      { code: "JMD", ar: "دولار جامايكي", en: "Jamaican Dollar", countryAr: "جامايكا", countryEn: "Jamaica" },
+      { code: "JPY", ar: "ين ياباني", en: "Japanese Yen", countryAr: "اليابان", countryEn: "Japan" },
+      { code: "KES", ar: "شلن كيني", en: "Kenyan Shilling", countryAr: "كينيا", countryEn: "Kenya" },
+      { code: "KGS", ar: "سوم قيرغيزستاني", en: "Kyrgyzstani Som", countryAr: "قيرغيزستان", countryEn: "Kyrgyzstan" },
+      { code: "KHR", ar: "ريال كمبودي", en: "Cambodian Riel", countryAr: "كمبوديا", countryEn: "Cambodia" },
+      { code: "KRW", ar: "وون كوري جنوبي", en: "South Korean Won", countryAr: "كوريا الجنوبية", countryEn: "South Korea" },
+      { code: "KYD", ar: "دولار جزر كايمان", en: "Cayman Islands Dollar", countryAr: "جزر كايمان", countryEn: "Cayman Islands" },
+      { code: "KZT", ar: "تينغ كازاخستاني", en: "Kazakhstani Tenge", countryAr: "كازاخستان", countryEn: "Kazakhstan" },
+      { code: "LAK", ar: "كيب لاوسي", en: "Lao Kip", countryAr: "لاوس", countryEn: "Laos" },
+      { code: "LKR", ar: "روبية سريلانكية", en: "Sri Lankan Rupee", countryAr: "سريلانكا", countryEn: "Sri Lanka" },
+      { code: "LRD", ar: "دولار ليبيري", en: "Liberian Dollar", countryAr: "ليبيريا", countryEn: "Liberia" },
+      { code: "LSL", ar: "لوتي ليسوتو", en: "Lesotho Loti", countryAr: "ليسوتو", countryEn: "Lesotho" },
+      { code: "MDL", ar: "ليو مولدوفي", en: "Moldovan Leu", countryAr: "مولدوفا", countryEn: "Moldova" },
+      { code: "MGA", ar: "أرياري مدغشقري", en: "Malagasy Ariary", countryAr: "مدغشقر", countryEn: "Madagascar" },
+      { code: "MKD", ar: "دينار مقدوني", en: "Macedonian Denar", countryAr: "مقدونيا الشمالية", countryEn: "North Macedonia" },
+      { code: "MMK", ar: "كيات ميانماري", en: "Myanmar Kyat", countryAr: "ميانمار", countryEn: "Myanmar" },
+      { code: "MNT", ar: "توغروغ منغولي", en: "Mongolian Tugrik", countryAr: "منغوليا", countryEn: "Mongolia" },
+      { code: "MOP", ar: "باتاكا ماكاوي", en: "Macanese Pataca", countryAr: "ماكاو", countryEn: "Macao" },
+      { code: "MUR", ar: "روبية موريشيوسية", en: "Mauritian Rupee", countryAr: "موريشيوس", countryEn: "Mauritius" },
+      { code: "MVR", ar: "روفيه مالديفية", en: "Maldivian Rufiyaa", countryAr: "جزر المالديف", countryEn: "Maldives" },
+      { code: "MWK", ar: "كواشا ملاوية", en: "Malawian Kwacha", countryAr: "ملاوي", countryEn: "Malawi" },
+      { code: "MXN", ar: "بيزو مكسيكي", en: "Mexican Peso", countryAr: "المكسيك", countryEn: "Mexico" },
+      { code: "MYR", ar: "رينغيت ماليزي", en: "Malaysian Ringgit", countryAr: "ماليزيا", countryEn: "Malaysia" },
+      { code: "MZN", ar: "متكال موزمبيقي", en: "Mozambican Metical", countryAr: "موزمبيق", countryEn: "Mozambique" },
+      { code: "NAD", ar: "دولار ناميبي", en: "Namibian Dollar", countryAr: "ناميبيا", countryEn: "Namibia" },
+      { code: "NGN", ar: "نايرا نيجيري", en: "Nigerian Naira", countryAr: "نيجيريا", countryEn: "Nigeria" },
+      { code: "NIO", ar: "كوردوبا نيكاراغوي", en: "Nicaraguan Cordoba", countryAr: "نيكاراغوا", countryEn: "Nicaragua" },
+      { code: "NOK", ar: "كرونة نرويجية", en: "Norwegian Krone", countryAr: "النرويج", countryEn: "Norway" },
+      { code: "NPR", ar: "روبية نيبالية", en: "Nepalese Rupee", countryAr: "نيبال", countryEn: "Nepal" },
+      { code: "NZD", ar: "دولار نيوزيلندي", en: "New Zealand Dollar", countryAr: "نيوزيلندا", countryEn: "New Zealand" },
+      { code: "PAB", ar: "بالبوا بنمي", en: "Panamanian Balboa", countryAr: "بنما", countryEn: "Panama" },
+      { code: "PEN", ar: "سول بيروفي", en: "Peruvian Sol", countryAr: "بيرو", countryEn: "Peru" },
+      { code: "PGK", ar: "كينا بابوا غينيا", en: "Papua New Guinean Kina", countryAr: "بابوا غينيا الجديدة", countryEn: "Papua New Guinea" },
+      { code: "PHP", ar: "بيزو فلبيني", en: "Philippine Peso", countryAr: "الفلبين", countryEn: "Philippines" },
+      { code: "PKR", ar: "روبية باكستانية", en: "Pakistani Rupee", countryAr: "باكستان", countryEn: "Pakistan" },
+      { code: "PLN", ar: "زلوتي بولندي", en: "Polish Zloty", countryAr: "بولندا", countryEn: "Poland" },
+      { code: "PYG", ar: "غواراني باراغواياني", en: "Paraguayan Guarani", countryAr: "باراغواي", countryEn: "Paraguay" },
+      { code: "RON", ar: "ليو روماني", en: "Romanian Leu", countryAr: "رومانيا", countryEn: "Romania" },
+      { code: "RSD", ar: "دينار صربي", en: "Serbian Dinar", countryAr: "صربيا", countryEn: "Serbia" },
+      { code: "RUB", ar: "روبل روسي", en: "Russian Ruble", countryAr: "روسيا", countryEn: "Russia" },
+      { code: "RWF", ar: "فرنك رواندي", en: "Rwandan Franc", countryAr: "رواندا", countryEn: "Rwanda" },
+      { code: "SBD", ar: "دولار جزر سليمان", en: "Solomon Islands Dollar", countryAr: "جزر سليمان", countryEn: "Solomon Islands" },
+      { code: "SCR", ar: "روبية سيشيلية", en: "Seychellois Rupee", countryAr: "سيشل", countryEn: "Seychelles" },
+      { code: "SEK", ar: "كرونة سويدية", en: "Swedish Krona", countryAr: "السويد", countryEn: "Sweden" },
+      { code: "SGD", ar: "دولار سنغافوري", en: "Singapore Dollar", countryAr: "سنغافورة", countryEn: "Singapore" },
+      { code: "SHP", ar: "جنيه سانت هيلينا", en: "Saint Helena Pound", countryAr: "سانت هيلينا", countryEn: "Saint Helena" },
+      { code: "SLE", ar: "ليون سيراليوني", en: "Sierra Leonean Leone", countryAr: "سيراليون", countryEn: "Sierra Leone" },
+      { code: "SRD", ar: "دولار سورينامي", en: "Surinamese Dollar", countryAr: "سورينام", countryEn: "Suriname" },
+      { code: "SSP", ar: "جنيه جنوب سوداني", en: "South Sudanese Pound", countryAr: "جنوب السودان", countryEn: "South Sudan" },
+      { code: "STN", ar: "دوبرا ساو تومي", en: "Sao Tome Dobra", countryAr: "ساو تومي وبرينسيب", countryEn: "Sao Tome & Principe" },
+      { code: "SZL", ar: "ليلانغيني سوازيلندي", en: "Swazi Lilangeni", countryAr: "إسواتيني", countryEn: "Eswatini" },
+      { code: "THB", ar: "بات تايلندي", en: "Thai Baht", countryAr: "تايلاند", countryEn: "Thailand" },
+      { code: "TJS", ar: "سوموني طاجيكستاني", en: "Tajikistani Somoni", countryAr: "طاجيكستان", countryEn: "Tajikistan" },
+      { code: "TMT", ar: "مانات تركمانستاني", en: "Turkmenistani Manat", countryAr: "تركمانستان", countryEn: "Turkmenistan" },
+      { code: "TOP", ar: "بانغا تونغي", en: "Tongan Paʻanga", countryAr: "تونغا", countryEn: "Tonga" },
+      { code: "TRY", ar: "ليرة تركية", en: "Turkish Lira", countryAr: "تركيا", countryEn: "Turkey" },
+      { code: "TTD", ar: "دولار ترينيداد وتوباغو", en: "Trinidad & Tobago Dollar", countryAr: "ترينيداد وتوباغو", countryEn: "Trinidad & Tobago" },
+      { code: "TWD", ar: "دولار تايواني جديد", en: "New Taiwan Dollar", countryAr: "تايوان", countryEn: "Taiwan" },
+      { code: "TZS", ar: "شلن تنزاني", en: "Tanzanian Shilling", countryAr: "تنزانيا", countryEn: "Tanzania" },
+      { code: "UAH", ar: "هريفنيا أوكرانية", en: "Ukrainian Hryvnia", countryAr: "أوكرانيا", countryEn: "Ukraine" },
+      { code: "UGX", ar: "شلن أوغندي", en: "Ugandan Shilling", countryAr: "أوغندا", countryEn: "Uganda" },
+      { code: "UYU", ar: "بيزو أوروغواياني", en: "Uruguayan Peso", countryAr: "الأوروغواي", countryEn: "Uruguay" },
+      { code: "UZS", ar: "سوم أوزبكستاني", en: "Uzbekistani Som", countryAr: "أوزبكستان", countryEn: "Uzbekistan" },
+      { code: "VES", ar: "بوليفار فنزويلي", en: "Venezuelan Bolivar", countryAr: "فنزويلا", countryEn: "Venezuela" },
+      { code: "VND", ar: "دونغ فيتنامي", en: "Vietnamese Dong", countryAr: "فيتنام", countryEn: "Vietnam" },
+      { code: "VUV", ar: "فاتو فانواتي", en: "Vanuatu Vatu", countryAr: "فانواتو", countryEn: "Vanuatu" },
+      { code: "WST", ar: "تالا ساموي", en: "Samoan Tala", countryAr: "ساموا", countryEn: "Samoa" },
+      { code: "XAF", ar: "فرنك وسط أفريقي", en: "Central African CFA Franc", countryAr: "وسط أفريقيا", countryEn: "Central Africa" },
+      { code: "XCD", ar: "دولار شرق الكاريبي", en: "East Caribbean Dollar", countryAr: "شرق الكاريبي", countryEn: "East Caribbean" },
+      { code: "XOF", ar: "فرنك غرب أفريقي", en: "West African CFA Franc", countryAr: "غرب أفريقيا", countryEn: "West Africa" },
+      { code: "XPF", ar: "فرنك سي إف بي", en: "CFP Franc", countryAr: "بولينيزيا الفرنسية", countryEn: "French Polynesia" },
+      { code: "ZAR", ar: "راند جنوب أفريقي", en: "South African Rand", countryAr: "جنوب أفريقيا", countryEn: "South Africa" },
+      { code: "ZMW", ar: "كواشا زامبية", en: "Zambian Kwacha", countryAr: "زامبيا", countryEn: "Zambia" },
+      { code: "ZWL", ar: "دولار زيمبابوي", en: "Zimbabwean Dollar", countryAr: "زيمبابوي", countryEn: "Zimbabwe" }
     ];
 
-    const CURRENCY_MAP = Object.fromEntries(WORLD_CURRENCIES.map(c => [c.code, c]));
-    const CACHE_KEY = "calcmido_world_rates_v2";
-    const PREFS_KEY = "calcmido_prefs_v2";
+    const CURRENCY_BY_CODE = Object.fromEntries(CURRENCIES.map(item => [item.code, item]));
 
-    // أسعار احتياطية مبدئية مقابل الدولار في حالة أول تشغيل بدون إنترنت
-    const FALLBACK_RATES_USD = {
-      USD: 1, EGP: 50.5, SAR: 3.75, AED: 3.6725, KWD: 0.308, EUR: 0.95,
-      GBP: 0.79, QAR: 3.64, BHD: 0.376, OMR: 0.385, JOD: 0.709, IQD: 1310,
-      LYD: 4.88, TND: 3.15, DZD: 134, MAD: 10.05, TRY: 34.8, JPY: 154, CNY: 7.25
-    };
+    let lang = "ar";
+    let themeIdx = 0;
+    const THEMES = ["dark", "light", "neon"];
+    const THEME_LABELS = ["Theme: Dark", "Theme: Light", "Theme: Neon"];
 
-    let state = {
-      from: "EGP",
-      to: "USD",
-      rates: { ...FALLBACK_RATES_USD },
-      lastSync: null,
-      pickingTarget: "from", // "from" أو "to"
-      themeIndex: 0,
-      easyMode: false,
-      expr: ""
-    };
+    let expr = "";
+    let isDeg = false;
+    let history = JSON.parse(localStorage.getItem("calcmido_history_v1") || "[]");
 
-    const THEMES = ["", "theme-soft", "theme-neon"];
+    let fromCode = "USD";
+    let toCode = "EGP";
+    let pickerTarget = "from";
+    let rates = { USD: 1, EGP: 50.5, EUR: 0.95, SAR: 3.75, GBP: 0.79 };
+    let customRates = JSON.parse(localStorage.getItem("calcmido_custom_rates_v1") || "{}");
 
-    function loadSavedState() {
-      try {
-        const prefs = JSON.parse(localStorage.getItem(PREFS_KEY));
-        if (prefs) {
-          if (prefs.from && CURRENCY_MAP[prefs.from]) state.from = prefs.from;
-          if (prefs.to && CURRENCY_MAP[prefs.to]) state.to = prefs.to;
-          if (typeof prefs.themeIndex === "number") state.themeIndex = prefs.themeIndex;
-        }
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-        if (cached && cached.rates) {
-          state.rates = { ...FALLBACK_RATES_USD, ...cached.rates };
-          state.lastSync = cached.lastSync || null;
-        }
-      } catch (e) {}
+    function getCurrencyTitle(code) {
+      const item = CURRENCY_BY_CODE[code];
+      if (!item) return code;
+      return lang === "ar" ? item.ar : item.en;
     }
 
-    function savePrefs() {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({
-        from: state.from,
-        to: state.to,
-        themeIndex: state.themeIndex
-      }));
+    function getCurrencyCountry(code) {
+      const item = CURRENCY_BY_CODE[code];
+      if (!item) return "";
+      return lang === "ar" ? item.countryAr : item.countryEn;
     }
 
-    // مزامنة أسعار جميع عملات العالم من المصدر المفتوح
-    async function syncRates() {
-      const statusEl = document.getElementById("syncStatus");
-      statusEl.className = "sync-status";
-      statusEl.textContent = "جاري تحديث أسعار عملات العالم...";
+    function renderCurrencyCards() {
+      document.getElementById("fromNameDisplay").textContent = getCurrencyTitle(fromCode);
+      document.getElementById("fromCountryDisplay").textContent = getCurrencyCountry(fromCode);
+      document.getElementById("fromCodeDisplay").textContent = fromCode;
 
+      document.getElementById("toNameDisplay").textContent = getCurrencyTitle(toCode);
+      document.getElementById("toCountryDisplay").textContent = getCurrencyCountry(toCode);
+      document.getElementById("toCodeDisplay").textContent = toCode;
+
+      const pairKey = `${fromCode}_${toCode}`;
+      document.getElementById("customRateInput").value = customRates[pairKey] || "";
+      updateFxConversion();
+    }
+
+    function updateFxConversion() {
+      const amount = parseFloat(document.getElementById("fxAmountInput").value);
+      const pairKey = `${fromCode}_${toCode}`;
+      const manualRate = parseFloat(customRates[pairKey]);
+
+      let resultVal = 0;
+      if (!isNaN(amount)) {
+        if (!isNaN(manualRate) && manualRate > 0) {
+          resultVal = amount * manualRate;
+        } else if (rates[fromCode] && rates[toCode]) {
+          resultVal = (amount / rates[fromCode]) * rates[toCode];
+        }
+      }
+
+      const formatted = Number.isFinite(resultVal)
+        ? resultVal.toLocaleString("en-US", { maximumFractionDigits: 4 })
+        : "0";
+
+      const amtText = isNaN(amount) ? "0" : amount;
+      document.getElementById("fxOutputLine").textContent = `${fromCode} = ${formatted} ${toCode} (${amtText})`;
+    }
+
+    async function syncRatesLive() {
       try {
         const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        if (!res.ok) throw new Error("Network error");
         const data = await res.json();
         if (data && data.rates) {
-          state.rates = data.rates;
-          state.lastSync = new Date().toLocaleString("ar-EG", {
-            hour: "2-digit",
-            minute: "2-digit",
-            day: "2-digit",
-            month: "2-digit"
-          });
-          localStorage.setItem(CACHE_KEY, JSON.stringify({
-            rates: state.rates,
-            lastSync: state.lastSync
-          }));
-          statusEl.className = "sync-status ok";
-          statusEl.textContent = `مُحدَّث (${state.lastSync})`;
-          recalculateFX();
-          return;
+          rates = data.rates;
+          localStorage.setItem("calcmido_rates_cache_v1", JSON.stringify(rates));
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          document.getElementById("fxSyncLine").textContent =
+            lang === "ar" ? `مزامنة مباشرة (${nowStr})` : `Live sync (${nowStr})`;
+          updateFxConversion();
         }
-        throw new Error("Invalid data");
-      } catch (err) {
-        statusEl.className = "sync-status";
-        statusEl.textContent = state.lastSync
-          ? `وضع أوفلاين • آخر تحديث: ${state.lastSync}`
-          : "وضع أوفلاين (أسعار محفوظة)";
-        recalculateFX();
+      } catch {
+        const cached = localStorage.getItem("calcmido_rates_cache_v1");
+        if (cached) rates = JSON.parse(cached);
+        document.getElementById("fxSyncLine").textContent =
+          lang === "ar" ? "وضع غير متصل (أسعار محفوظة)" : "Offline (cached rates)";
+        updateFxConversion();
       }
     }
 
-    function updateSelectedCurrencyUI() {
-      const fromObj = CURRENCY_MAP[state.from] || WORLD_CURRENCIES[0];
-      const toObj = CURRENCY_MAP[state.to] || WORLD_CURRENCIES[1];
-
-      document.getElementById("fromCurrName").textContent = fromObj.name;
-      document.getElementById("fromCurrCountry").textContent = fromObj.country;
-      document.getElementById("fromCountryHint").textContent = fromObj.country;
-      document.getElementById("fromCurrCode").textContent = fromObj.code;
-
-      document.getElementById("toCurrName").textContent = toObj.name;
-      document.getElementById("toCurrCountry").textContent = toObj.country;
-      document.getElementById("toCountryHint").textContent = toObj.country;
-      document.getElementById("toCurrCode").textContent = toObj.code;
-
-      recalculateFX();
+    function openPicker(target) {
+      pickerTarget = target;
+      const input = document.getElementById("pickerSearchInput");
+      input.value = "";
+      renderPickerList("");
+      document.getElementById("currencyPickerBackdrop").classList.add("open");
+      setTimeout(() => input.focus(), 60);
     }
 
-    function recalculateFX() {
-      const amount = parseFloat(document.getElementById("fxAmount").value);
-      const resultValEl = document.getElementById("fxResultValue");
-      const resultLabelEl = document.getElementById("fxResultLabel");
-      const rateNoteEl = document.getElementById("fxRateNote");
-
-      const toObj = CURRENCY_MAP[state.to];
-      resultLabelEl.textContent = toObj ? toObj.name : state.to;
-
-      if (isNaN(amount)) {
-        resultValEl.textContent = "0.00";
-        return;
-      }
-
-      const rFrom = state.rates[state.from];
-      const rTo = state.rates[state.to];
-
-      if (!rFrom || !rTo) {
-        resultValEl.textContent = "غير متوفر";
-        rateNoteEl.textContent = "يرجى الضغط على تحديث الآن";
-        return;
-      }
-
-      const converted = (amount / rFrom) * rTo;
-      const unitRate = (1 / rFrom) * rTo;
-
-      resultValEl.textContent = converted.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: converted < 1 ? 6 : 2
-      });
-
-      rateNoteEl.textContent = `1 ${state.from} = ${unitRate.toLocaleString("en-US", {
-        maximumFractionDigits: 6
-      })} ${state.to}`;
-    }
-
-    // نافذة اختيار العملة مع البحث
-    function openCurrencyModal(target) {
-      state.pickingTarget = target;
-      const searchInput = document.getElementById("currencySearch");
-      searchInput.value = "";
-      renderCurrencyList("");
-      document.getElementById("currencyModal").classList.add("open");
-      setTimeout(() => searchInput.focus(), 100);
-    }
-
-    function renderCurrencyList(query) {
-      const listEl = document.getElementById("currencyList");
+    function renderPickerList(query) {
       const q = query.trim().toLowerCase();
-      const currentCode = state.pickingTarget === "from" ? state.from : state.to;
+      const activeCode = pickerTarget === "from" ? fromCode : toCode;
+      const listEl = document.getElementById("pickerOptionsList");
 
-      const filtered = WORLD_CURRENCIES.filter(c =>
-        c.name.includes(q) ||
-        c.country.includes(q) ||
-        c.code.toLowerCase().includes(q)
+      const matches = CURRENCIES.filter(c =>
+        c.code.toLowerCase().includes(q) ||
+        c.ar.includes(q) ||
+        c.en.toLowerCase().includes(q) ||
+        c.countryAr.includes(q) ||
+        c.countryEn.toLowerCase().includes(q)
       );
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted); font-size:1.1rem;">لا توجد عملة مطابقة لبحثك</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(c => `
-        <button type="button" class="currency-item ${c.code === currentCode ? "selected" : ""}" data-code="${c.code}">
+      listEl.innerHTML = matches.map(c => `
+        <button type="button" class="picker-option ${c.code === activeCode ? "active" : ""}" data-code="${c.code}">
           <div>
-            <div class="item-main-name">${c.name}</div>
-            <div class="item-country">${c.country}</div>
+            <div class="opt-ar-name">${lang === "ar" ? c.ar : c.en}</div>
+            <div class="opt-country">${lang === "ar" ? c.countryAr : c.countryEn}</div>
           </div>
-          <div class="item-code">${c.code}</div>
+          <span class="opt-code">${c.code}</span>
         </button>
       `).join("");
     }
 
-    // منطق الآلة الحاسبة
-    function updateCalcScreen() {
-      document.getElementById("calcExpr").textContent = state.expr;
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      list.innerHTML = history.map(item => `
+        <div class="history-item" data-expr="${item.expr}">
+          <span style="color:var(--muted);">${item.expr}</span>
+          <strong style="font-size:1.1rem;">= ${item.res}</strong>
+        </div>
+      `).join("");
     }
 
-    function evaluateCalc() {
-      if (!state.expr) return;
+    function evalExpression() {
+      if (!expr) return;
       try {
-        const sanitized = state.expr.replace(/[^0-9+\-*/.%()]/g, "");
-        const val = Function(`"use strict"; return (${sanitized})`)();
-        if (Number.isFinite(val)) {
-          document.getElementById("calcResult").textContent = Number(val.toFixed(10)).toString();
-          state.expr = Number(val.toFixed(10)).toString();
-        } else {
-          document.getElementById("calcResult").textContent = "خطأ";
+        const toRad = x => (isDeg ? (x * Math.PI) / 180 : x);
+        const sin = x => Math.sin(toRad(x));
+        const cos = x => Math.cos(toRad(x));
+        const tan = x => Math.tan(toRad(x));
+        const sqrt = x => Math.sqrt(x);
+        const log = x => Math.log10(x);
+        const ln = x => Math.log(x);
+
+        const clean = expr.replace(/÷/g, "/").replace(/×/g, "*");
+        const out = Function("sin", "cos", "tan", "sqrt", "log", "ln", `"use strict"; return (${clean});`)(
+          sin, cos, tan, sqrt, log, ln
+        );
+        if (Number.isFinite(out)) {
+          const finalRes = Number(out.toFixed(10)).toString();
+          document.getElementById("resultLine").textContent = finalRes;
+          history.unshift({ expr, res: finalRes });
+          history = history.slice(0, 30);
+          localStorage.setItem("calcmido_history_v1", JSON.stringify(history));
+          renderHistory();
+          expr = finalRes;
         }
       } catch {
-        document.getElementById("calcResult").textContent = "خطأ";
+        document.getElementById("resultLine").textContent = "Error";
       }
     }
 
-    // ربط الأحداث
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.getElementById("pickFromBtn").addEventListener("click", () => openCurrencyModal("from"));
-    document.getElementById("pickToBtn").addEventListener("click", () => openCurrencyModal("to"));
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("currencyModal").classList.remove("open");
-    });
-
-    document.getElementById("currencySearch").addEventListener("input", e => {
-      renderCurrencyList(e.target.value);
-    });
-
-    document.getElementById("currencyList").addEventListener("click", e => {
-      const item = e.target.closest(".currency-item");
-      if (!item) return;
-      const code = item.dataset.code;
-      if (state.pickingTarget === "from") state.from = code;
-      else state.to = code;
-      savePrefs();
-      updateSelectedCurrencyUI();
-      document.getElementById("currencyModal").classList.remove("open");
-    });
-
-    document.getElementById("swapCurrBtn").addEventListener("click", () => {
-      const tmp = state.from;
-      state.from = state.to;
-      state.to = tmp;
-      savePrefs();
-      updateSelectedCurrencyUI();
-    });
-
-    document.getElementById("fxAmount").addEventListener("input", recalculateFX);
-    document.getElementById("syncNowBtn").addEventListener("click", syncRates);
-
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      state.themeIndex = (state.themeIndex + 1) % THEMES.length;
-      document.body.className = THEMES[state.themeIndex];
-      savePrefs();
-    });
-
-    document.getElementById("aboutBtn").addEventListener("click", () => {
-      document.getElementById("aboutModal").classList.add("open");
-    });
-
-    document.getElementById("closeAboutBtn").addEventListener("click", () => {
-      document.getElementById("aboutModal").classList.remove("open");
-    });
-
-    document.getElementById("toggleModeBtn").addEventListener("click", e => {
-      state.easyMode = !state.easyMode;
-      document.getElementById("keypad").classList.toggle("easy-mode", state.easyMode);
-      e.target.textContent = state.easyMode ? "الوضع السهل" : "الوضع الصعب (كامل)";
-    });
-
-    document.getElementById("keypad").addEventListener("click", e => {
-      const btn = e.target.closest(".key");
+    // أحداث الحاسبة
+    document.getElementById("mainPad").addEventListener("click", e => {
+      const btn = e.target.closest(".key-btn");
       if (!btn) return;
       const val = btn.dataset.val;
-      const action = btn.dataset.action;
-
-      if (action === "clear") {
-        state.expr = "";
-        document.getElementById("calcResult").textContent = "0";
-      } else if (action === "back") {
-        state.expr = state.expr.slice(0, -1);
-      } else if (action === "equals") {
-        evaluateCalc();
-        return;
+      const act = btn.dataset.act;
+      if (act === "clear") {
+        expr = "";
+        document.getElementById("exprLine").textContent = "";
+        document.getElementById("resultLine").textContent = "0";
+      } else if (act === "del") {
+        expr = expr.slice(0, -1);
+        document.getElementById("exprLine").textContent = expr;
+      } else if (act === "eq") {
+        evalExpression();
       } else if (val) {
-        state.expr += val;
+        expr += val;
+        document.getElementById("exprLine").textContent = expr;
       }
-      updateCalcScreen();
     });
 
-    // التشغيل الأولي
-    loadSavedState();
-    document.body.className = THEMES[state.themeIndex];
-    updateSelectedCurrencyUI();
-    syncRates();
+    document.getElementById("sciGrid").addEventListener("click", e => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn || !btn.dataset.sci) return;
+      expr += btn.dataset.sci;
+      document.getElementById("exprLine").textContent = expr;
+    });
+
+    document.getElementById("sciToggleBtn").addEventListener("click", e => {
+      const grid = document.getElementById("sciGrid");
+      const open = grid.classList.toggle("open");
+      e.target.textContent = lang === "ar"
+        ? `الوضع العلمي: ${open ? "مفتوح" : "مغلق"}`
+        : `Scientific: ${open ? "ON" : "OFF"}`;
+    });
+
+    document.getElementById("angleModeBtn").addEventListener("click", e => {
+      isDeg = !isDeg;
+      e.target.textContent = isDeg ? "DEG" : "RAD";
+    });
+
+    document.getElementById("historyList").addEventListener("click", e => {
+      const item = e.target.closest(".history-item");
+      if (!item) return;
+      expr = item.dataset.expr;
+      document.getElementById("exprLine").textContent = expr;
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      history = [];
+      localStorage.removeItem("calcmido_history_v1");
+      renderHistory();
+    });
+
+    // أحداث العملات والنافذة المنبثقة
+    document.getElementById("fromTrigger").addEventListener("click", () => openPicker("from"));
+    document.getElementById("toTrigger").addEventListener("click", () => openPicker("to"));
+    document.getElementById("closePickerBtn").addEventListener("click", () => {
+      document.getElementById("currencyPickerBackdrop").classList.remove("open");
+    });
+    document.getElementById("pickerSearchInput").addEventListener("input", e => {
+      renderPickerList(e.target.value);
+    });
+    document.getElementById("pickerOptionsList").addEventListener("click", e => {
+      const opt = e.target.closest(".picker-option");
+      if (!opt) return;
+      if (pickerTarget === "from") fromCode = opt.dataset.code;
+      else toCode = opt.dataset.code;
+      document.getElementById("currencyPickerBackdrop").classList.remove("open");
+      renderCurrencyCards();
+    });
+
+    document.getElementById("swapFxBtn").addEventListener("click", () => {
+      const tmp = fromCode;
+      fromCode = toCode;
+      toCode = tmp;
+      renderCurrencyCards();
+    });
+
+    document.getElementById("fxAmountInput").addEventListener("input", updateFxConversion);
+
+    document.getElementById("saveCustomRateBtn").addEventListener("click", () => {
+      const val = parseFloat(document.getElementById("customRateInput").value);
+      const pairKey = `${fromCode}_${toCode}`;
+      if (!isNaN(val) && val > 0) {
+        customRates[pairKey] = val;
+      } else {
+        delete customRates[pairKey];
+      }
+      localStorage.setItem("calcmido_custom_rates_v1", JSON.stringify(customRates));
+      updateFxConversion();
+    });
+
+    // الثيم واللغة وحول
+    document.getElementById("themeCycleBtn").addEventListener("click", e => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      document.body.dataset.theme = THEMES[themeIdx];
+      e.target.textContent = THEME_LABELS[themeIdx];
+    });
+
+    document.getElementById("langSelect").addEventListener("change", e => {
+      lang = e.target.value;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("historyTitle").textContent = lang === "ar" ? "السجل" : "History";
+      document.getElementById("clearHistoryBtn").textContent = lang === "ar" ? "مسح" : "Clear";
+      document.getElementById("aboutOpenBtn").textContent = lang === "ar" ? "حول" : "About";
+      document.getElementById("saveCustomRateBtn").textContent = lang === "ar" ? "حفظ" : "Save";
+      renderCurrencyCards();
+    });
+
+    document.getElementById("aboutOpenBtn").addEventListener("click", () => {
+      document.getElementById("aboutBackdrop").classList.add("open");
+    });
+    document.getElementById("closeAboutBtn").addEventListener("click", () => {
+      document.getElementById("aboutBackdrop").classList.remove("open");
+    });
+
+    // تشغيل مبدئي
+    renderCurrencyCards();
+    renderHistory();
+    syncRatesLive();
   </script>
 </body>
 </html>
