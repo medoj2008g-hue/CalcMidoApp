@@ -74,7 +74,6 @@
       gap: 12px;
     }
 
-    /* الهيدر العلوي */
     .header-bar {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -132,7 +131,6 @@
       border-color: var(--blue);
     }
 
-    /* شبكة العمل الرئيسية */
     .workspace-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -169,10 +167,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     body[data-theme="soft-matte"] .card-title {
       color: var(--blue);
+    }
+
+    .mode-switch-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mode-btn {
+      flex: 1;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--green);
+      color: #05160b;
+      border-color: var(--green);
     }
 
     .input-box {
@@ -246,7 +270,6 @@
       font-size: 0.9rem;
     }
 
-    /* شاشة الحاسبة */
     .screen-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -270,16 +293,20 @@
       word-break: break-all;
     }
 
+    /* لوحة الأزرار: في الوضع السهل 4 أعمدة وفي الوضع الصعب 5 أعمدة */
     .keys-matrix {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+      direction: ltr;
     }
 
-    @media (max-width: 520px) {
-      .keys-matrix {
-        grid-template-columns: repeat(4, 1fr);
-      }
+    body.hard-mode .keys-matrix {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    body:not(.hard-mode) .adv-only {
+      display: none;
     }
 
     .k-btn {
@@ -287,7 +314,7 @@
       border-radius: 10px;
       padding: 13px 6px;
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 800;
       cursor: pointer;
       user-select: none;
@@ -304,7 +331,7 @@
     .k-orange { background: var(--orange); }
     .k-teal { background: var(--teal); }
 
-    /* قسم تحويل العملات مع كل عملات العالم بأسماء عربية كبيرة */
+    /* قسم تحويل العملات */
     .fx-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -381,7 +408,6 @@
       direction: ltr;
     }
 
-    /* النوافذ المنبثقة */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -476,9 +502,8 @@
     }
   </style>
 </head>
-<body data-theme="neon">
+<body data-theme="neon" class="hard-mode">
   <div class="studio-wrap">
-    <!-- الهيدر العلوي -->
     <header class="header-bar">
       <div class="header-controls">
         <button type="button" class="pill-btn" id="langToggleBtn">عربي / EN</button>
@@ -499,7 +524,6 @@
     </header>
 
     <div class="workspace-grid">
-      <!-- العمود الجانبي: مختبر الإحصاء والمالية + السجل -->
       <aside class="side-col">
         <div class="card">
           <div class="card-title" id="statLabTitle">مختبر الإحصاء والمالية السريع</div>
@@ -526,77 +550,83 @@
         </div>
       </aside>
 
-      <!-- العمود الرئيسي: الشاشة + لوحة الأزرار + محول العملات -->
       <main class="main-col">
         <div class="card">
+          <!-- شريط تبديل الوضع السهل والوضع الصعب -->
+          <div class="mode-switch-bar">
+            <button type="button" class="mode-btn" id="easyModeBtn">الوضع السهل</button>
+            <button type="button" class="mode-btn active" id="hardModeBtn">الوضع الصعب</button>
+          </div>
+
           <div class="screen-box">
             <div class="screen-status" id="screenExpr">جاهز</div>
             <div class="screen-val" id="screenVal">0</div>
           </div>
 
+          <!-- لوحة المفاتيح بترتيب أرقام 1-9 ثم 0 واضح ومضبوط -->
           <div class="keys-matrix" id="keysMatrix">
             <!-- الصف 1 -->
             <button type="button" class="k-btn k-red" data-act="ac">AC</button>
             <button type="button" class="k-btn k-red" data-act="del">DEL</button>
             <button type="button" class="k-btn k-blue" data-val="(">(</button>
             <button type="button" class="k-btn k-blue" data-val=")">)</button>
+            <button type="button" class="k-btn k-blue adv-only" data-val="+">+</button>
+
+            <!-- الصف 2: 1 2 3 -->
+            <button type="button" class="k-btn k-blue" data-val="1">1</button>
+            <button type="button" class="k-btn k-blue" data-val="2">2</button>
+            <button type="button" class="k-btn k-blue" data-val="3">3</button>
             <button type="button" class="k-btn k-blue" data-val="+">+</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="**">x^y</button>
 
-            <!-- الصف 2 -->
-            <button type="button" class="k-btn k-blue" data-val="7">7</button>
-            <button type="button" class="k-btn k-blue" data-val="8">8</button>
-            <button type="button" class="k-btn k-blue" data-val="9">9</button>
-            <button type="button" class="k-btn k-blue" data-val="*">×</button>
-            <button type="button" class="k-btn k-purple" data-val="**">x^y</button>
-
-            <!-- الصف 3 -->
+            <!-- الصف 3: 4 5 6 -->
             <button type="button" class="k-btn k-blue" data-val="4">4</button>
             <button type="button" class="k-btn k-blue" data-val="5">5</button>
             <button type="button" class="k-btn k-blue" data-val="6">6</button>
             <button type="button" class="k-btn k-blue" data-val="-">−</button>
-            <button type="button" class="k-btn k-purple" data-fn="sqrt(">√x</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="sqrt(">√x</button>
 
-            <!-- الصف 4 -->
-            <button type="button" class="k-btn k-blue" data-val="1">1</button>
-            <button type="button" class="k-btn k-blue" data-val="2">2</button>
-            <button type="button" class="k-btn k-blue" data-val="3">3</button>
-            <button type="button" class="k-btn k-blue" data-val="/">÷</button>
-            <button type="button" class="k-btn k-purple" data-val="%">%</button>
+            <!-- الصف 4: 7 8 9 -->
+            <button type="button" class="k-btn k-blue" data-val="7">7</button>
+            <button type="button" class="k-btn k-blue" data-val="8">8</button>
+            <button type="button" class="k-btn k-blue" data-val="9">9</button>
+            <button type="button" class="k-btn k-blue" data-val="*">×</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="%">%</button>
 
-            <!-- الصف 5 -->
+            <!-- الصف 5: 0 . = ÷ -->
             <button type="button" class="k-btn k-blue" data-val="0">0</button>
             <button type="button" class="k-btn k-blue" data-val=".">.</button>
-            <button type="button" class="k-btn k-purple" data-val="Math.PI">π</button>
             <button type="button" class="k-btn k-green" data-act="eq">=</button>
-            <button type="button" class="k-btn k-green" data-val="-">-</button>
+            <button type="button" class="k-btn k-blue" data-val="/">÷</button>
+            <button type="button" class="k-btn k-purple adv-only" data-val="Math.PI">π</button>
 
-            <!-- الصف 6 -->
-            <button type="button" class="k-btn k-purple" data-fn="sin(">sin</button>
-            <button type="button" class="k-btn k-purple" data-fn="cos(">cos</button>
-            <button type="button" class="k-btn k-purple" data-fn="tan(">tan</button>
-            <button type="button" class="k-btn k-purple" data-fn="log(">log</button>
-            <button type="button" class="k-btn k-purple" data-fn="ln(">ln</button>
+            <!-- الصف 6 (وضع صعب) -->
+            <button type="button" class="k-btn k-purple adv-only" data-fn="sin(">sin</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="cos(">cos</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="tan(">tan</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="log(">log</button>
+            <button type="button" class="k-btn k-purple adv-only" data-fn="ln(">ln</button>
 
-            <!-- الصف 7 -->
-            <button type="button" class="k-btn k-orange" data-fn="nPr(">nPr</button>
-            <button type="button" class="k-btn k-orange" data-fn="nCr(">nCr</button>
-            <button type="button" class="k-btn k-orange" data-val=" ^ ">XOR</button>
-            <button type="button" class="k-btn k-orange" data-val=" >> ">>></button>
-            <button type="button" class="k-btn k-orange" data-val=" << "><<</button>
+            <!-- الصف 7 (وضع صعب) -->
+            <button type="button" class="k-btn k-orange adv-only" data-fn="nPr(">nPr</button>
+            <button type="button" class="k-btn k-orange adv-only" data-fn="nCr(">nCr</button>
+            <button type="button" class="k-btn k-orange adv-only" data-val=" ^ ">XOR</button>
+            <button type="button" class="k-btn k-orange adv-only" data-val=" >> ">>></button>
+            <button type="button" class="k-btn k-orange adv-only" data-val=" << "><<</button>
 
-            <!-- الصف 8 -->
-            <button type="button" class="k-btn k-orange" data-val=" & ">AND</button>
-            <button type="button" class="k-btn k-orange" data-val=" | ">OR</button>
-            <button type="button" class="k-btn k-teal" data-act="mr">MR</button>
-            <button type="button" class="k-btn k-teal" data-act="mc">MC</button>
-            <button type="button" class="k-btn k-teal" data-act="mplus">+M</button>
+            <!-- الصف 8 (وضع صعب) -->
+            <button type="button" class="k-btn k-orange adv-only" data-val=" & ">AND</button>
+            <button type="button" class="k-btn k-orange adv-only" data-val=" | ">OR</button>
+            <button type="button" class="k-btn k-teal adv-only" data-act="mr">MR</button>
+            <button type="button" class="k-btn k-teal adv-only" data-act="mc">MC</button>
+            <button type="button" class="k-btn k-teal adv-only" data-act="mplus">+M</button>
 
-            <!-- الصف 9 -->
-            <button type="button" class="k-btn k-teal" data-act="mminus">-M</button>
-            <button type="button" class="k-btn k-orange" data-act="binhex">BIN/HEX</button>
-            <button type="button" class="k-btn k-orange" data-act="statfill">STAT</button>
-            <button type="button" class="k-btn k-orange" data-act="finfill">FIN</button>
-            <button type="button" class="k-btn k-green" data-act="eq">OK</button>
+            <!-- الصف 9 (وضع صعب) -->
+            <button type="button" class="k-btn k-teal adv-only" data-act="mminus">-M</button>
+            <button type="button" class="k-btn k-orange adv-only" data-act="binhex">BIN/HEX</button>
+            <button type="button" class="k-btn k-orange adv-only" data-act="statfill">STAT</button>
+            <button type="button" class="k-btn k-orange adv-only" data-act="finfill">FIN</button>
+            <button type="button" class="k-btn k-green adv-only" data-act="eq">OK</button>
           </div>
         </div>
 
@@ -641,7 +671,7 @@
     </div>
   </div>
 
-  <!-- نافذة اختيار العملة من جميع عملات العالم -->
+  <!-- نافذة اختيار العملة -->
   <div class="modal-bg" id="fxModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -652,7 +682,7 @@
     </div>
   </div>
 
-  <!-- نافذة حول مع صورة المطور واسم محمد عاطف -->
+  <!-- نافذة حول -->
   <div class="modal-bg" id="aboutModal">
     <div class="modal-box" style="max-height:75vh;">
       <div class="modal-head">
@@ -834,7 +864,6 @@
 
     let currentLang = "ar";
     let exprStr = "";
-    let lastAns = 0;
     let memVal = 0;
     let histItems = JSON.parse(localStorage.getItem("mido_studio_hist") || "[]");
 
@@ -850,15 +879,8 @@
       for (let i = 2; i <= n; i++) r *= i;
       return r;
     }
-
-    function nPr(n, r) {
-      return fact(n) / fact(n - r);
-    }
-
-    function nCr(n, r) {
-      return fact(n) / (fact(r) * fact(n - r));
-    }
-
+    function nPr(n, r) { return fact(n) / fact(n - r); }
+    function nCr(n, r) { return fact(n) / (fact(r) * fact(n - r)); }
     function sin(x) { return Math.sin(x); }
     function cos(x) { return Math.cos(x); }
     function tan(x) { return Math.tan(x); }
@@ -897,7 +919,6 @@
         );
         if (Number.isFinite(ans)) {
           const formatted = Number(ans.toFixed(10)).toString();
-          lastAns = Number(formatted);
           setDisplay(`${exprStr} =`, formatted);
           saveHistoryEntry(exprStr, formatted);
           exprStr = formatted;
@@ -1002,7 +1023,19 @@
       `).join("");
     }
 
-    // أحداث لوحة المفاتيح
+    // تبديل الوضع السهل والوضع الصعب
+    document.getElementById("easyModeBtn").addEventListener("click", () => {
+      document.body.classList.remove("hard-mode");
+      document.getElementById("easyModeBtn").classList.add("active");
+      document.getElementById("hardModeBtn").classList.remove("active");
+    });
+
+    document.getElementById("hardModeBtn").addEventListener("click", () => {
+      document.body.classList.add("hard-mode");
+      document.getElementById("hardModeBtn").classList.add("active");
+      document.getElementById("easyModeBtn").classList.remove("active");
+    });
+
     document.getElementById("keysMatrix").addEventListener("click", e => {
       const btn = e.target.closest(".k-btn");
       if (!btn) return;
@@ -1045,7 +1078,6 @@
       }
     });
 
-    // أحداث الإحصاء والمالية والسجل
     document.getElementById("calcStatBtn").addEventListener("click", () => {
       const raw = document.getElementById("statNumsInput").value.split(",").map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
       const p = parseFloat(document.getElementById("finP").value);
@@ -1079,7 +1111,6 @@
       renderHistoryList();
     });
 
-    // أحداث العملات والنوافذ
     document.getElementById("fromCurrBtn").addEventListener("click", () => openFxPicker("from"));
     document.getElementById("toCurrBtn").addEventListener("click", () => openFxPicker("to"));
     document.getElementById("closeFxModalBtn").addEventListener("click", () => {
@@ -1114,7 +1145,6 @@
       computeCurrency();
     });
 
-    // الثيمات واللغة وحول
     document.querySelectorAll("[data-theme-set]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.remove("active"));
@@ -1127,6 +1157,8 @@
       currentLang = currentLang === "ar" ? "en" : "ar";
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("easyModeBtn").textContent = currentLang === "ar" ? "الوضع السهل" : "Easy Mode";
+      document.getElementById("hardModeBtn").textContent = currentLang === "ar" ? "الوضع الصعب" : "Hard Mode";
       document.getElementById("brandTitleText").textContent =
         currentLang === "ar" ? "استوديو كالك ميدو • نيون ستوديو" : "CalcMido Studio • Neon Studio";
       document.getElementById("statLabTitle").textContent =
