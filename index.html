@@ -658,61 +658,6 @@
       font-size: 1rem;
       font-weight: 900;
     }
-
-    .ad-sim-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 12, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 16px;
-    }
-
-    .ad-sim-backdrop.open {
-      display: flex;
-    }
-
-    .ad-sim-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1.5px solid var(--green);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
-    }
-
-    .ad-sim-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .ad-sim-badge {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .ad-sim-body {
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 22px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
   </style>
 </head>
 <body data-theme="dark-matte" class="hard-mode">
@@ -1007,21 +952,6 @@
     </div>
   </div>
 
-  <!-- نافذة احتياطية عند الفتح خارج تطبيق الأندرويد -->
-  <div class="ad-sim-backdrop" id="adSimModal">
-    <div class="ad-sim-card">
-      <div class="ad-sim-top">
-        <span class="ad-sim-badge">AdMob Interstitial</span>
-        <span id="adCountdownText">إغلاق خلال 3 ثوانٍ</span>
-      </div>
-      <div class="ad-sim-body">
-        <strong style="font-size:1.15rem; color:var(--green);" id="adPlacementHeading">مساحة إعلان بيني (Interstitial)</strong>
-        <span style="font-size:0.9rem; color:var(--muted);" id="adPlacementDesc">وحدة الإعلان الحقيقية متصلة بمعرّف CalcMido_Interstitial.</span>
-      </div>
-      <button type="button" class="action-btn green" id="closeAdSimBtn" disabled>انتظر (3)</button>
-    </div>
-  </div>
-
   <script>
     const APP_VERSION = "v2.4.0";
     const RELEASE_FEATURES = {
@@ -1044,9 +974,7 @@
     // إعداد Google AdMob الحقيقي + المواضع الخمسة
     const ADMOB_INTERSTITIAL_ID = "ca-app-pub-3390999733437809/4625102607";
     const SHOW_AD_EVERY_N_CALCS = 5;
-    const AD_WAIT_SECONDS = 3;
     let calcCounterForAd = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
-    let adTimerId = null;
     let fxAmountAdTimer = null;
     let lastFxAmountAdAt = 0;
     let admobReady = false;
@@ -1092,53 +1020,24 @@
 
     async function openTestInterstitialAd(placementLabel = "مساحة إعلان بيني (Interstitial)") {
       const AdMob = getCapacitorAdMob();
-      if (AdMob) {
-        try {
-          if (!admobReady) {
-            await initRealAdMob();
-          }
-          await AdMob.prepareInterstitial({
-            adId: ADMOB_INTERSTITIAL_ID,
-            isTesting: false
-          });
-          await AdMob.showInterstitial();
-          preloadRealInterstitial();
-          return;
-        } catch (err) {
-          console.warn("AdMob show error:", err);
-        }
+      if (!AdMob) {
+        console.warn("Capacitor AdMob plugin not detected:", placementLabel);
+        return;
       }
 
-      const modal = document.getElementById("adSimModal");
-      const closeBtn = document.getElementById("closeAdSimBtn");
-      const countText = document.getElementById("adCountdownText");
-      const headingEl = document.getElementById("adPlacementHeading");
-      let remaining = AD_WAIT_SECONDS;
-
-      if (adTimerId) {
-        clearInterval(adTimerId);
-        adTimerId = null;
-      }
-
-      headingEl.textContent = placementLabel;
-      closeBtn.disabled = true;
-      closeBtn.textContent = `انتظر (${remaining})`;
-      countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
-      modal.classList.add("open");
-
-      adTimerId = setInterval(() => {
-        remaining -= 1;
-        if (remaining > 0) {
-          closeBtn.textContent = `انتظر (${remaining})`;
-          countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
-        } else {
-          clearInterval(adTimerId);
-          adTimerId = null;
-          closeBtn.disabled = false;
-          closeBtn.textContent = "إغلاق الإعلان";
-          countText.textContent = "جاهز للإغلاق";
+      try {
+        if (!admobReady) {
+          await initRealAdMob();
         }
-      }, 1000);
+        await AdMob.prepareInterstitial({
+          adId: ADMOB_INTERSTITIAL_ID,
+          isTesting: false
+        });
+        await AdMob.showInterstitial();
+        preloadRealInterstitial();
+      } catch (err) {
+        console.warn("AdMob show error:", err);
+      }
     }
 
     function triggerTrialAdEveryFiveCalcs() {
@@ -1151,11 +1050,6 @@
       localStorage.setItem("mido_calc_ad_counter", "0");
       openTestInterstitialAd("إعلان بعد 5 عمليات حسابية");
     }
-
-    document.getElementById("closeAdSimBtn").addEventListener("click", () => {
-      if (document.getElementById("closeAdSimBtn").disabled) return;
-      document.getElementById("adSimModal").classList.remove("open");
-    });
 
     const WORLD_CURRENCIES = [
       { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
