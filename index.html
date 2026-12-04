@@ -3,29 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>استوديو كالك ميدو • CalcMido Studio</title>
+  <title>CalcMido Studio • استوديو كالك ميدو</title>
   <style>
     :root {
-      --bg: #0b0e17;
-      --panel: #131826;
-      --panel-2: #192033;
-      --border: #27324d;
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --purple: #7c3aed;
-      --blue: #2563eb;
-      --orange: #d97706;
-      --teal: #0d9488;
-      --op-plus: #10b981;
-      --op-minus: #f97316;
-      --op-mul: #8b5cf6;
-      --op-div: #06b6d4;
-      --radius: 14px;
-    }
-
-    body[data-theme="dark-matte"] {
       --bg: #0c0f14;
       --panel: #141923;
       --panel-2: #1c2331;
@@ -34,14 +14,15 @@
       --muted: #94a3b8;
       --green: #16a34a;
       --red: #dc2626;
-      --purple: #334155;
-      --blue: #1e40af;
-      --orange: #92400e;
-      --teal: #115e59;
-      --op-plus: #059669;
-      --op-minus: #ea580c;
-      --op-mul: #7c3aed;
-      --op-div: #0891b2;
+      --purple: #6d28d9;
+      --blue: #2563eb;
+      --orange: #d97706;
+      --teal: #0d9488;
+      --op-plus: #10b981;
+      --op-minus: #f97316;
+      --op-mul: #8b5cf6;
+      --op-div: #06b6d4;
+      --radius: 14px;
     }
 
     body[data-theme="soft-matte"] {
@@ -109,7 +90,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
     }
 
     .brand-avatar {
@@ -119,11 +99,13 @@
       object-fit: cover;
       border: 2px solid var(--green);
       background: var(--panel-2);
+      cursor: pointer;
     }
 
     .brand-title {
       font-size: 1.15rem;
       font-weight: 900;
+      cursor: pointer;
     }
 
     .pill-btn {
@@ -222,6 +204,12 @@
       outline: none;
     }
 
+    textarea.input-box {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
     .fin-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -243,6 +231,12 @@
       background: var(--blue);
       color: #fff;
       border-color: var(--blue);
+    }
+
+    .action-btn.green {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
     }
 
     .action-btn.red {
@@ -282,7 +276,6 @@
       font-size: 0.9rem;
     }
 
-    /* شاشة العرض: العملية فوق بحجم كبير وواضح + الناتج الأخضر تحتها بحجم كبير */
     .screen-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -315,7 +308,6 @@
       padding-top: 6px;
     }
 
-    /* لوحة الأزرار */
     .keys-matrix {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -353,13 +345,11 @@
     .k-orange { background: var(--orange); }
     .k-teal { background: var(--teal); }
 
-    /* ألوان العمليات الأربعة المختلفة */
     .k-op-plus { background: var(--op-plus); color: #ffffff; font-size: 1.35rem; }
     .k-op-minus { background: var(--op-minus); color: #ffffff; font-size: 1.35rem; }
     .k-op-mul { background: var(--op-mul); color: #ffffff; font-size: 1.35rem; }
     .k-op-div { background: var(--op-div); color: #04131a; font-size: 1.35rem; }
 
-    /* قسم تحويل العملات */
     .fx-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -434,6 +424,38 @@
       font-weight: 900;
       color: var(--green);
       direction: ltr;
+    }
+
+    .feedback-status {
+      font-size: 0.9rem;
+      color: var(--green);
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .owner-inbox {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .owner-inbox.open {
+      display: flex;
+    }
+
+    .owner-note-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
     }
 
     .modal-bg {
@@ -528,20 +550,38 @@
       border: 2px solid var(--green);
       background: var(--panel-2);
     }
+
+    .about-meta-list {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .about-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
   </style>
 </head>
-<body data-theme="neon" class="hard-mode">
+<body data-theme="dark-matte" class="hard-mode">
   <div class="studio-wrap">
     <header class="header-bar">
       <div class="header-controls">
         <button type="button" class="pill-btn" id="langToggleBtn">عربي / EN</button>
-        <button type="button" class="pill-btn active" data-theme-set="neon">Neon Studio</button>
+        <button type="button" class="pill-btn active" data-theme-set="dark-matte">Dark Matte</button>
         <button type="button" class="pill-btn" data-theme-set="soft-matte">Soft Matte</button>
-        <button type="button" class="pill-btn" data-theme-set="dark-matte">Dark Matte</button>
+        <button type="button" class="pill-btn" id="openAboutBtn">حول</button>
       </div>
 
-      <div class="brand-identity" id="openAboutBtn">
-        <span class="brand-title" id="brandTitleText">استوديو كالك ميدو • نيون ستوديو</span>
+      <div class="brand-identity" id="brandHeaderTrigger">
+        <span class="brand-title" id="brandTitleText">استوديو كالك ميدو</span>
         <img
           src="calcmido_icon.png"
           alt="محمد عاطف"
@@ -591,63 +631,54 @@
           </div>
 
           <div class="keys-matrix" id="keysMatrix">
-            <!-- الصف 1 -->
             <button type="button" class="k-btn k-red" data-act="ac">AC</button>
             <button type="button" class="k-btn k-red" data-act="del">DEL</button>
             <button type="button" class="k-btn k-blue" data-val="(">(</button>
             <button type="button" class="k-btn k-blue" data-val=")">)</button>
             <button type="button" class="k-btn k-purple adv-only" data-val="**">x^y</button>
 
-            <!-- الصف 2: 1 2 3 + -->
             <button type="button" class="k-btn k-blue" data-val="1">1</button>
             <button type="button" class="k-btn k-blue" data-val="2">2</button>
             <button type="button" class="k-btn k-blue" data-val="3">3</button>
             <button type="button" class="k-btn k-op-plus" data-val="+">+</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="sqrt(">√x</button>
 
-            <!-- الصف 3: 4 5 6 − -->
             <button type="button" class="k-btn k-blue" data-val="4">4</button>
             <button type="button" class="k-btn k-blue" data-val="5">5</button>
             <button type="button" class="k-btn k-blue" data-val="6">6</button>
             <button type="button" class="k-btn k-op-minus" data-val="-">−</button>
             <button type="button" class="k-btn k-purple adv-only" data-val="%">%</button>
 
-            <!-- الصف 4: 7 8 9 × -->
             <button type="button" class="k-btn k-blue" data-val="7">7</button>
             <button type="button" class="k-btn k-blue" data-val="8">8</button>
             <button type="button" class="k-btn k-blue" data-val="9">9</button>
             <button type="button" class="k-btn k-op-mul" data-val="×">×</button>
             <button type="button" class="k-btn k-purple adv-only" data-val="Math.PI">π</button>
 
-            <!-- الصف 5: 0 . = ÷ -->
             <button type="button" class="k-btn k-blue" data-val="0">0</button>
             <button type="button" class="k-btn k-blue" data-val=".">.</button>
             <button type="button" class="k-btn k-green" data-act="eq">=</button>
             <button type="button" class="k-btn k-op-div" data-val="÷">÷</button>
             <button type="button" class="k-btn k-green adv-only" data-act="eq">OK</button>
 
-            <!-- الصف 6 (وضع صعب) -->
             <button type="button" class="k-btn k-purple adv-only" data-fn="sin(">sin</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="cos(">cos</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="tan(">tan</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="log(">log</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="ln(">ln</button>
 
-            <!-- الصف 7 (وضع صعب) -->
             <button type="button" class="k-btn k-orange adv-only" data-fn="nPr(">nPr</button>
             <button type="button" class="k-btn k-orange adv-only" data-fn="nCr(">nCr</button>
             <button type="button" class="k-btn k-orange adv-only" data-val=" ^ ">XOR</button>
             <button type="button" class="k-btn k-orange adv-only" data-val=" >> ">>></button>
             <button type="button" class="k-btn k-orange adv-only" data-val=" << "><<</button>
 
-            <!-- الصف 8 (وضع صعب) -->
             <button type="button" class="k-btn k-orange adv-only" data-val=" & ">AND</button>
             <button type="button" class="k-btn k-orange adv-only" data-val=" | ">OR</button>
             <button type="button" class="k-btn k-teal adv-only" data-act="mr">MR</button>
             <button type="button" class="k-btn k-teal adv-only" data-act="mc">MC</button>
             <button type="button" class="k-btn k-teal adv-only" data-act="mplus">+M</button>
 
-            <!-- الصف 9 (وضع صعب) -->
             <button type="button" class="k-btn k-teal adv-only" data-act="mminus">-M</button>
             <button type="button" class="k-btn k-orange adv-only" data-act="binhex">BIN/HEX</button>
             <button type="button" class="k-btn k-orange adv-only" data-act="statfill">STAT</button>
@@ -656,7 +687,7 @@
           </div>
         </div>
 
-        <!-- محول عملات العالم الكامل -->
+        <!-- محول عملات العالم -->
         <div class="card">
           <div class="card-title">
             <span id="fxSectionTitle">محول عملات العالم (أسماء عربية واضحة)</span>
@@ -693,6 +724,43 @@
             <div id="fxResultArName" style="font-size:1.1rem; font-weight:800;">جنيه مصري</div>
           </div>
         </div>
+
+        <!-- صندوق الرأي والتعديل في آخر الصفحة (خاص بالمالك فقط) -->
+        <div class="card" id="feedbackSectionCard">
+          <div class="card-title">
+            <span id="feedbackTitle">اكتب رأيك في التطبيق أو التعديل المطلوب</span>
+            <button type="button" class="action-btn" id="ownerUnlockBtn">عرض للمطور فقط</button>
+          </div>
+
+          <input
+            type="text"
+            class="input-box"
+            id="feedbackAuthorInput"
+            placeholder="اسمك أو لقبك (اختياري)"
+          />
+          <textarea
+            class="input-box"
+            id="feedbackTextInput"
+            placeholder="اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..."
+          ></textarea>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="action-btn green" id="submitFeedbackBtn">إرسال الرأي</button>
+            <span class="feedback-status" id="feedbackStatusMsg"></span>
+          </div>
+
+          <!-- صندوق المطور السري (لا يظهر للآخرين) -->
+          <div class="owner-inbox" id="ownerInboxBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.95rem;">صندوق تعليقات المطور (محمد عاطف)</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="action-btn blue" id="exportNotesBtn">تصدير</button>
+                <button type="button" class="action-btn red" id="clearNotesBtn">حذف الكل</button>
+              </div>
+            </div>
+            <div id="ownerNotesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
       </main>
     </div>
   </div>
@@ -710,9 +778,9 @@
 
   <!-- نافذة حول -->
   <div class="modal-bg" id="aboutModal">
-    <div class="modal-box" style="max-height:75vh;">
+    <div class="modal-box" style="max-height:80vh;">
       <div class="modal-head">
-        <strong style="flex:1; font-size:1.1rem;" id="aboutModalTitle">حول • استوديو كالك ميدو</strong>
+        <strong style="flex:1; font-size:1.1rem;" id="aboutModalTitle">حول التطبيق</strong>
         <button type="button" class="action-btn red" id="closeAboutModalBtn">إغلاق</button>
       </div>
       <div class="about-card-body">
@@ -722,14 +790,28 @@
           class="about-photo"
           onerror="this.style.display='none';"
         />
-        <div style="font-size:1.35rem; font-weight:900;">محمد عاطف</div>
-        <div id="aboutModalDesc" style="color:var(--muted); line-height:1.7; font-size:1rem;">
-          تطوير وبرمجة: محمد عاطف — استوديو كالك ميدو للحساب العلمي والمنطقي والإحصائي والمالي ومحول عملات العالم الكامل.
+        <div style="font-size:1.35rem; font-weight:900;">CalcMido Studio</div>
+        <div class="about-meta-list">
+          <div class="about-meta-row">
+            <span style="color:var(--muted);" id="aboutDevLabel">المطور</span>
+            <strong id="aboutDevVal">محمد عاطف</strong>
+          </div>
+          <div class="about-meta-row">
+            <span style="color:var(--muted);" id="aboutLangLabel">لغة البرنامج</span>
+            <strong id="aboutLangVal">العربية</strong>
+          </div>
+          <div class="about-meta-row">
+            <span style="color:var(--muted);" id="aboutVerLabel">إصدار التطبيق</span>
+            <strong>v2.4.0</strong>
+          </div>
         </div>
       </div>
     </div>
   </div>
   <script>
+    const APP_VERSION = "v2.4.0";
+    const OWNER_PIN = "2008"; // رمز دخول المطور لعرض التعليقات المخفية
+
     const WORLD_CURRENCIES = [
       { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
       { code: "EGP", ar: "جنيه مصري", en: "Egyptian Pound", countryAr: "مصر", countryEn: "Egypt" },
@@ -892,6 +974,8 @@
     let exprStr = "";
     let memVal = 0;
     let histItems = JSON.parse(localStorage.getItem("mido_studio_hist") || "[]");
+    let privateNotes = JSON.parse(localStorage.getItem("mido_private_feedback_v1") || "[]");
+    let ownerUnlocked = false;
 
     let fromCurr = "USD";
     let toCurr = "EGP";
@@ -1053,6 +1137,95 @@
       `).join("");
     }
 
+    function syncAboutModalInfo() {
+      document.getElementById("aboutModalTitle").textContent =
+        currentLang === "ar" ? "حول التطبيق" : "About App";
+      document.getElementById("aboutDevLabel").textContent =
+        currentLang === "ar" ? "المطور" : "Developer";
+      document.getElementById("aboutDevVal").textContent =
+        currentLang === "ar" ? "محمد عاطف" : "Mohamed Atef";
+      document.getElementById("aboutLangLabel").textContent =
+        currentLang === "ar" ? "لغة البرنامج" : "App Language";
+      document.getElementById("aboutLangVal").textContent =
+        currentLang === "ar" ? "العربية" : "English";
+      document.getElementById("aboutVerLabel").textContent =
+        currentLang === "ar" ? "إصدار التطبيق" : "App Version";
+    }
+
+    function renderOwnerNotes() {
+      const list = document.getElementById("ownerNotesList");
+      if (!privateNotes.length) {
+        list.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">لا توجد تعليقات محفوظة حتى الآن.</div>`;
+        return;
+      }
+      list.innerHTML = privateNotes.map((n, idx) => `
+        <div class="owner-note-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${n.author || "مستخدم"}</strong>
+            <span style="color:var(--muted); font-size:0.8rem;">${n.time}</span>
+          </div>
+          <div>${n.text}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("submitFeedbackBtn").addEventListener("click", () => {
+      const authorEl = document.getElementById("feedbackAuthorInput");
+      const textEl = document.getElementById("feedbackTextInput");
+      const msgEl = document.getElementById("feedbackStatusMsg");
+      const noteText = textEl.value.trim();
+
+      if (!noteText) {
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = currentLang === "ar" ? "اكتب رأيك أو التعديل أولاً." : "Please write your feedback first.";
+        return;
+      }
+
+      privateNotes.unshift({
+        author: authorEl.value.trim() || (currentLang === "ar" ? "مستخدم" : "User"),
+        text: noteText,
+        time: new Date().toLocaleString()
+      });
+      localStorage.setItem("mido_private_feedback_v1", JSON.stringify(privateNotes));
+      textEl.value = "";
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = currentLang === "ar"
+        ? "تم حفظ رأيك بخصوصية للمطور فقط."
+        : "Saved privately for the developer only.";
+      if (ownerUnlocked) renderOwnerNotes();
+    });
+
+    document.getElementById("ownerUnlockBtn").addEventListener("click", () => {
+      const box = document.getElementById("ownerInboxBox");
+      if (ownerUnlocked) {
+        ownerUnlocked = false;
+        box.classList.remove("open");
+        return;
+      }
+      const pin = prompt(currentLang === "ar" ? "أدخل رمز المطور لعرض التعليقات:" : "Enter developer PIN:");
+      if (pin === OWNER_PIN) {
+        ownerUnlocked = true;
+        box.classList.add("open");
+        renderOwnerNotes();
+      }
+    });
+
+    document.getElementById("exportNotesBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(privateNotes, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "calcmido_feedback_private.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearNotesBtn").addEventListener("click", () => {
+      privateNotes = [];
+      localStorage.removeItem("mido_private_feedback_v1");
+      renderOwnerNotes();
+    });
+
     document.getElementById("easyModeBtn").addEventListener("click", () => {
       document.body.classList.remove("hard-mode");
       document.getElementById("easyModeBtn").classList.add("active");
@@ -1188,10 +1361,11 @@
       currentLang = currentLang === "ar" ? "en" : "ar";
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("openAboutBtn").textContent = currentLang === "ar" ? "حول" : "About";
       document.getElementById("easyModeBtn").textContent = currentLang === "ar" ? "الوضع السهل" : "Easy Mode";
       document.getElementById("hardModeBtn").textContent = currentLang === "ar" ? "الوضع الصعب" : "Hard Mode";
       document.getElementById("brandTitleText").textContent =
-        currentLang === "ar" ? "استوديو كالك ميدو • نيون ستوديو" : "CalcMido Studio • Neon Studio";
+        currentLang === "ar" ? "استوديو كالك ميدو" : "CalcMido Studio";
       document.getElementById("statLabTitle").textContent =
         currentLang === "ar" ? "مختبر الإحصاء والمالية السريع" : "Quick Stats & Finance Lab";
       document.getElementById("historyLabel").textContent =
@@ -1202,22 +1376,33 @@
         currentLang === "ar" ? "محول عملات العالم (أسماء عربية واضحة)" : "World Currency Converter";
       document.getElementById("fxSaveRateBtn").textContent =
         currentLang === "ar" ? "حفظ" : "Save";
-      document.getElementById("aboutModalTitle").textContent =
-        currentLang === "ar" ? "حول • استوديو كالك ميدو" : "About • CalcMido Studio";
-      document.getElementById("aboutModalDesc").textContent =
-        currentLang === "ar"
-          ? "تطوير وبرمجة: محمد عاطف — استوديو كالك ميدو للحساب العلمي والمنطقي والإحصائي والمالي ومحول عملات العالم الكامل."
-          : "Developed by Mohamed Atef — CalcMido Studio for scientific, logic, statistical, financial & world currency calculations.";
+      document.getElementById("feedbackTitle").textContent =
+        currentLang === "ar" ? "اكتب رأيك في التطبيق أو التعديل المطلوب" : "Write your feedback or requested edit";
+      document.getElementById("feedbackAuthorInput").placeholder =
+        currentLang === "ar" ? "اسمك أو لقبك (اختياري)" : "Your name or nickname (optional)";
+      document.getElementById("feedbackTextInput").placeholder =
+        currentLang === "ar" ? "اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..." : "Write your review or any change you'd like...";
+      document.getElementById("submitFeedbackBtn").textContent =
+        currentLang === "ar" ? "إرسال الرأي" : "Send Feedback";
+      document.getElementById("ownerUnlockBtn").textContent =
+        currentLang === "ar" ? "عرض للمطور فقط" : "Developer Only";
+      syncAboutModalInfo();
       renderCurrencyCards();
     });
 
     document.getElementById("openAboutBtn").addEventListener("click", () => {
+      syncAboutModalInfo();
+      document.getElementById("aboutModal").classList.add("open");
+    });
+    document.getElementById("brandHeaderTrigger").addEventListener("click", () => {
+      syncAboutModalInfo();
       document.getElementById("aboutModal").classList.add("open");
     });
     document.getElementById("closeAboutModalBtn").addEventListener("click", () => {
       document.getElementById("aboutModal").classList.remove("open");
     });
 
+    syncAboutModalInfo();
     renderCurrencyCards();
     renderHistoryList();
     syncWorldRates();
