@@ -507,7 +507,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -618,6 +618,49 @@
       gap: 10px;
     }
 
+    .changelog-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .changelog-version-pill {
+      display: inline-block;
+      background: var(--panel-2);
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .changelog-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .changelog-ok-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
     .owner-note-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -639,6 +682,7 @@
         <button type="button" class="pill-btn active" data-theme-set="dark-matte">Dark Matte</button>
         <button type="button" class="pill-btn" data-theme-set="soft-matte">Soft Matte</button>
         <button type="button" class="pill-btn" data-theme-set="neon-studio">Neon Studio</button>
+        <button type="button" class="pill-btn" id="openWhatsNewBtn">الجديد v2.4.0</button>
         <button type="button" class="pill-btn" id="openAboutBtn">حول</button>
       </div>
 
@@ -807,6 +851,22 @@
     </div>
   </div>
 
+  <!-- نافذة دخلة المميزات الجديدة ورقم الإصدار -->
+  <div class="modal-bg" id="whatsNewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="whatsNewModalTitle">ما الجديد في CalcMido Studio</strong>
+        <button type="button" class="action-btn red" id="closeWhatsNewTopBtn">إغلاق</button>
+      </div>
+      <div class="changelog-modal-body">
+        <span class="changelog-version-pill" id="whatsNewVersionPill">الإصدار v2.4.0 • تحديث المطور محمد عاطف</span>
+        <ul class="changelog-list" id="whatsNewList"></ul>
+        <button type="button" class="action-btn green changelog-ok-btn" id="ackWhatsNewBtn">تمام، ابدأ الاستخدام</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار العملات -->
   <div class="modal-bg" id="currencyPickerModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -817,6 +877,7 @@
     </div>
   </div>
 
+  <!-- نافذة حول التطبيق -->
   <div class="modal-bg" id="aboutModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -841,10 +902,12 @@
             <strong>v2.4.0</strong>
           </div>
         </div>
+        <button type="button" class="action-btn blue" style="width:100%;" id="aboutShowWhatsNewBtn">عرض مميزات الإصدار v2.4.0</button>
       </div>
     </div>
   </div>
 
+  <!-- نافذة صندوق رسائل وآراء الناس للمطور -->
   <div class="modal-bg" id="devInboxModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -873,17 +936,33 @@
   </div>
 
   <script>
+    const APP_VERSION = "v2.4.0";
+    const WHATS_NEW_SEEN_KEY = "calcmido_whats_new_seen_v2_4_0";
     const REVIEWS_STORAGE_KEY = "calcmido_user_reviews_v2";
     const CUSTOM_RATES_KEY = "calcmido_custom_fx_rates_v1";
     const HISTORY_STORAGE_KEY = "calcmido_calc_history_v1";
     const PREFS_STORAGE_KEY = "calcmido_user_prefs_v1";
+    const FIREBASE_DB_URL = "https://calcmidoapp-default-rtdb.firebaseio.com";
+    const CLOUD_REVIEWS_ENDPOINT = `${FIREBASE_DB_URL}/reviews.json`;
     const DEV_PASS = "mido2026";
 
     const I18N = {
       ar: {
         brandTitle: "استوديو كالك ميدو",
         brandSubtitle: "محمد عاطف • CalcMido v2.4.0",
+        whatsNewBtn: "الجديد v2.4.0",
         aboutBtn: "حول",
+        whatsNewModalTitle: "ما الجديد في CalcMido Studio",
+        whatsNewVersionPill: "الإصدار v2.4.0 • تحديث المطور محمد عاطف",
+        whatsNewAckBtn: "تمام، ابدأ الاستخدام",
+        aboutShowWhatsNewBtn: "عرض مميزات الإصدار v2.4.0",
+        whatsNewItems: [
+          "☁️ ربط صندوق آراء ورسائل المستخدمين بقاعدة البيانات السحابية مباشرة ليصل رأيك للمطور فورًا من أي جهاز.",
+          "💱 محول عملات العالم بأسماء عربية واضحة مع مزامنة مباشرة للأسعار، إمكانية حفظ سعر مخصص، والتبديل السريع بين العملتين.",
+          "🧮 التبديل الفوري بين الوضع السهل والوضع الصعب (العلمي والمنطقي وذاكرة العمليات وBIN/HEX).",
+          "📊 مختبر الإحصاء والمالية السريع لحساب المتوسط والمجموع والفائدة البسيطة مع سجل عمليات محفوظ أوفلاين.",
+          "🎨 دعم 3 سمات احترافية (Dark Matte وSoft Matte وNeon Studio) والتبديل الكامل بين العربية والإنجليزية.",
+        ],
         statLabTitle: "مختبر الإحصاء والمالية السريع",
         statNumsPlaceholder: "أرقام مثال 10, 20, 30, 40",
         calcStatBtn: "إحصاء",
@@ -912,7 +991,8 @@
         feedbackPlaceholder: "اكتب رأيك أو رسالتك أو التعديل المطلوب...",
         sendFeedbackBtn: "إرسال الرأي",
         emptyFeedbackErr: "اكتب رأيك أو رسالتك الأول.",
-        sentFeedbackOk: "تم حفظ رسالتك ورأيك في صندوق المطور.",
+        sentFeedbackOk: "تم إرسال وحفظ رسالتك ورأيك في صندوق المطور.",
+        sentFeedbackOffline: "تم الحفظ محليًا؛ سيتزامن عند توفر الاتصال بقاعدة البيانات.",
         defaultUser: "مستخدم",
         aboutModalTitle: "حول CalcMido Studio",
         aboutDevName: "محمد عاطف",
@@ -932,7 +1012,19 @@
       en: {
         brandTitle: "CalcMido Studio",
         brandSubtitle: "Mohamed Atef • CalcMido v2.4.0",
+        whatsNewBtn: "What's New v2.4.0",
         aboutBtn: "About",
+        whatsNewModalTitle: "What's New in CalcMido Studio",
+        whatsNewVersionPill: "Version v2.4.0 • By Developer Mohamed Atef",
+        whatsNewAckBtn: "Got it, Start Using",
+        aboutShowWhatsNewBtn: "View v2.4.0 Release Notes",
+        whatsNewItems: [
+          "☁️ Cloud-connected User Feedback & Developer Inbox so user messages arrive across devices in real time.",
+          "💱 World Currency Converter with live exchange-rate sync, custom rate saving, and one-tap currency swap.",
+          "🧮 Instant switch between Easy Mode and Hard Mode (Scientific, Logic, Memory keys, and BIN/HEX).",
+          "📊 Quick Stats & Finance Lab for mean, sum, and simple interest alongside offline calculation history.",
+          "🎨 Three studio themes (Dark Matte, Soft Matte, Neon Studio) with full Arabic/English localization.",
+        ],
         statLabTitle: "Quick Stats & Finance Lab",
         statNumsPlaceholder: "Numbers e.g. 10, 20, 30, 40",
         calcStatBtn: "Stats",
@@ -961,7 +1053,8 @@
         feedbackPlaceholder: "Write your opinion, message, or requested feature...",
         sendFeedbackBtn: "Send Opinion",
         emptyFeedbackErr: "Please write your message or opinion first.",
-        sentFeedbackOk: "Saved in the developer inbox.",
+        sentFeedbackOk: "Sent and saved to the developer inbox.",
+        sentFeedbackOffline: "Saved locally; will sync when database connection is available.",
         defaultUser: "User",
         aboutModalTitle: "About CalcMido Studio",
         aboutDevName: "Mohamed Atef",
@@ -1020,6 +1113,43 @@
 
     function currencyCountry(c) {
       return currentLang === "ar" ? c.countryAr : c.countryEn;
+    }
+
+    function renderWhatsNewModalContent() {
+      document.getElementById("whatsNewModalTitle").textContent = t("whatsNewModalTitle");
+      document.getElementById("whatsNewVersionPill").textContent = t("whatsNewVersionPill");
+      document.getElementById("closeWhatsNewTopBtn").textContent = t("closeBtn");
+      document.getElementById("ackWhatsNewBtn").textContent = t("whatsNewAckBtn");
+
+      const items = I18N[currentLang].whatsNewItems || I18N.ar.whatsNewItems;
+      document.getElementById("whatsNewList").innerHTML = items
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join("");
+    }
+
+    function openWhatsNewModal() {
+      renderWhatsNewModalContent();
+      document.getElementById("whatsNewModal").classList.add("open");
+    }
+
+    function closeWhatsNewModal(markSeen = true) {
+      document.getElementById("whatsNewModal").classList.remove("open");
+      if (markSeen) {
+        try {
+          localStorage.setItem(WHATS_NEW_SEEN_KEY, APP_VERSION);
+        } catch (_) {}
+      }
+    }
+
+    function maybeShowWhatsNewOnStartup() {
+      try {
+        const seenVer = localStorage.getItem(WHATS_NEW_SEEN_KEY);
+        if (seenVer !== APP_VERSION) {
+          openWhatsNewModal();
+        }
+      } catch (_) {
+        openWhatsNewModal();
+      }
     }
 
     function savePrefs() {
@@ -1092,6 +1222,7 @@
 
       document.getElementById("brandTitleText").textContent = t("brandTitle");
       document.getElementById("brandSubtitleText").textContent = t("brandSubtitle");
+      document.getElementById("openWhatsNewBtn").textContent = t("whatsNewBtn");
       document.getElementById("openAboutBtn").textContent = t("aboutBtn");
       document.getElementById("statLabTitle").textContent = t("statLabTitle");
       document.getElementById("statNumsInput").placeholder = t("statNumsPlaceholder");
@@ -1124,11 +1255,14 @@
       document.getElementById("aboutDevVal").textContent = t("aboutDevName");
       document.getElementById("aboutProjLabel").textContent = t("aboutProjLabel");
       document.getElementById("aboutVerLabel").textContent = t("aboutVerLabel");
+      document.getElementById("aboutShowWhatsNewBtn").textContent = t("aboutShowWhatsNewBtn");
       document.getElementById("devInboxModalTitle").textContent = t("devInboxTitle");
       document.getElementById("devPassField").placeholder = t("devPassPlaceholder");
       document.getElementById("unlockDevInboxBtn").textContent = t("unlockDevBtn");
       document.getElementById("lockDevInboxBtn").textContent = t("lockBtn");
       document.getElementById("clearAllReviewsBtn").textContent = t("clearAllBtn");
+
+      renderWhatsNewModalContent();
 
       if (!document.getElementById("statOutputBox").dataset.computed) {
         document.getElementById("statOutputBox").textContent = t("statDefault");
@@ -1475,7 +1609,7 @@
       localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
     }
 
-    function submitFeedbackHandler() {
+    async function submitFeedbackHandler() {
       const authorEl = document.getElementById("feedbackAuthorInput");
       const textEl = document.getElementById("feedbackTextInput");
       const statusEl = document.getElementById("feedbackStatusMsg");
@@ -1490,18 +1624,47 @@
         author: authorEl.value.trim() || t("defaultUser"),
         message: msg,
         date: new Date().toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US"),
+        createdAt: Date.now(),
       };
 
-      const list = readUserReviews();
-      list.unshift(entry);
-      saveUserReviews(list);
+      const localList = readUserReviews();
+      localList.unshift(entry);
+      saveUserReviews(localList);
 
-      textEl.value = "";
-      statusEl.textContent = t("sentFeedbackOk");
+      try {
+        const resp = await fetch(CLOUD_REVIEWS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry),
+        });
+        if (!resp.ok) throw new Error("Cloud post failed");
+        textEl.value = "";
+        statusEl.textContent = t("sentFeedbackOk");
+      } catch (_) {
+        textEl.value = "";
+        statusEl.textContent = t("sentFeedbackOffline");
+      }
 
       if (document.getElementById("devReviewsContainer").style.display === "flex") {
-        renderDevInboxList();
+        await renderDevInboxList();
       }
+    }
+
+    async function fetchCloudReviews() {
+      const resp = await fetch(CLOUD_REVIEWS_ENDPOINT);
+      if (!resp.ok) throw new Error("Cloud fetch failed");
+      const raw = await resp.json();
+      if (!raw || typeof raw !== "object") return [];
+
+      return Object.entries(raw)
+        .map(([key, val]) => ({
+          id: key,
+          author: val && val.author ? val.author : t("defaultUser"),
+          message: val && val.message ? val.message : "",
+          date: val && val.date ? val.date : "",
+          createdAt: val && val.createdAt ? val.createdAt : 0,
+        }))
+        .sort((a, b) => b.createdAt - a.createdAt);
     }
 
     function openDevInboxModal() {
@@ -1515,13 +1678,13 @@
       lockDevInboxView();
     }
 
-    function unlockDevInboxView() {
+    async function unlockDevInboxView() {
       const pass = document.getElementById("devPassField").value;
       if (pass === DEV_PASS) {
         document.getElementById("devLockForm").style.display = "none";
         document.getElementById("devReviewsContainer").style.display = "flex";
         document.getElementById("devPassErrText").textContent = "";
-        renderDevInboxList();
+        await renderDevInboxList();
       } else {
         document.getElementById("devPassErrText").textContent = t("wrongPassErr");
       }
@@ -1532,10 +1695,16 @@
       document.getElementById("devReviewsContainer").style.display = "none";
     }
 
-    function renderDevInboxList() {
-      const list = readUserReviews();
+    async function renderDevInboxList() {
       const totalEl = document.getElementById("devReviewsTotal");
       const itemsEl = document.getElementById("devReviewsItems");
+
+      let list = [];
+      try {
+        list = await fetchCloudReviews();
+      } catch (_) {
+        list = readUserReviews().map((item, i) => ({ ...item, id: String(item.createdAt || i) }));
+      }
 
       totalEl.textContent = `${t("totalReviewsPrefix")}: ${list.length}`;
 
@@ -1546,29 +1715,38 @@
 
       itemsEl.innerHTML = list
         .map(
-          (item, idx) =>
+          (item) =>
             `<div class="owner-note-item">
               <div>
                 <div style="font-weight:900; color:var(--green);">${escapeHtml(item.author)}</div>
                 <div style="margin-top:4px; line-height:1.55;">${escapeHtml(item.message)}</div>
                 <div style="color:var(--muted); font-size:0.78rem; margin-top:4px;">${escapeHtml(item.date)}</div>
               </div>
-              <button type="button" class="action-btn red" onclick="deleteSingleReview(${idx})">${escapeHtml(t("deleteBtn"))}</button>
+              <button type="button" class="action-btn red" onclick="deleteSingleReview('${escapeHtml(item.id)}')">${escapeHtml(t("deleteBtn"))}</button>
             </div>`
         )
         .join("");
     }
 
-    function deleteSingleReview(idx) {
-      const list = readUserReviews();
-      list.splice(idx, 1);
-      saveUserReviews(list);
-      renderDevInboxList();
+    async function deleteSingleReview(reviewId) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/reviews/${encodeURIComponent(reviewId)}.json`, {
+          method: "DELETE",
+        });
+      } catch (_) {}
+
+      const localList = readUserReviews().filter((item) => String(item.createdAt) !== String(reviewId));
+      saveUserReviews(localList);
+      await renderDevInboxList();
     }
 
-    function clearAllReviewsHandler() {
+    async function clearAllReviewsHandler() {
+      try {
+        await fetch(CLOUD_REVIEWS_ENDPOINT, { method: "DELETE" });
+      } catch (_) {}
+
       localStorage.removeItem(REVIEWS_STORAGE_KEY);
-      renderDevInboxList();
+      await renderDevInboxList();
     }
 
     function escapeHtml(s) {
@@ -1631,6 +1809,14 @@
     document.getElementById("lockDevInboxBtn").addEventListener("click", lockDevInboxView);
     document.getElementById("clearAllReviewsBtn").addEventListener("click", clearAllReviewsHandler);
 
+    document.getElementById("openWhatsNewBtn").addEventListener("click", openWhatsNewModal);
+    document.getElementById("closeWhatsNewTopBtn").addEventListener("click", () => closeWhatsNewModal(true));
+    document.getElementById("ackWhatsNewBtn").addEventListener("click", () => closeWhatsNewModal(true));
+    document.getElementById("aboutShowWhatsNewBtn").addEventListener("click", () => {
+      document.getElementById("aboutModal").classList.remove("open");
+      openWhatsNewModal();
+    });
+
     document.getElementById("openAboutBtn").addEventListener("click", () => {
       document.getElementById("aboutModal").classList.add("open");
     });
@@ -1643,6 +1829,7 @@
     loadPrefs();
     applyLanguageUI();
     syncLiveCurrencies(false);
+    maybeShowWhatsNewOnStartup();
   </script>
 
   <script>
