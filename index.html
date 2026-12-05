@@ -138,7 +138,8 @@
       }
     }
 
-    .side-col, .main-col {
+    .side-col,
+    .main-col {
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -155,8 +156,8 @@
     }
 
     .card-title {
-      font-size: 1rem;
-      font-weight: 800;
+      font-size: 1.05rem;
+      font-weight: 900;
       color: #60a5fa;
       display: flex;
       justify-content: space-between;
@@ -199,13 +200,13 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       font-size: 0.95rem;
       outline: none;
     }
 
     textarea.input-box {
-      min-height: 84px;
+      min-height: 92px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -221,9 +222,9 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 8px 13px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -350,16 +351,10 @@
     .k-op-mul { background: var(--op-mul); color: #ffffff; font-size: 1.35rem; }
     .k-op-div { background: var(--op-div); color: #04131a; font-size: 1.35rem; }
 
-    .fx-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .fx-grid {
-        grid-template-columns: 1fr;
-      }
+    .fx-sync-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .fx-picker-btn {
@@ -377,7 +372,7 @@
     }
 
     .fx-name-big {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: var(--text);
       line-height: 1.25;
@@ -400,23 +395,35 @@
       flex-shrink: 0;
     }
 
-    .fx-controls-row {
-      display: flex;
+    .fx-amount-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
-      flex-wrap: wrap;
       align-items: center;
+    }
+
+    .fx-custom-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fx-swap-wrap {
+      display: flex;
+      justify-content: flex-end;
     }
 
     .fx-result-banner {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .fx-big-out {
@@ -426,6 +433,28 @@
       direction: ltr;
     }
 
+    .fx-target-ar {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .feedback-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-bottom-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .feedback-status {
       font-size: 0.9rem;
       color: var(--green);
@@ -433,35 +462,10 @@
       min-height: 20px;
     }
 
-    .owner-inbox {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .owner-inbox.open {
-      display: flex;
-    }
-
-    .owner-note-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.9rem;
-    }
-
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -491,6 +495,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      justify-content: space-between;
     }
 
     .modal-list {
@@ -522,13 +527,13 @@
     }
 
     .row-ar-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
       color: var(--text);
     }
 
     .row-ar-sub {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -571,147 +576,16 @@
       gap: 10px;
     }
 
-    .support-method-card {
+    .owner-note-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
-    }
-
-    .support-brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: right;
-    }
-
-    .support-badge-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .support-badge-icon.instapay {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-    }
-
-    .support-badge-icon.etisalat {
-      background: rgba(132, 204, 22, 0.16);
-      border: 1px solid rgba(132, 204, 22, 0.45);
-    }
-
-    .support-phone-num {
-      direction: ltr;
-      font-weight: 900;
-      font-size: 0.95rem;
-      user-select: all;
-    }
-
-    .changelog-modal-body {
-      padding: 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .changelog-version-pill {
-      display: inline-block;
-      background: var(--panel-2);
-      border: 1px solid var(--green);
-      color: var(--green);
-      font-weight: 900;
-      font-size: 1rem;
-      padding: 6px 12px;
-      border-radius: 10px;
-      align-self: flex-start;
-    }
-
-    .changelog-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .changelog-list li {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .changelog-ok-btn {
-      width: 100%;
-      padding: 11px 16px;
-      font-size: 1rem;
-      font-weight: 900;
-    }
-
-    .ad-sim-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 12, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 16px;
-    }
-
-    .ad-sim-backdrop.open {
-      display: flex;
-    }
-
-    .ad-sim-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1.5px solid var(--green);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
-    }
-
-    .ad-sim-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .ad-sim-badge {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .ad-sim-body {
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 22px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      font-size: 0.92rem;
     }
   </style>
 </head>
@@ -809,1031 +683,800 @@
             <button type="button" class="k-btn k-purple adv-only" data-fn="sin(">sin</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="cos(">cos</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="tan(">tan</button>
-            <button type="button" class="k-btn k-purple adv-only" data-fn="log(">log</button>
-            <button type="button" class="k-btn k-purple adv-only" data-fn="ln(">ln</button>
+            <button type="button" class="k-btn k-teal adv-only" data-act="ans">ANS</button>
+            <button type="button" class="k-btn k-teal adv-only" data-act="copy">نسخ</button>
 
-            <button type="button" class="k-btn k-orange adv-only" data-fn="nPr(">nPr</button>
-            <button type="button" class="k-btn k-orange adv-only" data-fn="nCr(">nCr</button>
-            <button type="button" class="k-btn k-orange adv-only" data-val=" ^ ">XOR</button>
-            <button type="button" class="k-btn k-orange adv-only" data-val=" >> ">>></button>
-            <button type="button" class="k-btn k-orange adv-only" data-val=" << "><<</button>
+            <button type="button" class="k-btn k-orange adv-only" data-logic="AND">AND</button>
+            <button type="button" class="k-btn k-orange adv-only" data-logic="OR">OR</button>
+            <button type="button" class="k-btn k-teal adv-only" data-mem="MR">MR</button>
+            <button type="button" class="k-btn k-teal adv-only" data-mem="MC">MC</button>
+            <button type="button" class="k-btn k-teal adv-only" data-mem="M+">+M</button>
 
-            <button type="button" class="k-btn k-orange adv-only" data-val=" & ">AND</button>
-            <button type="button" class="k-btn k-orange adv-only" data-val=" | ">OR</button>
-            <button type="button" class="k-btn k-teal adv-only" data-act="mr">MR</button>
-            <button type="button" class="k-btn k-teal adv-only" data-act="mc">MC</button>
-            <button type="button" class="k-btn k-teal adv-only" data-act="mplus">+M</button>
-
-            <button type="button" class="k-btn k-teal adv-only" data-act="mminus">-M</button>
-            <button type="button" class="k-btn k-orange adv-only" data-act="binhex">BIN/HEX</button>
-            <button type="button" class="k-btn k-orange adv-only" data-act="statfill">STAT</button>
-            <button type="button" class="k-btn k-orange adv-only" data-act="finfill">FIN</button>
+            <button type="button" class="k-btn k-teal adv-only" data-mem="M-">-M</button>
+            <button type="button" class="k-btn k-purple adv-only" data-act="base">BIN/HEX</button>
+            <button type="button" class="k-btn k-orange adv-only" data-act="stat">STAT</button>
+            <button type="button" class="k-btn k-orange adv-only" data-act="fin">FIN</button>
             <button type="button" class="k-btn k-red adv-only" data-act="ac">CLR</button>
           </div>
         </div>
 
+        <!-- محول عملات العالم -->
         <div class="card">
           <div class="card-title">
-            <span id="fxSectionTitle">محول عملات العالم (أسماء عربية واضحة)</span>
-            <span id="fxSyncBadge" style="font-size:0.85rem; color:var(--muted);">مزامنة مباشرة...</span>
+            <span id="fxTitle">محول عملات العالم (أسماء عربية واضحة)</span>
+            <span class="fx-sync-line" id="fxSyncStatus">مزامنة مباشرة (...)</span>
           </div>
 
-          <div class="fx-grid">
-            <button type="button" class="fx-picker-btn" id="fromCurrBtn">
-              <div>
-                <div class="fx-name-big" id="fromCurrName">دولار أمريكي</div>
-                <div class="fx-country-sub" id="fromCurrCountry">الولايات المتحدة</div>
-              </div>
-              <span class="fx-code-tag" id="fromCurrCode">USD</span>
-            </button>
+          <button type="button" class="fx-picker-btn" id="pickFromCurrencyBtn">
+            <div>
+              <div class="fx-name-big" id="fromCurrencyArName">دولار أمريكي</div>
+              <div class="fx-country-sub" id="fromCurrencyCountry">الولايات المتحدة</div>
+            </div>
+            <span class="fx-code-tag" id="fromCurrencyCodeTag">USD</span>
+          </button>
 
-            <button type="button" class="fx-picker-btn" id="toCurrBtn">
-              <div>
-                <div class="fx-name-big" id="toCurrName">جنيه مصري</div>
-                <div class="fx-country-sub" id="toCurrCountry">مصر</div>
-              </div>
-              <span class="fx-code-tag" id="toCurrCode">EGP</span>
-            </button>
+          <button type="button" class="fx-picker-btn" id="pickToCurrencyBtn">
+            <div>
+              <div class="fx-name-big" id="toCurrencyArName">جنيه مصري</div>
+              <div class="fx-country-sub" id="toCurrencyCountry">مصر</div>
+            </div>
+            <span class="fx-code-tag" id="toCurrencyCodeTag">EGP</span>
+          </button>
+
+          <div class="fx-amount-row">
+            <input type="number" step="any" class="input-box" id="fxAmountInput" value="100" />
+            <button type="button" class="action-btn blue" id="fxSyncNowBtn">مزامنة</button>
           </div>
 
-          <div class="fx-controls-row">
-            <input type="number" step="any" class="input-box" style="flex:1; min-width:120px;" id="fxAmount" value="100" />
-            <input type="number" step="any" class="input-box" style="flex:1; min-width:140px;" id="fxCustomRate" placeholder="سعر مخصص (اختياري)" />
-            <button type="button" class="action-btn blue" id="fxSaveRateBtn">حفظ</button>
-            <button type="button" class="action-btn" id="fxSwapBtn">⇅ تبديل</button>
+          <div class="fx-custom-row">
+            <input type="number" step="any" class="input-box" id="fxCustomRateInput" placeholder="سعر مخصص (اختياري)" />
+            <button type="button" class="action-btn blue" id="saveCustomRateBtn">حفظ</button>
+          </div>
+
+          <div class="fx-swap-wrap">
+            <button type="button" class="action-btn" id="swapCurrenciesBtn">⇅ تبديل</button>
           </div>
 
           <div class="fx-result-banner">
-            <div class="fx-big-out" id="fxResultText">100 USD = 0.00 EGP</div>
-            <div id="fxResultArName" style="font-size:1.1rem; font-weight:800;">جنيه مصري</div>
+            <span class="fx-big-out" id="fxBigResult">100 USD = 5,392.1966 EGP</span>
+            <span class="fx-target-ar" id="fxTargetArLabel">جنيه مصري</span>
           </div>
         </div>
 
-        <div class="card" id="feedbackSectionCard">
-          <div class="card-title">
-            <span id="feedbackTitle">اكتب رأيك في التطبيق أو التعديل المطلوب</span>
-            <button type="button" class="action-btn" id="ownerUnlockBtn">عرض للمطور فقط</button>
+        <!-- التعليقات وآراء المستخدمين -->
+        <div class="card">
+          <div class="feedback-top-row">
+            <div class="card-title" id="feedbackTitle" style="margin:0;">اكتب رأيك في التطبيق أو التعديل المطلوب</div>
+            <button type="button" class="action-btn" id="openDevInboxBtn">عرض للمطور فقط</button>
           </div>
 
-          <input
-            type="text"
-            class="input-box"
-            id="feedbackAuthorInput"
-            placeholder="اسمك أو لقبك (اختياري)"
-          />
-          <textarea
-            class="input-box"
-            id="feedbackTextInput"
-            placeholder="اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..."
-          ></textarea>
+          <input type="text" class="input-box" id="feedbackAuthorInput" placeholder="اسمك أو لقبك (اختياري)" />
+          <textarea class="input-box" id="feedbackTextInput" placeholder="اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..."></textarea>
 
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="action-btn green" id="submitFeedbackBtn">إرسال الرأي</button>
+          <div class="feedback-bottom-row">
             <span class="feedback-status" id="feedbackStatusMsg"></span>
-          </div>
-
-          <div class="owner-inbox" id="ownerInboxBox">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:0.95rem;">صندوق تعليقات المطور (محمد عاطف)</strong>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="action-btn blue" id="exportNotesBtn">تصدير</button>
-                <button type="button" class="action-btn red" id="clearNotesBtn">حذف الكل</button>
-              </div>
-            </div>
-            <div id="ownerNotesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+            <button type="button" class="action-btn green" id="sendFeedbackBtn">إرسال الرأي</button>
           </div>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- نافذة مزايا الإصدار الجديد -->
-  <div class="modal-bg" id="whatsNewModal">
+  <!-- نافذة اختيار العملات -->
+  <div class="modal-bg" id="currencyPickerModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong style="flex:1; font-size:1.1rem;" id="whatsNewTitle">مزايا الإصدار الجديد</strong>
+        <input type="text" class="input-box" id="currencySearchInput" placeholder="ابحث باسم العملة أو الدولة أو الكود..." />
+        <button type="button" class="action-btn red" id="closeCurrencyModalBtn">إغلاق</button>
       </div>
-      <div class="changelog-modal-body">
-        <div class="changelog-version-pill" id="whatsNewVersionBadge">CalcMido Studio • v2.4.0</div>
-        <ul class="changelog-list" id="whatsNewList"></ul>
-        <button type="button" class="action-btn green changelog-ok-btn" id="whatsNewOkBtn">حسنًا</button>
-      </div>
+      <div class="modal-list" id="currencyPickerList"></div>
     </div>
   </div>
 
-  <!-- نافذة اختيار العملة -->
-  <div class="modal-bg" id="fxModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <input type="text" class="input-box" style="font-size:1.05rem; font-weight:700;" id="fxSearchInput" placeholder="ابحث باسم العملة بالعربي أو الدولة أو الرمز..." />
-        <button type="button" class="action-btn red" id="closeFxModalBtn">إغلاق</button>
-      </div>
-      <div class="modal-list" id="fxModalList"></div>
-    </div>
-  </div>
-
-  <!-- نافذة حول + الدعم -->
+  <!-- نافذة حول -->
   <div class="modal-bg" id="aboutModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong style="flex:1; font-size:1.1rem;" id="aboutModalTitle">حول التطبيق</strong>
-        <button type="button" class="action-btn red" id="closeAboutModalBtn">إغلاق</button>
+        <strong>حول CalcMido Studio</strong>
+        <button type="button" class="action-btn red" id="closeAboutBtn">إغلاق</button>
       </div>
       <div class="about-card-body">
-        <img
-          src="calcmido_icon.png"
-          alt="محمد عاطف"
-          class="about-photo"
-          onerror="this.style.display='none';"
-        />
-        <div style="font-size:1.3rem; font-weight:900;">CalcMido Studio</div>
-
+        <img src="calcmido_icon.png" alt="محمد عاطف" class="about-photo" onerror="this.style.display='none'" />
+        <div style="font-size:1.3rem; font-weight:900;">محمد عاطف</div>
+        <div style="color:var(--muted); font-size:0.95rem;">CalcMido Studio v2.4.0</div>
         <div class="about-meta-list">
           <div class="about-meta-row">
-            <span style="color:var(--muted);" id="aboutDevLabel">المطور</span>
-            <strong id="aboutDevVal">محمد عاطف</strong>
+            <span style="color:var(--muted);">المطور</span>
+            <strong>محمد عاطف</strong>
           </div>
           <div class="about-meta-row">
-            <span style="color:var(--muted);" id="aboutLangLabel">لغة البرنامج</span>
-            <strong id="aboutLangVal">العربية</strong>
-          </div>
-          <div class="about-meta-row">
-            <span style="color:var(--muted);" id="aboutVerLabel">إصدار التطبيق</span>
-            <strong id="aboutVerVal">v2.4.0</strong>
-          </div>
-        </div>
-
-        <button type="button" class="action-btn" style="width:100%;" id="reopenWhatsNewBtn">عرض مزايا هذا الإصدار</button>
-
-        <div class="about-meta-list" id="supportBoxInAbout">
-          <div class="about-meta-row">
-            <strong style="color:var(--green);" id="supportSectionHeading">الدعم</strong>
-            <span id="copySupportStatus" style="font-size:0.84rem; color:var(--green);"></span>
-          </div>
-
-          <div class="support-method-card">
-            <div class="support-brand-left">
-              <div class="support-badge-icon instapay">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="InstaPay">
-                  <rect x="3" y="4" width="18" height="16" rx="4" fill="#9333ea" />
-                  <path d="M8 12h8M12 8l4 4-4 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <div style="font-weight:900; font-size:0.95rem;" id="instapayTitleLabel">إنستا باي (InstaPay)</div>
-                <div class="support-phone-num">01274994467</div>
-              </div>
-            </div>
-            <button type="button" class="action-btn blue copy-support-btn" data-copy-val="01274994467">نسخ</button>
-          </div>
-
-          <div class="support-method-card">
-            <div class="support-brand-left">
-              <div class="support-badge-icon etisalat">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Etisalat Cash">
-                  <circle cx="12" cy="12" r="9" fill="#65a30d" />
-                  <path d="M8 10.5h8M8 14h6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div>
-                <div style="font-weight:900; font-size:0.95rem;" id="etisalatCashTitleLabel">اتصالات كاش (Etisalat Cash)</div>
-                <div class="support-phone-num">01112974569</div>
-              </div>
-            </div>
-            <button type="button" class="action-btn blue copy-support-btn" data-copy-val="01112974569">نسخ</button>
+            <span style="color:var(--muted);">النسخة</span>
+            <strong>v2.4.0</strong>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة احتياطية عند الفتح خارج تطبيق الأندرويد -->
-  <div class="ad-sim-backdrop" id="adSimModal">
-    <div class="ad-sim-card">
-      <div class="ad-sim-top">
-        <span class="ad-sim-badge">AdMob Interstitial</span>
-        <span id="adCountdownText">إغلاق خلال 3 ثوانٍ</span>
+  <!-- نافذة المطور لعرض آراء الناس وكلامهم عن التطبيق بعد الباسورد -->
+  <div class="modal-bg" id="devInboxModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>آراء الناس وكلامهم عن التطبيق (المطور)</strong>
+        <button type="button" class="action-btn red" id="closeDevInboxBtn">إغلاق</button>
       </div>
-      <div class="ad-sim-body">
-        <strong style="font-size:1.15rem; color:var(--green);" id="adPlacementHeading">مساحة إعلان بيني (Interstitial)</strong>
-        <span style="font-size:0.9rem; color:var(--muted);" id="adPlacementDesc">وحدة الإعلان الحقيقية متصلة بمعرّف CalcMido_Interstitial.</span>
+      <div class="modal-list" style="padding:14px; gap:10px;">
+        <div id="devLockForm" style="display:flex; flex-direction:column; gap:8px;">
+          <input type="password" class="input-box" id="devPassField" placeholder="أدخل باسورد المطور..." />
+          <button type="button" class="action-btn blue" id="unlockDevInboxBtn">فتح وعرض آراء الناس</button>
+          <div id="devPassErrText" style="color:#f87171; font-size:0.88rem; min-height:18px;"></div>
+        </div>
+
+        <div id="devReviewsContainer" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="devReviewsTotal" style="color:var(--green);"></strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="action-btn" id="lockDevInboxBtn">قفل</button>
+              <button type="button" class="action-btn red" id="clearAllReviewsBtn">مسح الكل</button>
+            </div>
+          </div>
+          <div id="devReviewsItems" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
       </div>
-      <button type="button" class="action-btn green" id="closeAdSimBtn" disabled>انتظر (3)</button>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = "v2.4.0";
-    const RELEASE_FEATURES = {
-      ar: [
-        "عرض العملية الحسابية بخط كبير في الأعلى والناتج الأخضر الكبير أسفلها لوضوح أسرع.",
-        "ألوان مميزة ومختلفة لأزرار (+ و − و × و ÷) لتسهيل التمييز بينها.",
-        "نافذة «حول» شاملة لبيانات المطور واللغة والإصدار وقسم الدعم (إنستا باي واتصالات كاش).",
-        "صندوق رأي ومقترحات خاص بالمالك في نهاية الصفحة."
-      ],
-      en: [
-        "Large expression display at the top with a bold green result underneath for instant clarity.",
-        "Distinct colors for +, −, ×, and ÷ operators to prevent mix-ups.",
-        "About modal with developer info, language, version, and Support options (InstaPay & Etisalat Cash).",
-        "Owner-only private feedback & edit requests box at the bottom of the page."
-      ]
-    };
+    const REVIEWS_STORAGE_KEY = "calcmido_user_reviews_v2";
+    const CUSTOM_RATES_KEY = "calcmido_custom_fx_rates_v1";
+    const DEV_PASS = "mido2026";
 
-    const OWNER_PIN = "2008";
-
-    // إعداد Google AdMob الحقيقي + المواضع الخمسة
-    const ADMOB_INTERSTITIAL_ID = "ca-app-pub-3390999733437809/4625102607";
-    const SHOW_AD_EVERY_N_CALCS = 5;
-    const AD_WAIT_SECONDS = 3;
-    let calcCounterForAd = Number(localStorage.getItem("mido_calc_ad_counter") || "0");
-    let adTimerId = null;
-    let fxAmountAdTimer = null;
-    let lastFxAmountAdAt = 0;
-    let admobReady = false;
-    let isPreparingAd = false;
-
-    function getCapacitorAdMob() {
-      const cap = window.Capacitor;
-      if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) {
-        return null;
-      }
-      return cap.Plugins && cap.Plugins.AdMob ? cap.Plugins.AdMob : null;
-    }
-
-    async function initRealAdMob() {
-      const AdMob = getCapacitorAdMob();
-      if (!AdMob || admobReady) return;
-      try {
-        await AdMob.initialize({
-          initializeForTesting: false
-        });
-        admobReady = true;
-        await preloadRealInterstitial();
-      } catch (err) {
-        console.warn("AdMob init error:", err);
-      }
-    }
-
-    async function preloadRealInterstitial() {
-      const AdMob = getCapacitorAdMob();
-      if (!AdMob || isPreparingAd) return;
-      try {
-        isPreparingAd = true;
-        await AdMob.prepareInterstitial({
-          adId: ADMOB_INTERSTITIAL_ID,
-          isTesting: false
-        });
-      } catch (err) {
-        console.warn("AdMob preload error:", err);
-      } finally {
-        isPreparingAd = false;
-      }
-    }
-
-    async function openTestInterstitialAd(placementLabel = "مساحة إعلان بيني (Interstitial)") {
-      const AdMob = getCapacitorAdMob();
-      if (AdMob) {
-        try {
-          if (!admobReady) {
-            await initRealAdMob();
-          }
-          await AdMob.prepareInterstitial({
-            adId: ADMOB_INTERSTITIAL_ID,
-            isTesting: false
-          });
-          await AdMob.showInterstitial();
-          preloadRealInterstitial();
-          return;
-        } catch (err) {
-          console.warn("AdMob show error:", err);
-        }
-      }
-
-      const modal = document.getElementById("adSimModal");
-      const closeBtn = document.getElementById("closeAdSimBtn");
-      const countText = document.getElementById("adCountdownText");
-      const headingEl = document.getElementById("adPlacementHeading");
-      let remaining = AD_WAIT_SECONDS;
-
-      if (adTimerId) {
-        clearInterval(adTimerId);
-        adTimerId = null;
-      }
-
-      headingEl.textContent = placementLabel;
-      closeBtn.disabled = true;
-      closeBtn.textContent = `انتظر (${remaining})`;
-      countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
-      modal.classList.add("open");
-
-      adTimerId = setInterval(() => {
-        remaining -= 1;
-        if (remaining > 0) {
-          closeBtn.textContent = `انتظر (${remaining})`;
-          countText.textContent = `إغلاق خلال ${remaining} ثوانٍ`;
-        } else {
-          clearInterval(adTimerId);
-          adTimerId = null;
-          closeBtn.disabled = false;
-          closeBtn.textContent = "إغلاق الإعلان";
-          countText.textContent = "جاهز للإغلاق";
-        }
-      }, 1000);
-    }
-
-    function triggerTrialAdEveryFiveCalcs() {
-      calcCounterForAd += 1;
-      localStorage.setItem("mido_calc_ad_counter", String(calcCounterForAd));
-
-      if (calcCounterForAd < SHOW_AD_EVERY_N_CALCS) return;
-
-      calcCounterForAd = 0;
-      localStorage.setItem("mido_calc_ad_counter", "0");
-      openTestInterstitialAd("إعلان بعد 5 عمليات حسابية");
-    }
-
-    document.getElementById("closeAdSimBtn").addEventListener("click", () => {
-      if (document.getElementById("closeAdSimBtn").disabled) return;
-      document.getElementById("adSimModal").classList.remove("open");
-    });
-
-    const WORLD_CURRENCIES = [
-      { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States" },
-      { code: "EGP", ar: "جنيه مصري", en: "Egyptian Pound", countryAr: "مصر", countryEn: "Egypt" },
-      { code: "EUR", ar: "يورو أوروبي", en: "Euro", countryAr: "منطقة اليورو", countryEn: "Eurozone" },
-      { code: "SAR", ar: "ريال سعودي", en: "Saudi Riyal", countryAr: "السعودية", countryEn: "Saudi Arabia" },
-      { code: "GBP", ar: "جنيه إسترليني", en: "British Pound", countryAr: "المملكة المتحدة", countryEn: "United Kingdom" },
-      { code: "AED", ar: "درهم إماراتي", en: "UAE Dirham", countryAr: "الإمارات", countryEn: "UAE" },
-      { code: "KWD", ar: "دينار كويتي", en: "Kuwaiti Dinar", countryAr: "الكويت", countryEn: "Kuwait" },
-      { code: "QAR", ar: "ريال قطري", en: "Qatari Riyal", countryAr: "قطر", countryEn: "Qatar" },
-      { code: "BHD", ar: "دينار بحريني", en: "Bahraini Dinar", countryAr: "البحرين", countryEn: "Bahrain" },
-      { code: "OMR", ar: "ريال عماني", en: "Omani Rial", countryAr: "عمان", countryEn: "Oman" },
-      { code: "JOD", ar: "دينار أردني", en: "Jordanian Dinar", countryAr: "الأردن", countryEn: "Jordan" },
-      { code: "IQD", ar: "دينار عراقي", en: "Iraqi Dinar", countryAr: "العراق", countryEn: "Iraq" },
-      { code: "LYD", ar: "دينار ليبي", en: "Libyan Dinar", countryAr: "ليبيا", countryEn: "Libya" },
-      { code: "TND", ar: "دينار تونسي", en: "Tunisian Dinar", countryAr: "تونس", countryEn: "Tunisia" },
-      { code: "DZD", ar: "دينار جزائري", en: "Algerian Dinar", countryAr: "الجزائر", countryEn: "Algeria" },
-      { code: "MAD", ar: "درهم مغربي", en: "Moroccan Dirham", countryAr: "المغرب", countryEn: "Morocco" },
-      { code: "SDG", ar: "جنيه سوداني", en: "Sudanese Pound", countryAr: "السودان", countryEn: "Sudan" },
-      { code: "LBP", ar: "ليرة لبنانية", en: "Lebanese Pound", countryAr: "لبنان", countryEn: "Lebanon" },
-      { code: "SYP", ar: "ليرة سورية", en: "Syrian Pound", countryAr: "سوريا", countryEn: "Syria" },
-      { code: "YER", ar: "ريال يمني", en: "Yemeni Rial", countryAr: "اليمن", countryEn: "Yemen" },
-      { code: "MRU", ar: "أوقية موريتانية", en: "Mauritanian Ouguiya", countryAr: "موريتانيا", countryEn: "Mauritania" },
-      { code: "SOS", ar: "شلن صومالي", en: "Somali Shilling", countryAr: "الصومال", countryEn: "Somalia" },
-      { code: "DJF", ar: "فرنك جيبوتي", en: "Djiboutian Franc", countryAr: "جيبوتي", countryEn: "Djibouti" },
-      { code: "KMF", ar: "فرنك قمري", en: "Comorian Franc", countryAr: "جزر القمر", countryEn: "Comoros" },
-      { code: "AFN", ar: "أفغاني أفغانستاني", en: "Afghan Afghani", countryAr: "أفغانستان", countryEn: "Afghanistan" },
-      { code: "ALL", ar: "ليك ألباني", en: "Albanian Lek", countryAr: "ألبانيا", countryEn: "Albania" },
-      { code: "AMD", ar: "درام أرميني", en: "Armenian Dram", countryAr: "أرمينيا", countryEn: "Armenia" },
-      { code: "ANG", ar: "غيلدر الأنتيل", en: "Netherlands Antillean Guilder", countryAr: "كوراساو وسانت مارتن", countryEn: "Curacao / Sint Maarten" },
-      { code: "AOA", ar: "كوانزا أنغولي", en: "Angolan Kwanza", countryAr: "أنغولا", countryEn: "Angola" },
-      { code: "ARS", ar: "بيزو أرجنتيني", en: "Argentine Peso", countryAr: "الأرجنتين", countryEn: "Argentina" },
-      { code: "AUD", ar: "دولار أسترالي", en: "Australian Dollar", countryAr: "أستراليا", countryEn: "Australia" },
-      { code: "AWG", ar: "فلورن أروبي", en: "Aruban Florin", countryAr: "أروبا", countryEn: "Aruba" },
-      { code: "AZN", ar: "مانات أذربيجاني", en: "Azerbaijani Manat", countryAr: "أذربيجان", countryEn: "Azerbaijan" },
-      { code: "BAM", ar: "مارك بوسني", en: "Bosnia Convertible Mark", countryAr: "البوسنة والهرسك", countryEn: "Bosnia & Herzegovina" },
-      { code: "BBD", ar: "دولار بربادوسي", en: "Barbadian Dollar", countryAr: "بربادوس", countryEn: "Barbados" },
-      { code: "BDT", ar: "تاكا بنغلاديشي", en: "Bangladeshi Taka", countryAr: "بنغلاديش", countryEn: "Bangladesh" },
-      { code: "BGN", ar: "ليف بلغاري", en: "Bulgarian Lev", countryAr: "بلغاريا", countryEn: "Bulgaria" },
-      { code: "BIF", ar: "فرنك بوروندي", en: "Burundian Franc", countryAr: "بوروندي", countryEn: "Burundi" },
-      { code: "BMD", ar: "دولار برمودي", en: "Bermudian Dollar", countryAr: "برمودا", countryEn: "Bermuda" },
-      { code: "BND", ar: "دولار بروناي", en: "Brunei Dollar", countryAr: "بروناي", countryEn: "Brunei" },
-      { code: "BOB", ar: "بوليفيانو بوليفي", en: "Bolivian Boliviano", countryAr: "بوليفيا", countryEn: "Bolivia" },
-      { code: "BRL", ar: "ريال برازيلي", en: "Brazilian Real", countryAr: "البرازيل", countryEn: "Brazil" },
-      { code: "BSD", ar: "دولار بهامي", en: "Bahamian Dollar", countryAr: "جزر البهاما", countryEn: "Bahamas" },
-      { code: "BTN", ar: "نغولتروم بوتاني", en: "Bhutanese Ngultrum", countryAr: "بوتان", countryEn: "Bhutan" },
-      { code: "BWP", ar: "بولا بوتسواني", en: "Botswana Pula", countryAr: "بوتسوانا", countryEn: "Botswana" },
-      { code: "BYN", ar: "روبل بيلاروسي", en: "Belarusian Ruble", countryAr: "بيلاروسيا", countryEn: "Belarus" },
-      { code: "BZD", ar: "دولار بليزي", en: "Belize Dollar", countryAr: "بليز", countryEn: "Belize" },
-      { code: "CAD", ar: "دولار كندي", en: "Canadian Dollar", countryAr: "كندا", countryEn: "Canada" },
-      { code: "CDF", ar: "فرنك كونغولي", en: "Congolese Franc", countryAr: "الكونغو الديمقراطية", countryEn: "DR Congo" },
-      { code: "CHF", ar: "فرنك سويسري", en: "Swiss Franc", countryAr: "سويسرا", countryEn: "Switzerland" },
-      { code: "CLP", ar: "بيزو تشيلي", en: "Chilean Peso", countryAr: "تشيلي", countryEn: "Chile" },
-      { code: "CNY", ar: "يوان صيني", en: "Chinese Yuan", countryAr: "الصين", countryEn: "China" },
-      { code: "COP", ar: "بيزو كولومبي", en: "Colombian Peso", countryAr: "كولومبيا", countryEn: "Colombia" },
-      { code: "CRC", ar: "كولون كوستاريكي", en: "Costa Rican Colon", countryAr: "كوستاريكا", countryEn: "Costa Rica" },
-      { code: "CUP", ar: "بيزو كوبي", en: "Cuban Peso", countryAr: "كوبا", countryEn: "Cuba" },
-      { code: "CVE", ar: "إسكودو الرأس الأخضر", en: "Cape Verdean Escudo", countryAr: "الرأس الأخضر", countryEn: "Cabo Verde" },
-      { code: "CZK", ar: "كرونة تشيكية", en: "Czech Koruna", countryAr: "التشيك", countryEn: "Czechia" },
-      { code: "DKK", ar: "كرونة دنماركية", en: "Danish Krone", countryAr: "الدنمارك", countryEn: "Denmark" },
-      { code: "DOP", ar: "بيزو دومينيكاني", en: "Dominican Peso", countryAr: "الدومينيكان", countryEn: "Dominican Republic" },
-      { code: "ERN", ar: "ناكفا إريتري", en: "Eritrean Nakfa", countryAr: "إريتريا", countryEn: "Eritrea" },
-      { code: "ETB", ar: "بير إثيوبي", en: "Ethiopian Birr", countryAr: "إثيوبيا", countryEn: "Ethiopia" },
-      { code: "FJD", ar: "دولار فيجي", en: "Fijian Dollar", countryAr: "فيجي", countryEn: "Fiji" },
-      { code: "FKP", ar: "جنيه جزر فوكلاند", en: "Falkland Pound", countryAr: "جزر فوكلاند", countryEn: "Falkland Islands" },
-      { code: "GEL", ar: "لاري جورجي", en: "Georgian Lari", countryAr: "جورجيا", countryEn: "Georgia" },
-      { code: "GHS", ar: "سيدي غاني", en: "Ghanaian Cedi", countryAr: "غانا", countryEn: "Ghana" },
-      { code: "GIP", ar: "جنيه جبل طارق", en: "Gibraltar Pound", countryAr: "جبل طارق", countryEn: "Gibraltar" },
-      { code: "GMD", ar: "دالاسي غامبي", en: "Gambian Dalasi", countryAr: "غامبيا", countryEn: "Gambia" },
-      { code: "GNF", ar: "فرنك غيني", en: "Guinean Franc", countryAr: "غينيا", countryEn: "Guinea" },
-      { code: "GTQ", ar: "كتزال غواتيمالي", en: "Guatemalan Quetzal", countryAr: "غواتيمالا", countryEn: "Guatemala" },
-      { code: "GYD", ar: "دولار غياني", en: "Guyanese Dollar", countryAr: "غيانا", countryEn: "Guyana" },
-      { code: "HKD", ar: "دولار هونغ كونغ", en: "Hong Kong Dollar", countryAr: "هونغ كونغ", countryEn: "Hong Kong" },
-      { code: "HNL", ar: "لمبيرا هندوراسي", en: "Honduran Lempira", countryAr: "هندوراس", countryEn: "Honduras" },
-      { code: "HTG", ar: "غورد هايتي", en: "Haitian Gourde", countryAr: "هايتي", countryEn: "Haiti" },
-      { code: "HUF", ar: "فورنت مجري", en: "Hungarian Forint", countryAr: "المجر", countryEn: "Hungary" },
-      { code: "IDR", ar: "روبية إندونيسية", en: "Indonesian Rupiah", countryAr: "إندونيسيا", countryEn: "Indonesia" },
-      { code: "ILS", ar: "شيكل جديد", en: "Israeli New Shekel", countryAr: "فلسطين / إسرائيل", countryEn: "Israel / Palestine" },
-      { code: "INR", ar: "روبية هندية", en: "Indian Rupee", countryAr: "الهند", countryEn: "India" },
-      { code: "IRR", ar: "ريال إيراني", en: "Iranian Rial", countryAr: "إيران", countryEn: "Iran" },
-      { code: "ISK", ar: "كرونة آيسلندية", en: "Icelandic Krona", countryAr: "آيسلندا", countryEn: "Iceland" },
-      { code: "JMD", ar: "دولار جامايكي", en: "Jamaican Dollar", countryAr: "جامايكا", countryEn: "Jamaica" },
-      { code: "JPY", ar: "ين ياباني", en: "Japanese Yen", countryAr: "اليابان", countryEn: "Japan" },
-      { code: "KES", ar: "شلن كيني", en: "Kenyan Shilling", countryAr: "كينيا", countryEn: "Kenya" },
-      { code: "KGS", ar: "سوم قيرغيزستاني", en: "Kyrgyzstani Som", countryAr: "قيرغيزستان", countryEn: "Kyrgyzstan" },
-      { code: "KHR", ar: "ريال كمبودي", en: "Cambodian Riel", countryAr: "كمبوديا", countryEn: "Cambodia" },
-      { code: "KRW", ar: "وون كوري جنوبي", en: "South Korean Won", countryAr: "كوريا الجنوبية", countryEn: "South Korea" },
-      { code: "KYD", ar: "دولار جزر كايمان", en: "Cayman Islands Dollar", countryAr: "جزر كايمان", countryEn: "Cayman Islands" },
-      { code: "KZT", ar: "تينغ كازاخستاني", en: "Kazakhstani Tenge", countryAr: "كازاخستان", countryEn: "Kazakhstan" },
-      { code: "LAK", ar: "كيب لاوسي", en: "Lao Kip", countryAr: "لاوس", countryEn: "Laos" },
-      { code: "LKR", ar: "روبية سريلانكية", en: "Sri Lankan Rupee", countryAr: "سريلانكا", countryEn: "Sri Lanka" },
-      { code: "LRD", ar: "دولار ليبيري", en: "Liberian Dollar", countryAr: "ليبيريا", countryEn: "Liberia" },
-      { code: "LSL", ar: "لوتي ليسوتو", en: "Lesotho Loti", countryAr: "ليسوتو", countryEn: "Lesotho" },
-      { code: "MDL", ar: "ليو مولدوفي", en: "Moldovan Leu", countryAr: "مولدوفا", countryEn: "Moldova" },
-      { code: "MGA", ar: "أرياري مدغشقري", en: "Malagasy Ariary", countryAr: "مدغشقر", countryEn: "Madagascar" },
-      { code: "MKD", ar: "دينار مقدوني", en: "Macedonian Denar", countryAr: "مقدونيا الشمالية", countryEn: "North Macedonia" },
-      { code: "MMK", ar: "كيات ميانماري", en: "Myanmar Kyat", countryAr: "ميانمار", countryEn: "Myanmar" },
-      { code: "MNT", ar: "توغروغ منغولي", en: "Mongolian Tugrik", countryAr: "منغوليا", countryEn: "Mongolia" },
-      { code: "MOP", ar: "باتاكا ماكاوي", en: "Macanese Pataca", countryAr: "ماكاو", countryEn: "Macao" },
-      { code: "MUR", ar: "روبية موريشيوسية", en: "Mauritian Rupee", countryAr: "موريشيوس", countryEn: "Mauritius" },
-      { code: "MVR", ar: "روفيه مالديفية", en: "Maldivian Rufiyaa", countryAr: "جزر المالديف", countryEn: "Maldives" },
-      { code: "MWK", ar: "كواشا ملاوية", en: "Malawian Kwacha", countryAr: "ملاوي", countryEn: "Malawi" },
-      { code: "MXN", ar: "بيزو مكسيكي", en: "Mexican Peso", countryAr: "المكسيك", countryEn: "Mexico" },
-      { code: "MYR", ar: "رينغيت ماليزي", en: "Malaysian Ringgit", countryAr: "ماليزيا", countryEn: "Malaysia" },
-      { code: "MZN", ar: "متكال موزمبيقي", en: "Mozambican Metical", countryAr: "موزمبيق", countryEn: "Mozambique" },
-      { code: "NAD", ar: "دولار ناميبي", en: "Namibian Dollar", countryAr: "ناميبيا", countryEn: "Namibia" },
-      { code: "NGN", ar: "نايرا نيجيري", en: "Nigerian Naira", countryAr: "نيجيريا", countryEn: "Nigeria" },
-      { code: "NIO", ar: "كوردوبا نيكاراغوي", en: "Nicaraguan Cordoba", countryAr: "نيكاراغوا", countryEn: "Nicaragua" },
-      { code: "NOK", ar: "كرونة نرويجية", en: "Norwegian Krone", countryAr: "النرويج", countryEn: "Norway" },
-      { code: "NPR", ar: "روبية نيبالية", en: "Nepalese Rupee", countryAr: "نيبال", countryEn: "Nepal" },
-      { code: "NZD", ar: "دولار نيوزيلندي", en: "New Zealand Dollar", countryAr: "نيوزيلندا", countryEn: "New Zealand" },
-      { code: "PAB", ar: "بالبوا بنمي", en: "Panamanian Balboa", countryAr: "بنما", countryEn: "Panama" },
-      { code: "PEN", ar: "سول بيروفي", en: "Peruvian Sol", countryAr: "بيرو", countryEn: "Peru" },
-      { code: "PGK", ar: "كينا بابوا غينيا", en: "Papua New Guinean Kina", countryAr: "بابوا غينيا الجديدة", countryEn: "Papua New Guinea" },
-      { code: "PHP", ar: "بيزو فلبيني", en: "Philippine Peso", countryAr: "الفلبين", countryEn: "Philippines" },
-      { code: "PKR", ar: "روبية باكستانية", en: "Pakistani Rupee", countryAr: "باكستان", countryEn: "Pakistan" },
-      { code: "PLN", ar: "زلوتي بولندي", en: "Polish Zloty", countryAr: "بولندا", countryEn: "Poland" },
-      { code: "PYG", ar: "غواراني باراغواياني", en: "Paraguayan Guarani", countryAr: "باراغواي", countryEn: "Paraguay" },
-      { code: "RON", ar: "ليو روماني", en: "Romanian Leu", countryAr: "رومانيا", countryEn: "Romania" },
-      { code: "RSD", ar: "دينار صربي", en: "Serbian Dinar", countryAr: "صربيا", countryEn: "Serbia" },
-      { code: "RUB", ar: "روبل روسي", en: "Russian Ruble", countryAr: "روسيا", countryEn: "Russia" },
-      { code: "RWF", ar: "فرنك رواندي", en: "Rwandan Franc", countryAr: "رواندا", countryEn: "Rwanda" },
-      { code: "SBD", ar: "دولار جزر سليمان", en: "Solomon Islands Dollar", countryAr: "جزر سليمان", countryEn: "Solomon Islands" },
-      { code: "SCR", ar: "روبية سيشيلية", en: "Seychellois Rupee", countryAr: "سيشل", countryEn: "Seychelles" },
-      { code: "SEK", ar: "كرونة سويدية", en: "Swedish Krona", countryAr: "السويد", countryEn: "Sweden" },
-      { code: "SGD", ar: "دولار سنغافوري", en: "Singapore Dollar", countryAr: "سنغافورة", countryEn: "Singapore" },
-      { code: "SHP", ar: "جنيه سانت هيلينا", en: "Saint Helena Pound", countryAr: "سانت هيلينا", countryEn: "Saint Helena" },
-      { code: "SLE", ar: "ليون سيراليوني", en: "Sierra Leonean Leone", countryAr: "سيراليون", countryEn: "Sierra Leone" },
-      { code: "SRD", ar: "دولار سورينامي", en: "Surinamese Dollar", countryAr: "سورينام", countryEn: "Suriname" },
-      { code: "SSP", ar: "جنيه جنوب سوداني", en: "South Sudanese Pound", countryAr: "جنوب السودان", countryEn: "South Sudan" },
-      { code: "STN", ar: "دوبرا ساو تومي", en: "Sao Tome Dobra", countryAr: "ساو تومي وبرينسيب", countryEn: "Sao Tome & Principe" },
-      { code: "SZL", ar: "ليلانغيني سوازيلندي", en: "Swazi Lilangeni", countryAr: "إسواتيني", countryEn: "Eswatini" },
-      { code: "THB", ar: "بات تايلندي", en: "Thai Baht", countryAr: "تايلاند", countryEn: "Thailand" },
-      { code: "TJS", ar: "سوموني طاجيكستاني", en: "Tajikistani Somoni", countryAr: "طاجيكستان", countryEn: "Tajikistan" },
-      { code: "TMT", ar: "مانات تركمانستاني", en: "Turkmenistani Manat", countryAr: "تركمانستان", countryEn: "Turkmenistan" },
-      { code: "TOP", ar: "بانغا تونغي", en: "Tongan Paʻanga", countryAr: "تونغا", countryEn: "Tonga" },
-      { code: "TRY", ar: "ليرة تركية", en: "Turkish Lira", countryAr: "تركيا", countryEn: "Turkey" },
-      { code: "TTD", ar: "دولار ترينيداد وتوباغو", en: "Trinidad & Tobago Dollar", countryAr: "ترينيداد وتوباغو", countryEn: "Trinidad & Tobago" },
-      { code: "TWD", ar: "دولار تايواني جديد", en: "New Taiwan Dollar", countryAr: "تايوان", countryEn: "Taiwan" },
-      { code: "TZS", ar: "شلن تنزاني", en: "Tanzanian Shilling", countryAr: "تنزانيا", countryEn: "Tanzania" },
-      { code: "UAH", ar: "هريفنيا أوكرانية", en: "Ukrainian Hryvnia", countryAr: "أوكرانيا", countryEn: "Ukraine" },
-      { code: "UGX", ar: "شلن أوغندي", en: "Ugandan Shilling", countryAr: "أوغندا", countryEn: "Uganda" },
-      { code: "UYU", ar: "بيزو أوروغواياني", en: "Uruguayan Peso", countryAr: "الأوروغواي", countryEn: "Uruguay" },
-      { code: "UZS", ar: "سوم أوزبكستاني", en: "Uzbekistani Som", countryAr: "أوزبكستان", countryEn: "Uzbekistan" },
-      { code: "VES", ar: "بوليفار فنزويلي", en: "Venezuelan Bolivar", countryAr: "فنزويلا", countryEn: "Venezuela" },
-      { code: "VND", ar: "دونغ فيتنامي", en: "Vietnamese Dong", countryAr: "فيتنام", countryEn: "Vietnam" },
-      { code: "VUV", ar: "فاتو فانواتي", en: "Vanuatu Vatu", countryAr: "فانواتو", countryEn: "Vanuatu" },
-      { code: "WST", ar: "تالا ساموي", en: "Samoan Tala", countryAr: "ساموا", countryEn: "Samoa" },
-      { code: "XAF", ar: "فرنك وسط أفريقي", en: "Central African CFA Franc", countryAr: "وسط أفريقيا", countryEn: "Central Africa" },
-      { code: "XCD", ar: "دولار شرق الكاريبي", en: "East Caribbean Dollar", countryAr: "شرق الكاريبي", countryEn: "East Caribbean" },
-      { code: "XOF", ar: "فرنك غرب أفريقي", en: "West African CFA Franc", countryAr: "غرب أفريقيا", countryEn: "West Africa" },
-      { code: "XPF", ar: "فرنك سي إف بي", en: "CFP Franc", countryAr: "بولينيزيا الفرنسية", countryEn: "French Polynesia" },
-      { code: "ZAR", ar: "راند جنوب أفريقي", en: "South African Rand", countryAr: "جنوب أفريقيا", countryEn: "South Africa" },
-      { code: "ZMW", ar: "كواشا زامبية", en: "Zambian Kwacha", countryAr: "زامبيا", countryEn: "Zambia" },
-      { code: "ZWL", ar: "دولار زيمبابوي", en: "Zimbabwean Dollar", countryAr: "زيمبابوي", countryEn: "Zimbabwe" }
+    const CURRENCIES = [
+      { code: "USD", ar: "دولار أمريكي", country: "الولايات المتحدة", egpRate: 50.0 },
+      { code: "EGP", ar: "جنيه مصري", country: "مصر", egpRate: 1.0 },
+      { code: "SAR", ar: "ريال سعودي", country: "السعودية", egpRate: 13.33 },
+      { code: "AED", ar: "درهم إماراتي", country: "الإمارات", egpRate: 13.61 },
+      { code: "EUR", ar: "يورو", country: "الاتحاد الأوروبي", egpRate: 54.2 },
+      { code: "GBP", ar: "جنيه إسترليني", country: "المملكة المتحدة", egpRate: 63.4 },
+      { code: "KWD", ar: "دينار كويتي", country: "الكويت", egpRate: 162.5 },
+      { code: "QAR", ar: "ريال قطري", country: "قطر", egpRate: 13.73 },
+      { code: "OMR", ar: "ريال عماني", country: "عمان", egpRate: 129.9 },
+      { code: "BHD", ar: "دينار بحريني", country: "البحرين", egpRate: 132.6 },
+      { code: "JOD", ar: "دينار أردني", country: "الأردن", egpRate: 70.5 },
+      { code: "MAD", ar: "درهم مغربي", country: "المغرب", egpRate: 5.0 },
+      { code: "TRY", ar: "ليرة تركية", country: "تركيا", egpRate: 1.45 },
+      { code: "JPY", ar: "ين ياباني", country: "اليابان", egpRate: 0.33 },
+      { code: "CNY", ar: "يوان صيني", country: "الصين", egpRate: 6.9 },
     ];
 
-    const CURRENCY_MAP = Object.fromEntries(WORLD_CURRENCIES.map(c => [c.code, c]));
-
-    let currentLang = "ar";
     let exprStr = "";
-    let memVal = 0;
-    let histItems = JSON.parse(localStorage.getItem("mido_studio_hist") || "[]");
-    let privateNotes = JSON.parse(localStorage.getItem("mido_private_feedback_v1") || "[]");
-    let ownerUnlocked = false;
+    let lastAns = 0;
+    let memoryVal = 0;
+    let histItems = [];
+    let fromCurrCode = "USD";
+    let toCurrCode = "EGP";
+    let pickerTargetSide = "from";
+    let liveEgpRates = {};
+    let customRatesMap = {};
 
-    let fromCurr = "USD";
-    let toCurr = "EGP";
-    let pickSide = "from";
-    let fxRates = { USD: 1, EGP: 50.5, EUR: 0.95, SAR: 3.75, GBP: 0.79 };
-    let customRatesMap = JSON.parse(localStorage.getItem("mido_studio_custom_fx") || "{}");
-
-    function fact(n) {
-      if (n < 0 || n % 1 !== 0) return NaN;
-      let r = 1;
-      for (let i = 2; i <= n; i++) r *= i;
-      return r;
-    }
-    function nPr(n, r) { return fact(n) / fact(n - r); }
-    function nCr(n, r) { return fact(n) / (fact(r) * fact(n - r)); }
-    function sin(x) { return Math.sin(x); }
-    function cos(x) { return Math.cos(x); }
-    function tan(x) { return Math.tan(x); }
-    function sqrt(x) { return Math.sqrt(x); }
-    function log(x) { return Math.log10(x); }
-    function ln(x) { return Math.log(x); }
-
-    function setDisplay(exprText, valText) {
-      document.getElementById("screenExpr").textContent = exprText;
-      document.getElementById("screenVal").textContent = valText;
-    }
-
-    function saveHistoryEntry(expressionText, resultText) {
-      histItems.unshift({ expr: expressionText, res: resultText });
-      histItems = histItems.slice(0, 40);
-      localStorage.setItem("mido_studio_hist", JSON.stringify(histItems));
-      renderHistoryList();
-    }
-
-    function renderHistoryList() {
-      const box = document.getElementById("historyList");
-      box.innerHTML = histItems.map(item => `
-        <div class="history-entry" data-expr="${item.expr}">
-          <span style="color:var(--muted);">${item.expr}</span>
-          <strong>= ${item.res}</strong>
-        </div>
-      `).join("");
-    }
-
-    function runCalculation(saveToHistory = false) {
-      if (!exprStr.trim()) {
-        setDisplay("0", "= 0");
-        return;
-      }
+    function loadCustomRates() {
       try {
-        const cleanExpr = exprStr.replace(/÷/g, "/").replace(/×/g, "*");
-        const ans = Function("sin", "cos", "tan", "sqrt", "log", "ln", "nPr", "nCr", `"use strict"; return (${cleanExpr});`)(
-          sin, cos, tan, sqrt, log, ln, nPr, nCr
-        );
-        if (Number.isFinite(ans)) {
-          const formatted = Number(ans.toFixed(10)).toString();
-          setDisplay(exprStr, `= ${formatted}`);
-          if (saveToHistory) {
-            saveHistoryEntry(exprStr, formatted);
-            triggerTrialAdEveryFiveCalcs();
-          }
-        } else {
-          setDisplay(exprStr, saveToHistory ? "= Error" : "...");
-        }
-      } catch {
-        setDisplay(exprStr, saveToHistory ? "= Error" : "...");
+        customRatesMap = JSON.parse(localStorage.getItem(CUSTOM_RATES_KEY) || "{}");
+      } catch (_) {
+        customRatesMap = {};
       }
     }
 
-    function renderCurrencyCards() {
-      const fObj = CURRENCY_MAP[fromCurr] || WORLD_CURRENCIES[0];
-      const tObj = CURRENCY_MAP[toCurr] || WORLD_CURRENCIES[1];
-
-      document.getElementById("fromCurrName").textContent = currentLang === "ar" ? fObj.ar : fObj.en;
-      document.getElementById("fromCurrCountry").textContent = currentLang === "ar" ? fObj.countryAr : fObj.countryEn;
-      document.getElementById("fromCurrCode").textContent = fObj.code;
-
-      document.getElementById("toCurrName").textContent = currentLang === "ar" ? tObj.ar : tObj.en;
-      document.getElementById("toCurrCountry").textContent = currentLang === "ar" ? tObj.countryAr : tObj.countryEn;
-      document.getElementById("toCurrCode").textContent = tObj.code;
-
-      document.getElementById("fxResultArName").textContent = currentLang === "ar" ? tObj.ar : tObj.en;
-      const pairKey = `${fromCurr}_${toCurr}`;
-      document.getElementById("fxCustomRate").value = customRatesMap[pairKey] || "";
-      computeCurrency();
+    function saveCustomRates() {
+      localStorage.setItem(CUSTOM_RATES_KEY, JSON.stringify(customRatesMap));
     }
 
-    function computeCurrency() {
-      const amt = parseFloat(document.getElementById("fxAmount").value);
-      const pairKey = `${fromCurr}_${toCurr}`;
-      const manual = parseFloat(customRatesMap[pairKey]);
-      let outVal = 0;
-
-      if (!isNaN(amt)) {
-        if (!isNaN(manual) && manual > 0) {
-          outVal = amt * manual;
-        } else if (fxRates[fromCurr] && fxRates[toCurr]) {
-          outVal = (amt / fxRates[fromCurr]) * fxRates[toCurr];
-        }
-      }
-
-      const displayNum = Number.isFinite(outVal)
-        ? outVal.toLocaleString("en-US", { maximumFractionDigits: 4 })
-        : "0";
-      const safeAmt = isNaN(amt) ? 0 : amt;
-      document.getElementById("fxResultText").textContent = `${safeAmt} ${fromCurr} = ${displayNum} ${toCurr}`;
-    }
-
-    async function syncWorldRates() {
-      try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        const data = await res.json();
-        if (data && data.rates) {
-          fxRates = data.rates;
-          localStorage.setItem("mido_studio_fx_cache", JSON.stringify(fxRates));
-          const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          document.getElementById("fxSyncBadge").textContent =
-            currentLang === "ar" ? `مزامنة مباشرة (${stamp})` : `Live sync (${stamp})`;
-          computeCurrency();
-        }
-      } catch {
-        const cached = localStorage.getItem("mido_studio_fx_cache");
-        if (cached) fxRates = JSON.parse(cached);
-        document.getElementById("fxSyncBadge").textContent =
-          currentLang === "ar" ? "أوفلاين (أسعار محفوظة)" : "Offline (cached)";
-        computeCurrency();
-      }
-    }
-
-    function openFxPicker(side) {
-      pickSide = side;
-      const searchEl = document.getElementById("fxSearchInput");
-      searchEl.value = "";
-      renderFxModalList("");
-      document.getElementById("fxModal").classList.add("open");
-      setTimeout(() => searchEl.focus(), 60);
-    }
-
-    function renderFxModalList(qText) {
-      const q = qText.trim().toLowerCase();
-      const activeCode = pickSide === "from" ? fromCurr : toCurr;
-      const listEl = document.getElementById("fxModalList");
-
-      const matches = WORLD_CURRENCIES.filter(c =>
-        c.code.toLowerCase().includes(q) ||
-        c.ar.includes(q) ||
-        c.en.toLowerCase().includes(q) ||
-        c.countryAr.includes(q) ||
-        c.countryEn.toLowerCase().includes(q)
-      );
-
-      listEl.innerHTML = matches.map(c => `
-        <button type="button" class="currency-row-btn ${c.code === activeCode ? "active" : ""}" data-code="${c.code}">
-          <div>
-            <div class="row-ar-title">${currentLang === "ar" ? c.ar : c.en}</div>
-            <div class="row-ar-sub">${currentLang === "ar" ? c.countryAr : c.countryEn}</div>
-          </div>
-          <span class="fx-code-tag">${c.code}</span>
-        </button>
-      `).join("");
-    }
-
-    function syncWhatsNewContent() {
-      document.getElementById("whatsNewTitle").textContent =
-        currentLang === "ar" ? "مزايا الإصدار الجديد" : "What's New";
-      document.getElementById("whatsNewVersionBadge").textContent =
-        `CalcMido Studio • ${APP_VERSION}`;
-      const list = RELEASE_FEATURES[currentLang] || RELEASE_FEATURES.ar;
-      document.getElementById("whatsNewList").innerHTML = list
-        .map(item => `<li>• ${item}</li>`)
-        .join("");
-      document.getElementById("whatsNewOkBtn").textContent =
-        currentLang === "ar" ? "حسنًا" : "OK";
-    }
-
-    function openWhatsNewModal() {
-      syncWhatsNewContent();
-      document.getElementById("whatsNewModal").classList.add("open");
-    }
-
-    function checkFirstLaunchForVersion() {
-      const seenKey = `mido_seen_version_${APP_VERSION}`;
-      if (!localStorage.getItem(seenKey)) {
-        openWhatsNewModal();
-      }
-    }
-
-    function syncAboutModalInfo() {
-      document.getElementById("aboutModalTitle").textContent =
-        currentLang === "ar" ? "حول التطبيق" : "About App";
-      document.getElementById("aboutDevLabel").textContent =
-        currentLang === "ar" ? "المطور" : "Developer";
-      document.getElementById("aboutDevVal").textContent =
-        currentLang === "ar" ? "محمد عاطف" : "Mohamed Atef";
-      document.getElementById("aboutLangLabel").textContent =
-        currentLang === "ar" ? "لغة البرنامج" : "App Language";
-      document.getElementById("aboutLangVal").textContent =
-        currentLang === "ar" ? "العربية" : "English";
-      document.getElementById("aboutVerLabel").textContent =
-        currentLang === "ar" ? "إصدار التطبيق" : "App Version";
-      document.getElementById("aboutVerVal").textContent = APP_VERSION;
-      document.getElementById("reopenWhatsNewBtn").textContent =
-        currentLang === "ar" ? "عرض مزايا هذا الإصدار" : "View Release Notes";
-      document.getElementById("supportSectionHeading").textContent =
-        currentLang === "ar" ? "الدعم" : "Support";
-      document.getElementById("instapayTitleLabel").textContent =
-        currentLang === "ar" ? "إنستا باي (InstaPay)" : "InstaPay";
-      document.getElementById("etisalatCashTitleLabel").textContent =
-        currentLang === "ar" ? "اتصالات كاش (Etisalat Cash)" : "Etisalat Cash";
-      document.querySelectorAll(".copy-support-btn").forEach(btn => {
-        btn.textContent = currentLang === "ar" ? "نسخ" : "Copy";
+    function setTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-set]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-theme-set") === theme);
       });
     }
 
-    function openAboutWithAd() {
-      syncAboutModalInfo();
-      document.getElementById("aboutModal").classList.add("open");
-      openTestInterstitialAd("إعلان عند فتح «حول»");
+    function setCalcMode(isHard) {
+      document.body.classList.toggle("hard-mode", isHard);
+      document.getElementById("hardModeBtn").classList.toggle("active", isHard);
+      document.getElementById("easyModeBtn").classList.toggle("active", !isHard);
     }
 
-    function renderOwnerNotes() {
-      const list = document.getElementById("ownerNotesList");
-      if (!privateNotes.length) {
-        list.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">لا توجد تعليقات محفوظة حتى الآن.</div>`;
-        return;
+    function toggleLang() {
+      const isAr = document.documentElement.lang === "ar";
+      const next = isAr ? "en" : "ar";
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+      document.getElementById("brandTitleText").textContent =
+        next === "ar" ? "استوديو كالك ميدو" : "CalcMido Studio";
+      document.getElementById("easyModeBtn").textContent =
+        next === "ar" ? "الوضع السهل" : "Easy Mode";
+      document.getElementById("hardModeBtn").textContent =
+        next === "ar" ? "الوضع الصعب" : "Hard Mode";
+    }
+
+    function updateScreen(valPreview) {
+      document.getElementById("screenExpr").textContent = exprStr || "0";
+      document.getElementById("screenVal").textContent = "= " + (valPreview ?? "0");
+    }
+
+    function evalMath(raw) {
+      if (!raw || !raw.trim()) return 0;
+      const jsExpr = raw
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/−/g, "-")
+        .replace(/sqrt\(/g, "Math.sqrt(")
+        .replace(/sin\(/g, "Math.sin(")
+        .replace(/cos\(/g, "Math.cos(")
+        .replace(/tan\(/g, "Math.tan(")
+        .replace(/%/g, "/100");
+      const out = Function('"use strict"; return (' + jsExpr + ")")();
+      if (!Number.isFinite(out)) throw new Error("MathErr");
+      return Number(out.toFixed(10));
+    }
+
+    function appendVal(v) {
+      exprStr += v;
+      try {
+        updateScreen(evalMath(exprStr));
+      } catch (_) {
+        updateScreen(lastAns);
       }
-      list.innerHTML = privateNotes.map(n => `
-        <div class="owner-note-item">
-          <div style="display:flex; justify-content:space-between; gap:8px;">
-            <strong>${n.author || "مستخدم"}</strong>
-            <span style="color:var(--muted); font-size:0.8rem;">${n.time}</span>
-          </div>
-          <div>${n.text}</div>
-        </div>
-      `).join("");
     }
 
-    document.getElementById("whatsNewOkBtn").addEventListener("click", () => {
-      localStorage.setItem(`mido_seen_version_${APP_VERSION}`, "1");
-      document.getElementById("whatsNewModal").classList.remove("open");
-    });
+    function appendFn(fn) {
+      exprStr += fn;
+      updateScreen(lastAns);
+    }
 
-    document.getElementById("reopenWhatsNewBtn").addEventListener("click", () => {
-      document.getElementById("aboutModal").classList.remove("open");
-      openWhatsNewModal();
-    });
+    function applyLogicOp(op) {
+      try {
+        const cur = exprStr ? Math.trunc(evalMath(exprStr)) : Math.trunc(lastAns);
+        const res = op === "AND" ? cur & Math.trunc(memoryVal || 1) : cur | Math.trunc(memoryVal || 0);
+        exprStr = String(res);
+        lastAns = res;
+        updateScreen(res);
+      } catch (_) {
+        updateScreen("Error");
+      }
+    }
 
-    document.querySelectorAll(".copy-support-btn").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const valToCopy = btn.dataset.copyVal;
-        const statusEl = document.getElementById("copySupportStatus");
+    function applyMemOp(m) {
+      const curNum = (() => {
         try {
-          await navigator.clipboard.writeText(valToCopy);
-        } catch {
-          const tmp = document.createElement("textarea");
-          tmp.value = valToCopy;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand("copy");
-          document.body.removeChild(tmp);
+          return exprStr ? evalMath(exprStr) : lastAns;
+        } catch (_) {
+          return lastAns;
         }
-        statusEl.textContent =
-          currentLang === "ar" ? `تم نسخ ${valToCopy}` : `Copied ${valToCopy}`;
-      });
-    });
+      })();
 
-    document.getElementById("submitFeedbackBtn").addEventListener("click", () => {
-      const authorEl = document.getElementById("feedbackAuthorInput");
-      const textEl = document.getElementById("feedbackTextInput");
-      const msgEl = document.getElementById("feedbackStatusMsg");
-      const noteText = textEl.value.trim();
-
-      if (!noteText) {
-        msgEl.style.color = "var(--red)";
-        msgEl.textContent = currentLang === "ar" ? "اكتب رأيك أو التعديل أولاً." : "Please write your feedback first.";
-        return;
+      if (m === "MR") {
+        appendVal(String(memoryVal));
+      } else if (m === "MC") {
+        memoryVal = 0;
+      } else if (m === "M+") {
+        memoryVal += curNum;
+      } else if (m === "M-") {
+        memoryVal -= curNum;
       }
+    }
 
-      privateNotes.unshift({
-        author: authorEl.value.trim() || (currentLang === "ar" ? "مستخدم" : "User"),
-        text: noteText,
-        time: new Date().toLocaleString()
-      });
-      localStorage.setItem("mido_private_feedback_v1", JSON.stringify(privateNotes));
-      textEl.value = "";
-      msgEl.style.color = "var(--green)";
-      msgEl.textContent = currentLang === "ar"
-        ? "تم حفظ رأيك بخصوصية للمطور فقط."
-        : "Saved privately for the developer only.";
-      if (ownerUnlocked) renderOwnerNotes();
-      openTestInterstitialAd("إعلان بعد إرسال التعليق");
-    });
-
-    document.getElementById("ownerUnlockBtn").addEventListener("click", () => {
-      const box = document.getElementById("ownerInboxBox");
-      if (ownerUnlocked) {
-        ownerUnlocked = false;
-        box.classList.remove("open");
-        return;
-      }
-      const pin = prompt(currentLang === "ar" ? "أدخل رمز المطور لعرض التعليقات:" : "Enter developer PIN:");
-      if (pin === OWNER_PIN) {
-        ownerUnlocked = true;
-        box.classList.add("open");
-        renderOwnerNotes();
-      }
-    });
-
-    document.getElementById("exportNotesBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(privateNotes, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "calcmido_feedback_private.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("clearNotesBtn").addEventListener("click", () => {
-      privateNotes = [];
-      localStorage.removeItem("mido_private_feedback_v1");
-      renderOwnerNotes();
-    });
-
-    document.getElementById("easyModeBtn").addEventListener("click", () => {
-      document.body.classList.remove("hard-mode");
-      document.getElementById("easyModeBtn").classList.add("active");
-      document.getElementById("hardModeBtn").classList.remove("active");
-    });
-
-    document.getElementById("hardModeBtn").addEventListener("click", () => {
-      document.body.classList.add("hard-mode");
-      document.getElementById("hardModeBtn").classList.add("active");
-      document.getElementById("easyModeBtn").classList.remove("active");
-    });
-
-    document.getElementById("keysMatrix").addEventListener("click", e => {
-      const btn = e.target.closest(".k-btn");
-      if (!btn) return;
-      const val = btn.dataset.val;
-      const fn = btn.dataset.fn;
-      const act = btn.dataset.act;
-
+    function handleAction(act) {
       if (act === "ac") {
         exprStr = "";
-        setDisplay("0", "= 0");
+        updateScreen(0);
       } else if (act === "del") {
         exprStr = exprStr.slice(0, -1);
-        runCalculation(false);
+        updateScreen(lastAns);
+      } else if (act === "ans") {
+        appendVal(String(lastAns));
+      } else if (act === "copy") {
+        const txt = document.getElementById("screenVal").textContent.replace(/^=\s*/, "");
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      } else if (act === "base") {
+        const n = Math.trunc(lastAns);
+        document.getElementById("statOutputBox").textContent =
+          `BIN: ${n.toString(2)} | HEX: ${n.toString(16).toUpperCase()}`;
+      } else if (act === "stat") {
+        runStatsAndFinance();
+      } else if (act === "fin") {
+        runStatsAndFinance();
       } else if (act === "eq") {
-        runCalculation(true);
-      } else if (act === "mr") {
-        exprStr += String(memVal);
-        runCalculation(false);
-      } else if (act === "mc") {
-        memVal = 0;
-      } else if (act === "mplus") {
-        const curNum = parseFloat(document.getElementById("screenVal").textContent.replace("=", "").trim());
-        memVal += isNaN(curNum) ? 0 : curNum;
-      } else if (act === "mminus") {
-        const curNum = parseFloat(document.getElementById("screenVal").textContent.replace("=", "").trim());
-        memVal -= isNaN(curNum) ? 0 : curNum;
-      } else if (act === "binhex") {
-        const curNum = parseInt(document.getElementById("screenVal").textContent.replace("=", "").trim(), 10);
-        if (!isNaN(curNum)) {
-          setDisplay(`BIN: ${curNum.toString(2)}`, `HEX: ${curNum.toString(16).toUpperCase()}`);
+        if (!exprStr.trim()) return;
+        try {
+          const res = evalMath(exprStr);
+          const old = exprStr;
+          lastAns = res;
+          exprStr = String(res);
+          updateScreen(res);
+          histItems.unshift({ old, res });
+          if (histItems.length > 30) histItems.pop();
+          renderHistory();
+          if (typeof window.triggerInterstitialAd === "function") {
+            window.triggerInterstitialAd();
+          }
+        } catch (_) {
+          updateScreen("Error");
         }
-      } else if (act === "statfill") {
-        document.getElementById("statNumsInput").focus();
-      } else if (act === "finfill") {
-        document.getElementById("finP").focus();
-      } else if (fn) {
-        exprStr += fn;
-        setDisplay(exprStr, document.getElementById("screenVal").textContent);
-      } else if (val) {
-        exprStr += val;
-        runCalculation(false);
       }
-    });
+    }
 
-    document.getElementById("calcStatBtn").addEventListener("click", () => {
-      const raw = document.getElementById("statNumsInput").value.split(",").map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+    function renderHistory() {
+      const box = document.getElementById("historyList");
+      if (!histItems.length) {
+        box.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">لا توجد عمليات مسجلة بعد.</div>';
+        return;
+      }
+      box.innerHTML = histItems
+        .map(
+          (item, i) =>
+            `<div class="history-entry" onclick="useHistoryItem(${i})">
+              <span>${escapeHtml(item.old)}</span>
+              <strong>= ${escapeHtml(item.res)}</strong>
+            </div>`
+        )
+        .join("");
+    }
+
+    function useHistoryItem(i) {
+      const item = histItems[i];
+      if (!item) return;
+      exprStr = String(item.res);
+      updateScreen(item.res);
+    }
+
+    function runStatsAndFinance() {
+      const rawNums = document.getElementById("statNumsInput").value.trim();
       const p = parseFloat(document.getElementById("finP").value);
       const r = parseFloat(document.getElementById("finR").value);
       const t = parseFloat(document.getElementById("finT").value);
-
       const lines = [];
-      if (raw.length > 0) {
-        const sum = raw.reduce((a, b) => a + b, 0);
-        const avg = sum / raw.length;
-        lines.push(`المجموع: ${sum} | المتوسط: ${Number(avg.toFixed(4))}`);
+
+      if (rawNums) {
+        const nums = rawNums
+          .split(/[,،\s]+/)
+          .map((x) => parseFloat(x))
+          .filter((n) => !Number.isNaN(n));
+        if (nums.length) {
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const avg = sum / nums.length;
+          lines.push(`العدد: ${nums.length} | المجموع: ${sum} | المتوسط: ${Number(avg.toFixed(4))}`);
+        }
       }
-      if (!isNaN(p) && !isNaN(r) && !isNaN(t)) {
+
+      if (!Number.isNaN(p) && !Number.isNaN(r) && !Number.isNaN(t)) {
         const interest = (p * r * t) / 100;
-        lines.push(`الفائدة البسيطة: ${interest} | الإجمالي: ${p + interest}`);
+        const total = p + interest;
+        lines.push(`الفائدة: ${Number(interest.toFixed(2))} | الإجمالي: ${Number(total.toFixed(2))}`);
       }
+
       document.getElementById("statOutputBox").textContent =
-        lines.length ? lines.join(" — ") : "أدخل أرقامًا صحيحة أولاً.";
-    });
+        lines.join(" — ") ||
+        "أدخل أرقامًا مفصولة بفاصلة للمتوسط والمجموع، أو P وR وT للفائدة البسيطة.";
+    }
 
-    document.getElementById("historyList").addEventListener("click", e => {
-      const row = e.target.closest(".history-entry");
-      if (!row) return;
-      exprStr = row.dataset.expr;
-      runCalculation(false);
-    });
+    function getCurrencyInfo(code) {
+      return CURRENCIES.find((c) => c.code === code) || CURRENCIES[0];
+    }
 
-    document.getElementById("clearHistBtn").addEventListener("click", () => {
-      histItems = [];
-      localStorage.removeItem("mido_studio_hist");
-      renderHistoryList();
-    });
+    function getEffectiveRate(fromCode, toCode) {
+      const pairKey = `${fromCode}_${toCode}`;
+      if (customRatesMap[pairKey] && customRatesMap[pairKey] > 0) {
+        return Number(customRatesMap[pairKey]);
+      }
+      if (fromCode === toCode) return 1;
 
-    document.getElementById("fromCurrBtn").addEventListener("click", () => openFxPicker("from"));
-    document.getElementById("toCurrBtn").addEventListener("click", () => openFxPicker("to"));
-    document.getElementById("closeFxModalBtn").addEventListener("click", () => {
-      document.getElementById("fxModal").classList.remove("open");
-    });
-    document.getElementById("fxSearchInput").addEventListener("input", e => {
-      renderFxModalList(e.target.value);
-    });
-    document.getElementById("fxModalList").addEventListener("click", e => {
-      const btn = e.target.closest(".currency-row-btn");
-      if (!btn) return;
-      if (pickSide === "from") fromCurr = btn.dataset.code;
-      else toCurr = btn.dataset.code;
-      document.getElementById("fxModal").classList.remove("open");
+      const fromEgp = liveEgpRates[fromCode] || getCurrencyInfo(fromCode).egpRate;
+      const toEgp = liveEgpRates[toCode] || getCurrencyInfo(toCode).egpRate;
+      return fromEgp / toEgp;
+    }
+
+    function renderCurrencyCards() {
+      const f = getCurrencyInfo(fromCurrCode);
+      const t = getCurrencyInfo(toCurrCode);
+
+      document.getElementById("fromCurrencyArName").textContent = f.ar;
+      document.getElementById("fromCurrencyCountry").textContent = f.country;
+      document.getElementById("fromCurrencyCodeTag").textContent = f.code;
+
+      document.getElementById("toCurrencyArName").textContent = t.ar;
+      document.getElementById("toCurrencyCountry").textContent = t.country;
+      document.getElementById("toCurrencyCodeTag").textContent = t.code;
+
+      document.getElementById("fxTargetArLabel").textContent = t.ar;
+
+      const pairKey = `${fromCurrCode}_${toCurrCode}`;
+      const customInp = document.getElementById("fxCustomRateInput");
+      if (customRatesMap[pairKey]) {
+        customInp.value = customRatesMap[pairKey];
+      } else {
+        customInp.value = "";
+      }
+
+      updateFxOutput();
+    }
+
+    function updateFxOutput() {
+      const amt = parseFloat(document.getElementById("fxAmountInput").value) || 0;
+      const rate = getEffectiveRate(fromCurrCode, toCurrCode);
+      const converted = amt * rate;
+      document.getElementById("fxBigResult").textContent =
+        `${amt} ${fromCurrCode} = ${converted.toLocaleString("en-US", {
+          minimumFractionDigits: 4,
+          maximumFractionDigits: 4,
+        })} ${toCurrCode}`;
+    }
+
+    function saveCustomRateHandler() {
+      const val = parseFloat(document.getElementById("fxCustomRateInput").value);
+      const pairKey = `${fromCurrCode}_${toCurrCode}`;
+      if (!Number.isNaN(val) && val > 0) {
+        customRatesMap[pairKey] = val;
+        saveCustomRates();
+        updateFxOutput();
+      }
+    }
+
+    function swapCurrenciesHandler() {
+      const tmp = fromCurrCode;
+      fromCurrCode = toCurrCode;
+      toCurrCode = tmp;
       renderCurrencyCards();
-      openTestInterstitialAd("إعلان بعد اختيار الدولة والعملة");
-    });
+    }
 
-    document.getElementById("fxAmount").addEventListener("input", () => {
-      computeCurrency();
-      clearTimeout(fxAmountAdTimer);
-      fxAmountAdTimer = setTimeout(() => {
-        const now = Date.now();
-        if (now - lastFxAmountAdAt < 5000) return;
-        lastFxAmountAdAt = now;
-        openTestInterstitialAd("إعلان عند إدخال رقم العملة");
-      }, 650);
-    });
+    function stampSyncTime() {
+      const nowTxt = new Date().toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+      document.getElementById("fxSyncStatus").textContent = `مزامنة مباشرة (${nowTxt})`;
+    }
 
-    document.getElementById("fxSwapBtn").addEventListener("click", () => {
-      const temp = fromCurr;
-      fromCurr = toCurr;
-      toCurr = temp;
+    async function syncLiveCurrencies(triggerAdAfter) {
+      try {
+        const resp = await fetch("https://open.er-api.com/v6/latest/EGP");
+        const data = await resp.json();
+        if (data && data.rates && data.rates.EGP) {
+          const nextMap = { EGP: 1 };
+          CURRENCIES.forEach((c) => {
+            if (c.code !== "EGP" && data.rates[c.code]) {
+              nextMap[c.code] = 1 / Number(data.rates[c.code]);
+            }
+          });
+          liveEgpRates = nextMap;
+        }
+      } catch (_) {}
+
+      stampSyncTime();
+      updateFxOutput();
+
+      if (triggerAdAfter && typeof window.triggerInterstitialAd === "function") {
+        window.triggerInterstitialAd();
+      }
+    }
+
+    function openCurrencyModal(side) {
+      pickerTargetSide = side;
+      document.getElementById("currencySearchInput").value = "";
+      renderCurrencyPickerList("");
+      document.getElementById("currencyPickerModal").classList.add("open");
+    }
+
+    function renderCurrencyPickerList(filterStr) {
+      const q = filterStr.trim().toLowerCase();
+      const activeCode = pickerTargetSide === "from" ? fromCurrCode : toCurrCode;
+      const listEl = document.getElementById("currencyPickerList");
+
+      const filtered = CURRENCIES.filter(
+        (c) =>
+          !q ||
+          c.ar.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.code.toLowerCase().includes(q)
+      );
+
+      listEl.innerHTML = filtered
+        .map(
+          (c) =>
+            `<button type="button" class="currency-row-btn ${c.code === activeCode ? "active" : ""}" onclick="selectPickedCurrency('${c.code}')">
+              <div>
+                <div class="row-ar-title">${escapeHtml(c.ar)}</div>
+                <div class="row-ar-sub">${escapeHtml(c.country)}</div>
+              </div>
+              <span class="fx-code-tag">${escapeHtml(c.code)}</span>
+            </button>`
+        )
+        .join("");
+    }
+
+    function selectPickedCurrency(code) {
+      if (pickerTargetSide === "from") fromCurrCode = code;
+      else toCurrCode = code;
+      document.getElementById("currencyPickerModal").classList.remove("open");
       renderCurrencyCards();
+    }
+
+    function readUserReviews() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveUserReviews(list) {
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function submitFeedbackHandler() {
+      const authorEl = document.getElementById("feedbackAuthorInput");
+      const textEl = document.getElementById("feedbackTextInput");
+      const statusEl = document.getElementById("feedbackStatusMsg");
+      const msg = textEl.value.trim();
+
+      if (!msg) {
+        statusEl.textContent = "اكتب رأيك أو ملاحظتك الأول.";
+        return;
+      }
+
+      const entry = {
+        author: authorEl.value.trim() || "مستخدم",
+        message: msg,
+        date: new Date().toLocaleString("ar-EG"),
+      };
+
+      const list = readUserReviews();
+      list.unshift(entry);
+      saveUserReviews(list);
+
+      textEl.value = "";
+      statusEl.textContent = "تم إرسال رأيك وحفظه في صندوق المطور.";
+
+      if (document.getElementById("devReviewsContainer").style.display === "flex") {
+        renderDevInboxList();
+      }
+    }
+
+    function openDevInboxModal() {
+      document.getElementById("devInboxModal").classList.add("open");
+      document.getElementById("devPassField").value = "";
+      document.getElementById("devPassErrText").textContent = "";
+    }
+
+    function closeDevInboxModal() {
+      document.getElementById("devInboxModal").classList.remove("open");
+      lockDevInboxView();
+    }
+
+    function unlockDevInboxView() {
+      const pass = document.getElementById("devPassField").value;
+      if (pass === DEV_PASS) {
+        document.getElementById("devLockForm").style.display = "none";
+        document.getElementById("devReviewsContainer").style.display = "flex";
+        document.getElementById("devPassErrText").textContent = "";
+        renderDevInboxList();
+      } else {
+        document.getElementById("devPassErrText").textContent = "الباسورد غير صحيح.";
+      }
+    }
+
+    function lockDevInboxView() {
+      document.getElementById("devLockForm").style.display = "flex";
+      document.getElementById("devReviewsContainer").style.display = "none";
+    }
+
+    function renderDevInboxList() {
+      const list = readUserReviews();
+      const totalEl = document.getElementById("devReviewsTotal");
+      const itemsEl = document.getElementById("devReviewsItems");
+
+      totalEl.textContent = `عدد آراء الناس: ${list.length}`;
+
+      if (!list.length) {
+        itemsEl.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد آراء أو تعليقات مسجلة حتى الآن.</div>';
+        return;
+      }
+
+      itemsEl.innerHTML = list
+        .map(
+          (item, idx) =>
+            `<div class="owner-note-item">
+              <div>
+                <div style="font-weight:900; color:var(--green);">${escapeHtml(item.author)}</div>
+                <div style="margin-top:4px; line-height:1.55;">${escapeHtml(item.message)}</div>
+                <div style="color:var(--muted); font-size:0.78rem; margin-top:4px;">${escapeHtml(item.date)}</div>
+              </div>
+              <button type="button" class="action-btn red" onclick="deleteSingleReview(${idx})">حذف</button>
+            </div>`
+        )
+        .join("");
+    }
+
+    function deleteSingleReview(idx) {
+      const list = readUserReviews();
+      list.splice(idx, 1);
+      saveUserReviews(list);
+      renderDevInboxList();
+    }
+
+    function clearAllReviewsHandler() {
+      localStorage.removeItem(REVIEWS_STORAGE_KEY);
+      renderDevInboxList();
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme-set")));
     });
 
-    document.getElementById("fxSaveRateBtn").addEventListener("click", () => {
-      const v = parseFloat(document.getElementById("fxCustomRate").value);
-      const key = `${fromCurr}_${toCurr}`;
-      if (!isNaN(v) && v > 0) customRatesMap[key] = v;
-      else delete customRatesMap[key];
-      localStorage.setItem("mido_studio_custom_fx", JSON.stringify(customRatesMap));
-      computeCurrency();
-    });
+    document.getElementById("langToggleBtn").addEventListener("click", toggleLang);
+    document.getElementById("easyModeBtn").addEventListener("click", () => setCalcMode(false));
+    document.getElementById("hardModeBtn").addEventListener("click", () => setCalcMode(true));
 
-    document.querySelectorAll("[data-theme-set]").forEach(btn => {
+    document.querySelectorAll("#keysMatrix .k-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.body.dataset.theme = btn.dataset.themeSet;
+        const act = btn.getAttribute("data-act");
+        const val = btn.getAttribute("data-val");
+        const fn = btn.getAttribute("data-fn");
+        const logic = btn.getAttribute("data-logic");
+        const mem = btn.getAttribute("data-mem");
+
+        if (act) handleAction(act);
+        else if (fn) appendFn(fn);
+        else if (logic) applyLogicOp(logic);
+        else if (mem) applyMemOp(mem);
+        else if (val) appendVal(val);
       });
     });
 
-    document.getElementById("langToggleBtn").addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      document.getElementById("openAboutBtn").textContent = currentLang === "ar" ? "حول" : "About";
-      document.getElementById("easyModeBtn").textContent = currentLang === "ar" ? "الوضع السهل" : "Easy Mode";
-      document.getElementById("hardModeBtn").textContent = currentLang === "ar" ? "الوضع الصعب" : "Hard Mode";
-      document.getElementById("brandTitleText").textContent =
-        currentLang === "ar" ? "استوديو كالك ميدو" : "CalcMido Studio";
-      document.getElementById("statLabTitle").textContent =
-        currentLang === "ar" ? "مختبر الإحصاء والمالية السريع" : "Quick Stats & Finance Lab";
-      document.getElementById("historyLabel").textContent =
-        currentLang === "ar" ? "السجل (محفوظ أوفلاين)" : "History (Offline Saved)";
-      document.getElementById("clearHistBtn").textContent =
-        currentLang === "ar" ? "مسح السجل" : "Clear History";
-      document.getElementById("fxSectionTitle").textContent =
-        currentLang === "ar" ? "محول عملات العالم (أسماء عربية واضحة)" : "World Currency Converter";
-      document.getElementById("fxSaveRateBtn").textContent =
-        currentLang === "ar" ? "حفظ" : "Save";
-      document.getElementById("feedbackTitle").textContent =
-        currentLang === "ar" ? "اكتب رأيك في التطبيق أو التعديل المطلوب" : "Write your feedback or requested edit";
-      document.getElementById("feedbackAuthorInput").placeholder =
-        currentLang === "ar" ? "اسمك أو لقبك (اختياري)" : "Your name or nickname (optional)";
-      document.getElementById("feedbackTextInput").placeholder =
-        currentLang === "ar" ? "اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..." : "Write your review or any change you'd like...";
-      document.getElementById("submitFeedbackBtn").textContent =
-        currentLang === "ar" ? "إرسال الرأي" : "Send Feedback";
-      document.getElementById("ownerUnlockBtn").textContent =
-        currentLang === "ar" ? "عرض للمطور فقط" : "Developer Only";
-      syncAboutModalInfo();
-      syncWhatsNewContent();
-      renderCurrencyCards();
+    document.getElementById("calcStatBtn").addEventListener("click", runStatsAndFinance);
+    document.getElementById("clearHistBtn").addEventListener("click", () => {
+      histItems = [];
+      renderHistory();
     });
 
-    document.getElementById("openAboutBtn").addEventListener("click", openAboutWithAd);
-    document.getElementById("brandHeaderTrigger").addEventListener("click", openAboutWithAd);
-    document.getElementById("closeAboutModalBtn").addEventListener("click", () => {
+    document.getElementById("pickFromCurrencyBtn").addEventListener("click", () => openCurrencyModal("from"));
+    document.getElementById("pickToCurrencyBtn").addEventListener("click", () => openCurrencyModal("to"));
+    document.getElementById("closeCurrencyModalBtn").addEventListener("click", () => {
+      document.getElementById("currencyPickerModal").classList.remove("open");
+    });
+    document.getElementById("currencySearchInput").addEventListener("input", (e) => {
+      renderCurrencyPickerList(e.target.value);
+    });
+
+    document.getElementById("fxAmountInput").addEventListener("input", updateFxOutput);
+    document.getElementById("fxSyncNowBtn").addEventListener("click", () => syncLiveCurrencies(true));
+    document.getElementById("saveCustomRateBtn").addEventListener("click", saveCustomRateHandler);
+    document.getElementById("swapCurrenciesBtn").addEventListener("click", swapCurrenciesHandler);
+
+    document.getElementById("sendFeedbackBtn").addEventListener("click", submitFeedbackHandler);
+    document.getElementById("openDevInboxBtn").addEventListener("click", openDevInboxModal);
+    document.getElementById("closeDevInboxBtn").addEventListener("click", closeDevInboxModal);
+    document.getElementById("unlockDevInboxBtn").addEventListener("click", unlockDevInboxView);
+    document.getElementById("lockDevInboxBtn").addEventListener("click", lockDevInboxView);
+    document.getElementById("clearAllReviewsBtn").addEventListener("click", clearAllReviewsHandler);
+
+    document.getElementById("openAboutBtn").addEventListener("click", () => {
+      document.getElementById("aboutModal").classList.add("open");
+    });
+    document.getElementById("closeAboutBtn").addEventListener("click", () => {
       document.getElementById("aboutModal").classList.remove("open");
     });
 
-    syncAboutModalInfo();
-    syncWhatsNewContent();
+    loadCustomRates();
+    renderHistory();
     renderCurrencyCards();
-    renderHistoryList();
-    syncWorldRates();
-    initRealAdMob();
-    checkFirstLaunchForVersion();
+    syncLiveCurrencies(false);
+  </script>
+
+  <script>
+    (function () {
+      const INTERSTITIAL_AD_ID = "ca-app-pub-3390999733437809/4625102607";
+      const COOLDOWN_MS = 75000;
+
+      let lastShownAt = 0;
+      let initialized = false;
+      let adReady = false;
+      let preparing = false;
+      let showing = false;
+
+      function getAdMob() {
+        if (
+          typeof window !== "undefined" &&
+          window.Capacitor &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.AdMob
+        ) {
+          return window.Capacitor.Plugins.AdMob;
+        }
+        return null;
+      }
+
+      async function ensureInitialized() {
+        const AdMob = getAdMob();
+        if (!AdMob) return null;
+        if (!initialized) {
+          try {
+            await AdMob.initialize();
+            initialized = true;
+          } catch (_) {
+            return null;
+          }
+        }
+        return AdMob;
+      }
+
+      async function prepareAd(force = false) {
+        const AdMob = await ensureInitialized();
+        if (!AdMob) return false;
+        if (preparing) return adReady;
+        if (adReady && !force) return true;
+
+        preparing = true;
+        try {
+          await AdMob.prepareInterstitial({
+            adId: INTERSTITIAL_AD_ID,
+            isTesting: false,
+          });
+          adReady = true;
+          return true;
+        } catch (_) {
+          adReady = false;
+          return false;
+        } finally {
+          preparing = false;
+        }
+      }
+
+      async function triggerInterstitialAd() {
+        const now = Date.now();
+        if (showing || now - lastShownAt < COOLDOWN_MS) return false;
+
+        const AdMob = await ensureInitialized();
+        if (!AdMob) return false;
+
+        showing = true;
+        try {
+          if (!adReady) {
+            const ok = await prepareAd(true);
+            if (!ok) return false;
+          }
+          await AdMob.showInterstitial();
+          lastShownAt = Date.now();
+          adReady = false;
+          prepareAd(true);
+          return true;
+        } catch (_) {
+          adReady = false;
+          prepareAd(true);
+          return false;
+        } finally {
+          showing = false;
+        }
+      }
+
+      window.triggerInterstitialAd = triggerInterstitialAd;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        prepareAd(true);
+      });
+
+      document.addEventListener("resume", () => {
+        prepareAd(false);
+      });
+    })();
   </script>
 </body>
 </html>
