@@ -81,16 +81,16 @@ jobs:
       - name: Fix missing compileSdk in Capacitor subprojects
         run: python3 -c 'from pathlib import Path; p = Path("android/build.gradle"); s = p.read_text(encoding="utf-8"); h = "\nsubprojects { subproject ->\n    afterEvaluate {\n        if (subproject.hasProperty(\"android\")) {\n            def hasSdk = false\n            try { hasSdk = subproject.android.compileSdk != null } catch (ignored) {}\n            if (!hasSdk) { subproject.android { compileSdk 35 } }\n        }\n    }\n}\n"; p.write_text(s + h if "subproject.android.compileSdk" not in s else s, encoding="utf-8")'
 
-      - name: Build Signed Release APK
+      - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleDebug
 
       - name: Copy APK to artifact path
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/release/*release*.apk release-apk/app-release.apk
+          cp android/app/build/outputs/apk/debug/*debug*.apk release-apk/app-release.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
