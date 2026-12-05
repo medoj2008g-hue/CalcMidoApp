@@ -40,6 +40,24 @@ jobs:
             npx cap add android
           fi
 
+      - name: Apply app icon to Android mipmap folders
+        run: |
+          python3 - << 'EOF'
+          import shutil
+          from pathlib import Path
+
+          icon_src = Path("calcmido_icon.png")
+          res_dir = Path("android/app/src/main/res")
+
+          if icon_src.exists() and res_dir.exists():
+              for mipmap in res_dir.glob("mipmap*"):
+                  if mipmap.is_dir():
+                      for fname in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                          target = mipmap / fname
+                          if target.exists():
+                              shutil.copyfile(icon_src, target)
+          EOF
+
       - name: Inject AdMob App ID into AndroidManifest.xml
         env:
           ADMOB_APP_ID: "ca-app-pub-3390999733437809~7425479581"
