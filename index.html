@@ -587,12 +587,12 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .about-photo {
-      width: 98px;
-      height: 98px;
+      width: 96px;
+      height: 96px;
       border-radius: 22px;
       object-fit: cover;
       border: 2px solid var(--green);
@@ -616,6 +616,109 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .support-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: start;
+    }
+
+    .support-box-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .support-method-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .support-method-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .method-logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .method-logo-badge.instapay {
+      background: linear-gradient(135deg, #4c1d95, #7e22ce);
+    }
+
+    .method-logo-badge.etisalat {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+    }
+
+    .support-method-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .support-method-num {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #60a5fa;
+      direction: ltr;
+      text-align: start;
+      margin-top: 2px;
+      user-select: all;
+    }
+
+    body[data-theme="soft-matte"] .support-method-num {
+      color: var(--blue);
+    }
+
+    body[data-theme="neon-studio"] .support-method-num {
+      color: #c084fc;
+    }
+
+    .copy-quick-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-quick-btn.copied {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
     }
 
     .changelog-modal-body {
@@ -877,7 +980,7 @@
     </div>
   </div>
 
-  <!-- نافذة حول التطبيق -->
+  <!-- نافذة حول التطبيق + خانة الدعم (إنستا باي واتصالات كاش) -->
   <div class="modal-bg" id="aboutModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -888,6 +991,7 @@
         <img src="calcmido_icon.png" alt="محمد عاطف" class="about-photo" onerror="this.style.display='none'" />
         <div style="font-size:1.3rem; font-weight:900;" id="aboutDevNameBig">محمد عاطف</div>
         <div style="color:var(--muted); font-size:0.95rem;">CalcMido Studio v2.4.0</div>
+
         <div class="about-meta-list">
           <div class="about-meta-row">
             <span style="color:var(--muted);" id="aboutDevLabel">المطور</span>
@@ -902,6 +1006,58 @@
             <strong>v2.4.0</strong>
           </div>
         </div>
+
+        <div class="support-box">
+          <div class="support-box-title">
+            <span id="supportSectionTitle">الدعم</span>
+          </div>
+
+          <!-- إنستا باي InstaPay -->
+          <div class="support-method-card">
+            <div class="support-method-left">
+              <div class="method-logo-badge instapay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M13.5 2L5 13h6l-.5 9L19 11h-6l.5-9z" fill="#ffffff" stroke="#f3e8ff" stroke-width="1.2" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="support-method-name" id="instapayTitle">إنستا باي (InstaPay)</div>
+                <div class="support-method-num">01274994467</div>
+              </div>
+            </div>
+            <button type="button" class="copy-quick-btn" data-copy-num="01274994467">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">نسخ</span>
+            </button>
+          </div>
+
+          <!-- اتصالات كاش -->
+          <div class="support-method-card">
+            <div class="support-method-left">
+              <div class="method-logo-badge etisalat" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="#ffffff" stroke-width="2" />
+                  <path d="M8.5 12.2h7M12 8.7v7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="support-method-name" id="etisalatCashTitle">محفظة اتصالات كاش</div>
+                <div class="support-method-num">01112974569</div>
+              </div>
+            </div>
+            <button type="button" class="copy-quick-btn" data-copy-num="01112974569">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">نسخ</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" class="action-btn blue" style="width:100%;" id="aboutShowWhatsNewBtn">عرض مميزات الإصدار v2.4.0</button>
       </div>
     </div>
@@ -956,6 +1112,11 @@
         whatsNewVersionPill: "الإصدار v2.4.0 • تحديث المطور محمد عاطف",
         whatsNewAckBtn: "تمام، ابدأ الاستخدام",
         aboutShowWhatsNewBtn: "عرض مميزات الإصدار v2.4.0",
+        supportSectionTitle: "الدعم",
+        instapayTitle: "إنستا باي (InstaPay)",
+        etisalatCashTitle: "محفظة اتصالات كاش",
+        copyNumBtn: "نسخ",
+        copiedNumBtn: "تم النسخ ✓",
         whatsNewItems: [
           "☁️ ربط صندوق آراء ورسائل المستخدمين بقاعدة البيانات السحابية مباشرة ليصل رأيك للمطور فورًا من أي جهاز.",
           "💱 محول عملات العالم بأسماء عربية واضحة مع مزامنة مباشرة للأسعار، إمكانية حفظ سعر مخصص، والتبديل السريع بين العملتين.",
@@ -1018,6 +1179,11 @@
         whatsNewVersionPill: "Version v2.4.0 • By Developer Mohamed Atef",
         whatsNewAckBtn: "Got it, Start Using",
         aboutShowWhatsNewBtn: "View v2.4.0 Release Notes",
+        supportSectionTitle: "Support",
+        instapayTitle: "InstaPay",
+        etisalatCashTitle: "e& Cash Wallet",
+        copyNumBtn: "Copy",
+        copiedNumBtn: "Copied ✓",
         whatsNewItems: [
           "☁️ Cloud-connected User Feedback & Developer Inbox so user messages arrive across devices in real time.",
           "💱 World Currency Converter with live exchange-rate sync, custom rate saving, and one-tap currency swap.",
@@ -1113,6 +1279,27 @@
 
     function currencyCountry(c) {
       return currentLang === "ar" ? c.countryAr : c.countryEn;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {}
     }
 
     function renderWhatsNewModalContent() {
@@ -1255,12 +1442,21 @@
       document.getElementById("aboutDevVal").textContent = t("aboutDevName");
       document.getElementById("aboutProjLabel").textContent = t("aboutProjLabel");
       document.getElementById("aboutVerLabel").textContent = t("aboutVerLabel");
+      document.getElementById("supportSectionTitle").textContent = t("supportSectionTitle");
+      document.getElementById("instapayTitle").textContent = t("instapayTitle");
+      document.getElementById("etisalatCashTitle").textContent = t("etisalatCashTitle");
       document.getElementById("aboutShowWhatsNewBtn").textContent = t("aboutShowWhatsNewBtn");
       document.getElementById("devInboxModalTitle").textContent = t("devInboxTitle");
       document.getElementById("devPassField").placeholder = t("devPassPlaceholder");
       document.getElementById("unlockDevInboxBtn").textContent = t("unlockDevBtn");
       document.getElementById("lockDevInboxBtn").textContent = t("lockBtn");
       document.getElementById("clearAllReviewsBtn").textContent = t("clearAllBtn");
+
+      document.querySelectorAll("[data-copy-num] .copy-label").forEach((el) => {
+        if (!el.closest(".copy-quick-btn").classList.contains("copied")) {
+          el.textContent = t("copyNumBtn");
+        }
+      });
 
       renderWhatsNewModalContent();
 
@@ -1355,7 +1551,7 @@
         appendVal(String(lastAns));
       } else if (act === "copy") {
         const txt = document.getElementById("screenVal").textContent.replace(/^=\s*/, "");
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        copyTextToClipboard(txt);
       } else if (act === "base") {
         const n = Math.trunc(lastAns);
         const outBox = document.getElementById("statOutputBox");
@@ -1808,6 +2004,21 @@
     document.getElementById("unlockDevInboxBtn").addEventListener("click", unlockDevInboxView);
     document.getElementById("lockDevInboxBtn").addEventListener("click", lockDevInboxView);
     document.getElementById("clearAllReviewsBtn").addEventListener("click", clearAllReviewsHandler);
+
+    document.querySelectorAll("[data-copy-num]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const num = btn.getAttribute("data-copy-num");
+        const labelEl = btn.querySelector(".copy-label");
+        copyTextToClipboard(num).then(() => {
+          btn.classList.add("copied");
+          if (labelEl) labelEl.textContent = t("copiedNumBtn");
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            if (labelEl) labelEl.textContent = t("copyNumBtn");
+          }, 1600);
+        });
+      });
+    });
 
     document.getElementById("openWhatsNewBtn").addEventListener("click", openWhatsNewModal);
     document.getElementById("closeWhatsNewTopBtn").addEventListener("click", () => closeWhatsNewModal(true));
