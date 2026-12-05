@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CalcMido Studio • استوديو كالك ميدو</title>
+  <title>CalcMido Studio • استوديو كالك ميدو v2.4.0</title>
   <style>
     :root {
       --bg: #0c0f14;
@@ -44,6 +44,25 @@
       --op-div: #0284c7;
     }
 
+    body[data-theme="neon-studio"] {
+      --bg: #090714;
+      --panel: #130f26;
+      --panel-2: #1e173a;
+      --border: #38296b;
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #9333ea;
+      --blue: #3b82f6;
+      --orange: #f59e0b;
+      --teal: #14b8a6;
+      --op-plus: #10b981;
+      --op-minus: #f97316;
+      --op-mul: #a855f7;
+      --op-div: #06b6d4;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -57,10 +76,12 @@
       color: var(--text);
       min-height: 100vh;
       padding: 12px;
+      line-height: 1.45;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .studio-wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -93,8 +114,8 @@
     }
 
     .brand-avatar {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--green);
@@ -108,13 +129,19 @@
       cursor: pointer;
     }
 
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
     .pill-btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -127,12 +154,12 @@
 
     .workspace-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 375px 1fr;
       gap: 12px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .workspace-grid {
         grid-template-columns: 1fr;
       }
@@ -170,6 +197,10 @@
       color: var(--blue);
     }
 
+    body[data-theme="neon-studio"] .card-title {
+      color: #c084fc;
+    }
+
     .mode-switch-bar {
       display: flex;
       gap: 8px;
@@ -205,6 +236,10 @@
       outline: none;
     }
 
+    .input-box:focus {
+      border-color: var(--blue);
+    }
+
     textarea.input-box {
       min-height: 92px;
       resize: vertical;
@@ -226,6 +261,10 @@
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
     }
 
     .action-btn.blue {
@@ -250,17 +289,17 @@
       background: var(--bg);
       border: 1px dashed var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 230px;
+      max-height: 250px;
       overflow-y: auto;
     }
 
@@ -368,7 +407,7 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
     }
 
     .fx-name-big {
@@ -409,9 +448,12 @@
       align-items: center;
     }
 
-    .fx-swap-wrap {
+    .fx-actions-row {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .fx-result-banner {
@@ -449,7 +491,7 @@
 
     .feedback-bottom-row {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
@@ -465,7 +507,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -479,7 +521,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 88vh;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -501,10 +543,10 @@
     .modal-list {
       flex: 1;
       overflow-y: auto;
-      padding: 8px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .currency-row-btn {
@@ -518,7 +560,7 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
     }
 
     .currency-row-btn.active {
@@ -527,7 +569,7 @@
     }
 
     .row-ar-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--text);
     }
@@ -549,8 +591,8 @@
     }
 
     .about-photo {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       border-radius: 22px;
       object-fit: cover;
       border: 2px solid var(--green);
@@ -596,11 +638,15 @@
         <button type="button" class="pill-btn" id="langToggleBtn">عربي / EN</button>
         <button type="button" class="pill-btn active" data-theme-set="dark-matte">Dark Matte</button>
         <button type="button" class="pill-btn" data-theme-set="soft-matte">Soft Matte</button>
+        <button type="button" class="pill-btn" data-theme-set="neon-studio">Neon Studio</button>
         <button type="button" class="pill-btn" id="openAboutBtn">حول</button>
       </div>
 
       <div class="brand-identity" id="brandHeaderTrigger">
-        <span class="brand-title" id="brandTitleText">استوديو كالك ميدو</span>
+        <div>
+          <div class="brand-title" id="brandTitleText">استوديو كالك ميدو</div>
+          <div class="brand-sub" id="brandSubtitleText">محمد عاطف • CalcMido v2.4.0</div>
+        </div>
         <img
           src="calcmido_icon.png"
           alt="محمد عاطف"
@@ -684,7 +730,7 @@
             <button type="button" class="k-btn k-purple adv-only" data-fn="cos(">cos</button>
             <button type="button" class="k-btn k-purple adv-only" data-fn="tan(">tan</button>
             <button type="button" class="k-btn k-teal adv-only" data-act="ans">ANS</button>
-            <button type="button" class="k-btn k-teal adv-only" data-act="copy">نسخ</button>
+            <button type="button" class="k-btn k-teal adv-only" id="copyBtn" data-act="copy">نسخ</button>
 
             <button type="button" class="k-btn k-orange adv-only" data-logic="AND">AND</button>
             <button type="button" class="k-btn k-orange adv-only" data-logic="OR">OR</button>
@@ -733,25 +779,26 @@
             <button type="button" class="action-btn blue" id="saveCustomRateBtn">حفظ</button>
           </div>
 
-          <div class="fx-swap-wrap">
+          <div class="fx-actions-row">
+            <span class="fx-sync-line" id="fxRateInfoText">السعر الحالي: ...</span>
             <button type="button" class="action-btn" id="swapCurrenciesBtn">⇅ تبديل</button>
           </div>
 
           <div class="fx-result-banner">
-            <span class="fx-big-out" id="fxBigResult">100 USD = 5,392.1966 EGP</span>
+            <span class="fx-big-out" id="fxBigResult">100 USD = 5,000.0000 EGP</span>
             <span class="fx-target-ar" id="fxTargetArLabel">جنيه مصري</span>
           </div>
         </div>
 
-        <!-- التعليقات وآراء المستخدمين -->
+        <!-- صندوق الرسائل وآراء المستخدمين -->
         <div class="card">
           <div class="feedback-top-row">
-            <div class="card-title" id="feedbackTitle" style="margin:0;">اكتب رأيك في التطبيق أو التعديل المطلوب</div>
+            <div class="card-title" id="feedbackTitle" style="margin:0;">اكتب رأيك أو رسالتك في التطبيق</div>
             <button type="button" class="action-btn" id="openDevInboxBtn">عرض للمطور فقط</button>
           </div>
 
           <input type="text" class="input-box" id="feedbackAuthorInput" placeholder="اسمك أو لقبك (اختياري)" />
-          <textarea class="input-box" id="feedbackTextInput" placeholder="اكتب رأيك في التطبيق أو أي تعديل تحب نضيفه..."></textarea>
+          <textarea class="input-box" id="feedbackTextInput" placeholder="اكتب رأيك أو رسالتك أو التعديل المطلوب..."></textarea>
 
           <div class="feedback-bottom-row">
             <span class="feedback-status" id="feedbackStatusMsg"></span>
@@ -777,20 +824,24 @@
   <div class="modal-bg" id="aboutModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>حول CalcMido Studio</strong>
+        <strong id="aboutModalTitle">حول CalcMido Studio</strong>
         <button type="button" class="action-btn red" id="closeAboutBtn">إغلاق</button>
       </div>
       <div class="about-card-body">
         <img src="calcmido_icon.png" alt="محمد عاطف" class="about-photo" onerror="this.style.display='none'" />
-        <div style="font-size:1.3rem; font-weight:900;">محمد عاطف</div>
+        <div style="font-size:1.3rem; font-weight:900;" id="aboutDevNameBig">محمد عاطف</div>
         <div style="color:var(--muted); font-size:0.95rem;">CalcMido Studio v2.4.0</div>
         <div class="about-meta-list">
           <div class="about-meta-row">
-            <span style="color:var(--muted);">المطور</span>
-            <strong>محمد عاطف</strong>
+            <span style="color:var(--muted);" id="aboutDevLabel">المطور</span>
+            <strong id="aboutDevVal">محمد عاطف</strong>
           </div>
           <div class="about-meta-row">
-            <span style="color:var(--muted);">النسخة</span>
+            <span style="color:var(--muted);" id="aboutProjLabel">المشروع</span>
+            <strong>CalcMidoApp</strong>
+          </div>
+          <div class="about-meta-row">
+            <span style="color:var(--muted);" id="aboutVerLabel">النسخة</span>
             <strong>v2.4.0</strong>
           </div>
         </div>
@@ -798,17 +849,17 @@
     </div>
   </div>
 
-  <!-- نافذة المطور لعرض آراء الناس وكلامهم عن التطبيق بعد الباسورد -->
+  <!-- نافذة المطور لعرض رسائل وآراء الناس بعد الباسورد -->
   <div class="modal-bg" id="devInboxModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>آراء الناس وكلامهم عن التطبيق (المطور)</strong>
+        <strong id="devInboxModalTitle">صندوق رسائل وآراء الناس (المطور)</strong>
         <button type="button" class="action-btn red" id="closeDevInboxBtn">إغلاق</button>
       </div>
       <div class="modal-list" style="padding:14px; gap:10px;">
         <div id="devLockForm" style="display:flex; flex-direction:column; gap:8px;">
           <input type="password" class="input-box" id="devPassField" placeholder="أدخل باسورد المطور..." />
-          <button type="button" class="action-btn blue" id="unlockDevInboxBtn">فتح وعرض آراء الناس</button>
+          <button type="button" class="action-btn blue" id="unlockDevInboxBtn">فتح وعرض الرسائل والآراء</button>
           <div id="devPassErrText" style="color:#f87171; font-size:0.88rem; min-height:18px;"></div>
         </div>
 
@@ -829,26 +880,130 @@
   <script>
     const REVIEWS_STORAGE_KEY = "calcmido_user_reviews_v2";
     const CUSTOM_RATES_KEY = "calcmido_custom_fx_rates_v1";
+    const HISTORY_STORAGE_KEY = "calcmido_calc_history_v1";
+    const PREFS_STORAGE_KEY = "calcmido_user_prefs_v1";
     const DEV_PASS = "mido2026";
 
+    const I18N = {
+      ar: {
+        brandTitle: "استوديو كالك ميدو",
+        brandSubtitle: "محمد عاطف • CalcMido v2.4.0",
+        aboutBtn: "حول",
+        statLabTitle: "مختبر الإحصاء والمالية السريع",
+        statNumsPlaceholder: "أرقام مثال 10, 20, 30, 40",
+        calcStatBtn: "إحصاء",
+        finPPlaceholder: "المبلغ (P)",
+        finRPlaceholder: "النسبة %",
+        finTPlaceholder: "الفترات (T)",
+        statDefault: "أدخل أرقامًا مفصولة بفاصلة للمتوسط والمجموع، أو P وR وT للفائدة البسيطة.",
+        historyLabel: "السجل (محفوظ أوفلاين)",
+        clearHistBtn: "مسح السجل",
+        noHistory: "لا توجد عمليات مسجلة بعد.",
+        easyMode: "الوضع السهل",
+        hardMode: "الوضع الصعب",
+        copyBtn: "نسخ",
+        fxTitle: "محول عملات العالم (أسماء عربية واضحة)",
+        fxSyncBtn: "مزامنة",
+        fxCustomPlaceholder: "سعر مخصص (اختياري)",
+        saveCustomBtn: "حفظ",
+        swapBtn: "⇅ تبديل",
+        syncPrefix: "مزامنة مباشرة",
+        ratePrefix: "السعر الحالي",
+        searchCurrencyPlaceholder: "ابحث باسم العملة أو الدولة أو الكود...",
+        closeBtn: "إغلاق",
+        feedbackTitle: "اكتب رأيك أو رسالتك في التطبيق",
+        openDevBtn: "عرض للمطور فقط",
+        authorPlaceholder: "اسمك أو لقبك (اختياري)",
+        feedbackPlaceholder: "اكتب رأيك أو رسالتك أو التعديل المطلوب...",
+        sendFeedbackBtn: "إرسال الرأي",
+        emptyFeedbackErr: "اكتب رأيك أو رسالتك الأول.",
+        sentFeedbackOk: "تم حفظ رسالتك ورأيك في صندوق المطور.",
+        defaultUser: "مستخدم",
+        aboutModalTitle: "حول CalcMido Studio",
+        aboutDevName: "محمد عاطف",
+        aboutDevLabel: "المطور",
+        aboutProjLabel: "المشروع",
+        aboutVerLabel: "النسخة",
+        devInboxTitle: "صندوق رسائل وآراء الناس (المطور)",
+        devPassPlaceholder: "أدخل باسورد المطور...",
+        unlockDevBtn: "فتح وعرض الرسائل والآراء",
+        wrongPassErr: "الباسورد غير صحيح.",
+        lockBtn: "قفل",
+        clearAllBtn: "مسح الكل",
+        deleteBtn: "حذف",
+        totalReviewsPrefix: "عدد الرسائل والآراء",
+        noReviews: "لا توجد رسائل أو آراء مسجلة حتى الآن.",
+      },
+      en: {
+        brandTitle: "CalcMido Studio",
+        brandSubtitle: "Mohamed Atef • CalcMido v2.4.0",
+        aboutBtn: "About",
+        statLabTitle: "Quick Stats & Finance Lab",
+        statNumsPlaceholder: "Numbers e.g. 10, 20, 30, 40",
+        calcStatBtn: "Stats",
+        finPPlaceholder: "Principal (P)",
+        finRPlaceholder: "Rate %",
+        finTPlaceholder: "Periods (T)",
+        statDefault: "Enter comma-separated numbers for mean & sum, or P, R, T for simple interest.",
+        historyLabel: "History (Saved Offline)",
+        clearHistBtn: "Clear History",
+        noHistory: "No calculations recorded yet.",
+        easyMode: "Easy Mode",
+        hardMode: "Hard Mode",
+        copyBtn: "Copy",
+        fxTitle: "World Currency Converter",
+        fxSyncBtn: "Sync",
+        fxCustomPlaceholder: "Custom rate (optional)",
+        saveCustomBtn: "Save",
+        swapBtn: "⇅ Swap",
+        syncPrefix: "Live Sync",
+        ratePrefix: "Current Rate",
+        searchCurrencyPlaceholder: "Search currency, country, or code...",
+        closeBtn: "Close",
+        feedbackTitle: "Write Your Opinion or Message",
+        openDevBtn: "Developer Only",
+        authorPlaceholder: "Your name or nickname (optional)",
+        feedbackPlaceholder: "Write your opinion, message, or requested feature...",
+        sendFeedbackBtn: "Send Opinion",
+        emptyFeedbackErr: "Please write your message or opinion first.",
+        sentFeedbackOk: "Saved in the developer inbox.",
+        defaultUser: "User",
+        aboutModalTitle: "About CalcMido Studio",
+        aboutDevName: "Mohamed Atef",
+        aboutDevLabel: "Developer",
+        aboutProjLabel: "Project",
+        aboutVerLabel: "Version",
+        devInboxTitle: "Messages & User Opinions (Developer)",
+        devPassPlaceholder: "Enter developer password...",
+        unlockDevBtn: "Unlock & View Messages",
+        wrongPassErr: "Incorrect password.",
+        lockBtn: "Lock",
+        clearAllBtn: "Clear All",
+        deleteBtn: "Delete",
+        totalReviewsPrefix: "Total Messages",
+        noReviews: "No messages or opinions saved yet.",
+      },
+    };
+
     const CURRENCIES = [
-      { code: "USD", ar: "دولار أمريكي", country: "الولايات المتحدة", egpRate: 50.0 },
-      { code: "EGP", ar: "جنيه مصري", country: "مصر", egpRate: 1.0 },
-      { code: "SAR", ar: "ريال سعودي", country: "السعودية", egpRate: 13.33 },
-      { code: "AED", ar: "درهم إماراتي", country: "الإمارات", egpRate: 13.61 },
-      { code: "EUR", ar: "يورو", country: "الاتحاد الأوروبي", egpRate: 54.2 },
-      { code: "GBP", ar: "جنيه إسترليني", country: "المملكة المتحدة", egpRate: 63.4 },
-      { code: "KWD", ar: "دينار كويتي", country: "الكويت", egpRate: 162.5 },
-      { code: "QAR", ar: "ريال قطري", country: "قطر", egpRate: 13.73 },
-      { code: "OMR", ar: "ريال عماني", country: "عمان", egpRate: 129.9 },
-      { code: "BHD", ar: "دينار بحريني", country: "البحرين", egpRate: 132.6 },
-      { code: "JOD", ar: "دينار أردني", country: "الأردن", egpRate: 70.5 },
-      { code: "MAD", ar: "درهم مغربي", country: "المغرب", egpRate: 5.0 },
-      { code: "TRY", ar: "ليرة تركية", country: "تركيا", egpRate: 1.45 },
-      { code: "JPY", ar: "ين ياباني", country: "اليابان", egpRate: 0.33 },
-      { code: "CNY", ar: "يوان صيني", country: "الصين", egpRate: 6.9 },
+      { code: "USD", ar: "دولار أمريكي", en: "US Dollar", countryAr: "الولايات المتحدة", countryEn: "United States", egpRate: 50.0 },
+      { code: "EGP", ar: "جنيه مصري", en: "Egyptian Pound", countryAr: "مصر", countryEn: "Egypt", egpRate: 1.0 },
+      { code: "SAR", ar: "ريال سعودي", en: "Saudi Riyal", countryAr: "السعودية", countryEn: "Saudi Arabia", egpRate: 13.33 },
+      { code: "AED", ar: "درهم إماراتي", en: "UAE Dirham", countryAr: "الإمارات", countryEn: "United Arab Emirates", egpRate: 13.61 },
+      { code: "EUR", ar: "يورو", en: "Euro", countryAr: "الاتحاد الأوروبي", countryEn: "European Union", egpRate: 54.2 },
+      { code: "GBP", ar: "جنيه إسترليني", en: "British Pound", countryAr: "المملكة المتحدة", countryEn: "United Kingdom", egpRate: 63.4 },
+      { code: "KWD", ar: "دينار كويتي", en: "Kuwaiti Dinar", countryAr: "الكويت", countryEn: "Kuwait", egpRate: 162.5 },
+      { code: "QAR", ar: "ريال قطري", en: "Qatari Riyal", countryAr: "قطر", countryEn: "Qatar", egpRate: 13.73 },
+      { code: "OMR", ar: "ريال عماني", en: "Omani Rial", countryAr: "عمان", countryEn: "Oman", egpRate: 129.9 },
+      { code: "BHD", ar: "دينار بحريني", en: "Bahraini Dinar", countryAr: "البحرين", countryEn: "Bahrain", egpRate: 132.6 },
+      { code: "JOD", ar: "دينار أردني", en: "Jordanian Dinar", countryAr: "الأردن", countryEn: "Jordan", egpRate: 70.5 },
+      { code: "MAD", ar: "درهم مغربي", en: "Moroccan Dirham", countryAr: "المغرب", countryEn: "Morocco", egpRate: 5.0 },
+      { code: "TRY", ar: "ليرة تركية", en: "Turkish Lira", countryAr: "تركيا", countryEn: "Turkey", egpRate: 1.45 },
+      { code: "JPY", ar: "ين ياباني", en: "Japanese Yen", countryAr: "اليابان", countryEn: "Japan", egpRate: 0.33 },
+      { code: "CNY", ar: "يوان صيني", en: "Chinese Yuan", countryAr: "الصين", countryEn: "China", egpRate: 6.9 },
     ];
 
+    let currentLang = "ar";
     let exprStr = "";
     let lastAns = 0;
     let memoryVal = 0;
@@ -858,6 +1013,56 @@
     let pickerTargetSide = "from";
     let liveEgpRates = {};
     let customRatesMap = {};
+    let lastSyncTimeStr = "...";
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+    }
+
+    function currencyName(c) {
+      return currentLang === "ar" ? c.ar : c.en;
+    }
+
+    function currencyCountry(c) {
+      return currentLang === "ar" ? c.countryAr : c.countryEn;
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(
+          PREFS_STORAGE_KEY,
+          JSON.stringify({
+            lang: currentLang,
+            theme: document.body.getAttribute("data-theme") || "dark-matte",
+            hardMode: document.body.classList.contains("hard-mode"),
+          })
+        );
+      } catch (_) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "{}");
+        if (p.lang === "en" || p.lang === "ar") currentLang = p.lang;
+        if (p.theme) setTheme(p.theme, false);
+        if (typeof p.hardMode === "boolean") setCalcMode(p.hardMode, false);
+      } catch (_) {}
+    }
+
+    function loadHistory() {
+      try {
+        histItems = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+        if (!Array.isArray(histItems)) histItems = [];
+      } catch (_) {
+        histItems = [];
+      }
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(histItems));
+      } catch (_) {}
+    }
 
     function loadCustomRates() {
       try {
@@ -871,30 +1076,81 @@
       localStorage.setItem(CUSTOM_RATES_KEY, JSON.stringify(customRatesMap));
     }
 
-    function setTheme(theme) {
+    function setTheme(theme, persist = true) {
       document.body.setAttribute("data-theme", theme);
       document.querySelectorAll("[data-theme-set]").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-theme-set") === theme);
       });
+      if (persist) savePrefs();
     }
 
-    function setCalcMode(isHard) {
+    function setCalcMode(isHard, persist = true) {
       document.body.classList.toggle("hard-mode", isHard);
       document.getElementById("hardModeBtn").classList.toggle("active", isHard);
       document.getElementById("easyModeBtn").classList.toggle("active", !isHard);
+      if (persist) savePrefs();
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("brandTitleText").textContent = t("brandTitle");
+      document.getElementById("brandSubtitleText").textContent = t("brandSubtitle");
+      document.getElementById("openAboutBtn").textContent = t("aboutBtn");
+      document.getElementById("statLabTitle").textContent = t("statLabTitle");
+      document.getElementById("statNumsInput").placeholder = t("statNumsPlaceholder");
+      document.getElementById("calcStatBtn").textContent = t("calcStatBtn");
+      document.getElementById("finP").placeholder = t("finPPlaceholder");
+      document.getElementById("finR").placeholder = t("finRPlaceholder");
+      document.getElementById("finT").placeholder = t("finTPlaceholder");
+      document.getElementById("historyLabel").textContent = t("historyLabel");
+      document.getElementById("clearHistBtn").textContent = t("clearHistBtn");
+      document.getElementById("easyModeBtn").textContent = t("easyMode");
+      document.getElementById("hardModeBtn").textContent = t("hardMode");
+      document.getElementById("copyBtn").textContent = t("copyBtn");
+      document.getElementById("fxTitle").textContent = t("fxTitle");
+      document.getElementById("fxSyncNowBtn").textContent = t("fxSyncBtn");
+      document.getElementById("fxCustomRateInput").placeholder = t("fxCustomPlaceholder");
+      document.getElementById("saveCustomRateBtn").textContent = t("saveCustomBtn");
+      document.getElementById("swapCurrenciesBtn").textContent = t("swapBtn");
+      document.getElementById("currencySearchInput").placeholder = t("searchCurrencyPlaceholder");
+      document.getElementById("closeCurrencyModalBtn").textContent = t("closeBtn");
+      document.getElementById("closeAboutBtn").textContent = t("closeBtn");
+      document.getElementById("closeDevInboxBtn").textContent = t("closeBtn");
+      document.getElementById("feedbackTitle").textContent = t("feedbackTitle");
+      document.getElementById("openDevInboxBtn").textContent = t("openDevBtn");
+      document.getElementById("feedbackAuthorInput").placeholder = t("authorPlaceholder");
+      document.getElementById("feedbackTextInput").placeholder = t("feedbackPlaceholder");
+      document.getElementById("sendFeedbackBtn").textContent = t("sendFeedbackBtn");
+      document.getElementById("aboutModalTitle").textContent = t("aboutModalTitle");
+      document.getElementById("aboutDevNameBig").textContent = t("aboutDevName");
+      document.getElementById("aboutDevLabel").textContent = t("aboutDevLabel");
+      document.getElementById("aboutDevVal").textContent = t("aboutDevName");
+      document.getElementById("aboutProjLabel").textContent = t("aboutProjLabel");
+      document.getElementById("aboutVerLabel").textContent = t("aboutVerLabel");
+      document.getElementById("devInboxModalTitle").textContent = t("devInboxTitle");
+      document.getElementById("devPassField").placeholder = t("devPassPlaceholder");
+      document.getElementById("unlockDevInboxBtn").textContent = t("unlockDevBtn");
+      document.getElementById("lockDevInboxBtn").textContent = t("lockBtn");
+      document.getElementById("clearAllReviewsBtn").textContent = t("clearAllBtn");
+
+      if (!document.getElementById("statOutputBox").dataset.computed) {
+        document.getElementById("statOutputBox").textContent = t("statDefault");
+      }
+
+      document.getElementById("fxSyncStatus").textContent = `${t("syncPrefix")} (${lastSyncTimeStr})`;
+      renderHistory();
+      renderCurrencyCards();
+      if (document.getElementById("devReviewsContainer").style.display === "flex") {
+        renderDevInboxList();
+      }
     }
 
     function toggleLang() {
-      const isAr = document.documentElement.lang === "ar";
-      const next = isAr ? "en" : "ar";
-      document.documentElement.lang = next;
-      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-      document.getElementById("brandTitleText").textContent =
-        next === "ar" ? "استوديو كالك ميدو" : "CalcMido Studio";
-      document.getElementById("easyModeBtn").textContent =
-        next === "ar" ? "الوضع السهل" : "Easy Mode";
-      document.getElementById("hardModeBtn").textContent =
-        next === "ar" ? "الوضع الصعب" : "Hard Mode";
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      savePrefs();
+      applyLanguageUI();
     }
 
     function updateScreen(valPreview) {
@@ -953,15 +1209,10 @@
         }
       })();
 
-      if (m === "MR") {
-        appendVal(String(memoryVal));
-      } else if (m === "MC") {
-        memoryVal = 0;
-      } else if (m === "M+") {
-        memoryVal += curNum;
-      } else if (m === "M-") {
-        memoryVal -= curNum;
-      }
+      if (m === "MR") appendVal(String(memoryVal));
+      else if (m === "MC") memoryVal = 0;
+      else if (m === "M+") memoryVal += curNum;
+      else if (m === "M-") memoryVal -= curNum;
     }
 
     function handleAction(act) {
@@ -978,11 +1229,10 @@
         if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
       } else if (act === "base") {
         const n = Math.trunc(lastAns);
-        document.getElementById("statOutputBox").textContent =
-          `BIN: ${n.toString(2)} | HEX: ${n.toString(16).toUpperCase()}`;
-      } else if (act === "stat") {
-        runStatsAndFinance();
-      } else if (act === "fin") {
+        const outBox = document.getElementById("statOutputBox");
+        outBox.dataset.computed = "1";
+        outBox.textContent = `BIN: ${n.toString(2)} | HEX: ${n.toString(16).toUpperCase()}`;
+      } else if (act === "stat" || act === "fin") {
         runStatsAndFinance();
       } else if (act === "eq") {
         if (!exprStr.trim()) return;
@@ -993,7 +1243,8 @@
           exprStr = String(res);
           updateScreen(res);
           histItems.unshift({ old, res });
-          if (histItems.length > 30) histItems.pop();
+          if (histItems.length > 40) histItems.pop();
+          saveHistory();
           renderHistory();
           if (typeof window.triggerInterstitialAd === "function") {
             window.triggerInterstitialAd();
@@ -1007,7 +1258,7 @@
     function renderHistory() {
       const box = document.getElementById("historyList");
       if (!histItems.length) {
-        box.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">لا توجد عمليات مسجلة بعد.</div>';
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">${escapeHtml(t("noHistory"))}</div>`;
         return;
       }
       box.innerHTML = histItems
@@ -1025,6 +1276,7 @@
       const item = histItems[i];
       if (!item) return;
       exprStr = String(item.res);
+      lastAns = Number(item.res) || 0;
       updateScreen(item.res);
     }
 
@@ -1032,8 +1284,9 @@
       const rawNums = document.getElementById("statNumsInput").value.trim();
       const p = parseFloat(document.getElementById("finP").value);
       const r = parseFloat(document.getElementById("finR").value);
-      const t = parseFloat(document.getElementById("finT").value);
+      const tVal = parseFloat(document.getElementById("finT").value);
       const lines = [];
+      const outBox = document.getElementById("statOutputBox");
 
       if (rawNums) {
         const nums = rawNums
@@ -1043,19 +1296,31 @@
         if (nums.length) {
           const sum = nums.reduce((a, b) => a + b, 0);
           const avg = sum / nums.length;
-          lines.push(`العدد: ${nums.length} | المجموع: ${sum} | المتوسط: ${Number(avg.toFixed(4))}`);
+          lines.push(
+            currentLang === "ar"
+              ? `العدد: ${nums.length} | المجموع: ${sum} | المتوسط: ${Number(avg.toFixed(4))}`
+              : `Count: ${nums.length} | Sum: ${sum} | Mean: ${Number(avg.toFixed(4))}`
+          );
         }
       }
 
-      if (!Number.isNaN(p) && !Number.isNaN(r) && !Number.isNaN(t)) {
-        const interest = (p * r * t) / 100;
+      if (!Number.isNaN(p) && !Number.isNaN(r) && !Number.isNaN(tVal)) {
+        const interest = (p * r * tVal) / 100;
         const total = p + interest;
-        lines.push(`الفائدة: ${Number(interest.toFixed(2))} | الإجمالي: ${Number(total.toFixed(2))}`);
+        lines.push(
+          currentLang === "ar"
+            ? `الفائدة: ${Number(interest.toFixed(2))} | الإجمالي: ${Number(total.toFixed(2))}`
+            : `Interest: ${Number(interest.toFixed(2))} | Total: ${Number(total.toFixed(2))}`
+        );
       }
 
-      document.getElementById("statOutputBox").textContent =
-        lines.join(" — ") ||
-        "أدخل أرقامًا مفصولة بفاصلة للمتوسط والمجموع، أو P وR وT للفائدة البسيطة.";
+      if (lines.length) {
+        outBox.dataset.computed = "1";
+        outBox.textContent = lines.join(" — ");
+      } else {
+        delete outBox.dataset.computed;
+        outBox.textContent = t("statDefault");
+      }
     }
 
     function getCurrencyInfo(code) {
@@ -1076,25 +1341,21 @@
 
     function renderCurrencyCards() {
       const f = getCurrencyInfo(fromCurrCode);
-      const t = getCurrencyInfo(toCurrCode);
+      const tCurr = getCurrencyInfo(toCurrCode);
 
-      document.getElementById("fromCurrencyArName").textContent = f.ar;
-      document.getElementById("fromCurrencyCountry").textContent = f.country;
+      document.getElementById("fromCurrencyArName").textContent = currencyName(f);
+      document.getElementById("fromCurrencyCountry").textContent = currencyCountry(f);
       document.getElementById("fromCurrencyCodeTag").textContent = f.code;
 
-      document.getElementById("toCurrencyArName").textContent = t.ar;
-      document.getElementById("toCurrencyCountry").textContent = t.country;
-      document.getElementById("toCurrencyCodeTag").textContent = t.code;
+      document.getElementById("toCurrencyArName").textContent = currencyName(tCurr);
+      document.getElementById("toCurrencyCountry").textContent = currencyCountry(tCurr);
+      document.getElementById("toCurrencyCodeTag").textContent = tCurr.code;
 
-      document.getElementById("fxTargetArLabel").textContent = t.ar;
+      document.getElementById("fxTargetArLabel").textContent = currencyName(tCurr);
 
       const pairKey = `${fromCurrCode}_${toCurrCode}`;
       const customInp = document.getElementById("fxCustomRateInput");
-      if (customRatesMap[pairKey]) {
-        customInp.value = customRatesMap[pairKey];
-      } else {
-        customInp.value = "";
-      }
+      customInp.value = customRatesMap[pairKey] ? customRatesMap[pairKey] : "";
 
       updateFxOutput();
     }
@@ -1108,6 +1369,8 @@
           minimumFractionDigits: 4,
           maximumFractionDigits: 4,
         })} ${toCurrCode}`;
+      document.getElementById("fxRateInfoText").textContent =
+        `${t("ratePrefix")}: 1 ${fromCurrCode} = ${Number(rate.toFixed(6))} ${toCurrCode}`;
     }
 
     function saveCustomRateHandler() {
@@ -1115,9 +1378,11 @@
       const pairKey = `${fromCurrCode}_${toCurrCode}`;
       if (!Number.isNaN(val) && val > 0) {
         customRatesMap[pairKey] = val;
-        saveCustomRates();
-        updateFxOutput();
+      } else {
+        delete customRatesMap[pairKey];
       }
+      saveCustomRates();
+      updateFxOutput();
     }
 
     function swapCurrenciesHandler() {
@@ -1128,13 +1393,13 @@
     }
 
     function stampSyncTime() {
-      const nowTxt = new Date().toLocaleTimeString("en-US", {
+      lastSyncTimeStr = new Date().toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: true,
       });
-      document.getElementById("fxSyncStatus").textContent = `مزامنة مباشرة (${nowTxt})`;
+      document.getElementById("fxSyncStatus").textContent = `${t("syncPrefix")} (${lastSyncTimeStr})`;
     }
 
     async function syncLiveCurrencies(triggerAdAfter) {
@@ -1176,7 +1441,9 @@
         (c) =>
           !q ||
           c.ar.toLowerCase().includes(q) ||
-          c.country.toLowerCase().includes(q) ||
+          c.en.toLowerCase().includes(q) ||
+          c.countryAr.toLowerCase().includes(q) ||
+          c.countryEn.toLowerCase().includes(q) ||
           c.code.toLowerCase().includes(q)
       );
 
@@ -1185,8 +1452,8 @@
           (c) =>
             `<button type="button" class="currency-row-btn ${c.code === activeCode ? "active" : ""}" onclick="selectPickedCurrency('${c.code}')">
               <div>
-                <div class="row-ar-title">${escapeHtml(c.ar)}</div>
-                <div class="row-ar-sub">${escapeHtml(c.country)}</div>
+                <div class="row-ar-title">${escapeHtml(currencyName(c))}</div>
+                <div class="row-ar-sub">${escapeHtml(currencyCountry(c))}</div>
               </div>
               <span class="fx-code-tag">${escapeHtml(c.code)}</span>
             </button>`
@@ -1220,14 +1487,14 @@
       const msg = textEl.value.trim();
 
       if (!msg) {
-        statusEl.textContent = "اكتب رأيك أو ملاحظتك الأول.";
+        statusEl.textContent = t("emptyFeedbackErr");
         return;
       }
 
       const entry = {
-        author: authorEl.value.trim() || "مستخدم",
+        author: authorEl.value.trim() || t("defaultUser"),
         message: msg,
-        date: new Date().toLocaleString("ar-EG"),
+        date: new Date().toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US"),
       };
 
       const list = readUserReviews();
@@ -1235,7 +1502,7 @@
       saveUserReviews(list);
 
       textEl.value = "";
-      statusEl.textContent = "تم إرسال رأيك وحفظه في صندوق المطور.";
+      statusEl.textContent = t("sentFeedbackOk");
 
       if (document.getElementById("devReviewsContainer").style.display === "flex") {
         renderDevInboxList();
@@ -1261,7 +1528,7 @@
         document.getElementById("devPassErrText").textContent = "";
         renderDevInboxList();
       } else {
-        document.getElementById("devPassErrText").textContent = "الباسورد غير صحيح.";
+        document.getElementById("devPassErrText").textContent = t("wrongPassErr");
       }
     }
 
@@ -1275,10 +1542,10 @@
       const totalEl = document.getElementById("devReviewsTotal");
       const itemsEl = document.getElementById("devReviewsItems");
 
-      totalEl.textContent = `عدد آراء الناس: ${list.length}`;
+      totalEl.textContent = `${t("totalReviewsPrefix")}: ${list.length}`;
 
       if (!list.length) {
-        itemsEl.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد آراء أو تعليقات مسجلة حتى الآن.</div>';
+        itemsEl.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">${escapeHtml(t("noReviews"))}</div>`;
         return;
       }
 
@@ -1291,7 +1558,7 @@
                 <div style="margin-top:4px; line-height:1.55;">${escapeHtml(item.message)}</div>
                 <div style="color:var(--muted); font-size:0.78rem; margin-top:4px;">${escapeHtml(item.date)}</div>
               </div>
-              <button type="button" class="action-btn red" onclick="deleteSingleReview(${idx})">حذف</button>
+              <button type="button" class="action-btn red" onclick="deleteSingleReview(${idx})">${escapeHtml(t("deleteBtn"))}</button>
             </div>`
         )
         .join("");
@@ -1318,12 +1585,12 @@
     }
 
     document.querySelectorAll("[data-theme-set]").forEach((btn) => {
-      btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme-set")));
+      btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme-set"), true));
     });
 
     document.getElementById("langToggleBtn").addEventListener("click", toggleLang);
-    document.getElementById("easyModeBtn").addEventListener("click", () => setCalcMode(false));
-    document.getElementById("hardModeBtn").addEventListener("click", () => setCalcMode(true));
+    document.getElementById("easyModeBtn").addEventListener("click", () => setCalcMode(false, true));
+    document.getElementById("hardModeBtn").addEventListener("click", () => setCalcMode(true, true));
 
     document.querySelectorAll("#keysMatrix .k-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1344,6 +1611,7 @@
     document.getElementById("calcStatBtn").addEventListener("click", runStatsAndFinance);
     document.getElementById("clearHistBtn").addEventListener("click", () => {
       histItems = [];
+      saveHistory();
       renderHistory();
     });
 
@@ -1375,9 +1643,10 @@
       document.getElementById("aboutModal").classList.remove("open");
     });
 
+    loadHistory();
     loadCustomRates();
-    renderHistory();
-    renderCurrencyCards();
+    loadPrefs();
+    applyLanguageUI();
     syncLiveCurrencies(false);
   </script>
 
